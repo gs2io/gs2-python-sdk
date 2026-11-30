@@ -3336,6 +3336,81 @@ class SetFormWithSignatureRequest(core.Gs2Request):
         }
 
 
+class SetFormWithVerifyRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    mold_model_name: str = None
+    index: int = None
+    slots: List[Slot] = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SetFormWithVerifyRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> SetFormWithVerifyRequest:
+        self.access_token = access_token
+        return self
+
+    def with_mold_model_name(self, mold_model_name: str) -> SetFormWithVerifyRequest:
+        self.mold_model_name = mold_model_name
+        return self
+
+    def with_index(self, index: int) -> SetFormWithVerifyRequest:
+        self.index = index
+        return self
+
+    def with_slots(self, slots: List[Slot]) -> SetFormWithVerifyRequest:
+        self.slots = slots
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SetFormWithVerifyRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetFormWithVerifyRequest]:
+        if data is None:
+            return None
+        return SetFormWithVerifyRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_mold_model_name(data.get('moldModelName'))\
+            .with_index(data.get('index'))\
+            .with_slots(None if data.get('slots') is None else [
+                Slot.from_dict(data.get('slots')[i])
+                for i in range(len(data.get('slots')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "moldModelName": self.mold_model_name,
+            "index": self.index,
+            "slots": None if self.slots is None else [
+                self.slots[i].to_dict() if self.slots[i] else None
+                for i in range(len(self.slots))
+            ],
+        }
+
+
 class AcquireActionsToFormPropertiesRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -4513,6 +4588,81 @@ class SetPropertyFormWithSignatureRequest(core.Gs2Request):
                 for i in range(len(self.slots))
             ],
             "keyId": self.key_id,
+        }
+
+
+class SetPropertyFormWithVerifyRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    property_form_model_name: str = None
+    property_id: str = None
+    slots: List[Slot] = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SetPropertyFormWithVerifyRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> SetPropertyFormWithVerifyRequest:
+        self.access_token = access_token
+        return self
+
+    def with_property_form_model_name(self, property_form_model_name: str) -> SetPropertyFormWithVerifyRequest:
+        self.property_form_model_name = property_form_model_name
+        return self
+
+    def with_property_id(self, property_id: str) -> SetPropertyFormWithVerifyRequest:
+        self.property_id = property_id
+        return self
+
+    def with_slots(self, slots: List[Slot]) -> SetPropertyFormWithVerifyRequest:
+        self.slots = slots
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SetPropertyFormWithVerifyRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetPropertyFormWithVerifyRequest]:
+        if data is None:
+            return None
+        return SetPropertyFormWithVerifyRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_property_form_model_name(data.get('propertyFormModelName'))\
+            .with_property_id(data.get('propertyId'))\
+            .with_slots(None if data.get('slots') is None else [
+                Slot.from_dict(data.get('slots')[i])
+                for i in range(len(data.get('slots')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "propertyFormModelName": self.property_form_model_name,
+            "propertyId": self.property_id,
+            "slots": None if self.slots is None else [
+                self.slots[i].to_dict() if self.slots[i] else None
+                for i in range(len(self.slots))
+            ],
         }
 
 
