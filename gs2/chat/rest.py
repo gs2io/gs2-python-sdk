@@ -1292,6 +1292,11 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
                 item
                 for item in request.white_list_user_ids
             ]
+        if request.verify_actions is not None:
+            body["verifyActions"] = [
+                item.to_dict()
+                for item in request.verify_actions
+            ]
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -1539,6 +1544,11 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
             ]
         if request.user_id is not None:
             body["userId"] = request.user_id
+        if request.verify_actions is not None:
+            body["verifyActions"] = [
+                item.to_dict()
+                for item in request.verify_actions
+            ]
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

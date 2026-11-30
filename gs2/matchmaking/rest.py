@@ -145,6 +145,10 @@ class Gs2MatchmakingRestClient(rest.AbstractGs2RestClient):
             body["collaborateSeasonRatingNamespaceId"] = request.collaborate_season_rating_namespace_id
         if request.collaborate_season_rating_ttl is not None:
             body["collaborateSeasonRatingTtl"] = request.collaborate_season_rating_ttl
+        if request.enable_collaborate_chat is not None:
+            body["enableCollaborateChat"] = request.enable_collaborate_chat
+        if request.collaborate_chat_namespace_id is not None:
+            body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
         if request.change_rating_script is not None:
             body["changeRatingScript"] = request.change_rating_script.to_dict()
         if request.join_notification is not None:
@@ -403,6 +407,10 @@ class Gs2MatchmakingRestClient(rest.AbstractGs2RestClient):
             body["collaborateSeasonRatingNamespaceId"] = request.collaborate_season_rating_namespace_id
         if request.collaborate_season_rating_ttl is not None:
             body["collaborateSeasonRatingTtl"] = request.collaborate_season_rating_ttl
+        if request.enable_collaborate_chat is not None:
+            body["enableCollaborateChat"] = request.enable_collaborate_chat
+        if request.collaborate_chat_namespace_id is not None:
+            body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
         if request.change_rating_script is not None:
             body["changeRatingScript"] = request.change_rating_script.to_dict()
         if request.join_notification is not None:

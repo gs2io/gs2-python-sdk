@@ -907,6 +907,7 @@ class CreateRoomFromBackendRequest(core.Gs2Request):
     metadata: str = None
     password: str = None
     white_list_user_ids: List[str] = None
+    verify_actions: List[VerifyAction] = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -932,6 +933,10 @@ class CreateRoomFromBackendRequest(core.Gs2Request):
 
     def with_white_list_user_ids(self, white_list_user_ids: List[str]) -> CreateRoomFromBackendRequest:
         self.white_list_user_ids = white_list_user_ids
+        return self
+
+    def with_verify_actions(self, verify_actions: List[VerifyAction]) -> CreateRoomFromBackendRequest:
+        self.verify_actions = verify_actions
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> CreateRoomFromBackendRequest:
@@ -970,6 +975,10 @@ class CreateRoomFromBackendRequest(core.Gs2Request):
                 data.get('whiteListUserIds')[i]
                 for i in range(len(data.get('whiteListUserIds')))
             ])\
+            .with_verify_actions(None if data.get('verifyActions') is None else [
+                VerifyAction.from_dict(data.get('verifyActions')[i])
+                for i in range(len(data.get('verifyActions')))
+            ])\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -982,6 +991,10 @@ class CreateRoomFromBackendRequest(core.Gs2Request):
             "whiteListUserIds": None if self.white_list_user_ids is None else [
                 self.white_list_user_ids[i]
                 for i in range(len(self.white_list_user_ids))
+            ],
+            "verifyActions": None if self.verify_actions is None else [
+                self.verify_actions[i].to_dict() if self.verify_actions[i] else None
+                for i in range(len(self.verify_actions))
             ],
             "timeOffsetToken": self.time_offset_token,
         }
@@ -1121,6 +1134,7 @@ class UpdateRoomFromBackendRequest(core.Gs2Request):
     password: str = None
     white_list_user_ids: List[str] = None
     user_id: str = None
+    verify_actions: List[VerifyAction] = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1146,6 +1160,10 @@ class UpdateRoomFromBackendRequest(core.Gs2Request):
 
     def with_user_id(self, user_id: str) -> UpdateRoomFromBackendRequest:
         self.user_id = user_id
+        return self
+
+    def with_verify_actions(self, verify_actions: List[VerifyAction]) -> UpdateRoomFromBackendRequest:
+        self.verify_actions = verify_actions
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> UpdateRoomFromBackendRequest:
@@ -1184,6 +1202,10 @@ class UpdateRoomFromBackendRequest(core.Gs2Request):
                 for i in range(len(data.get('whiteListUserIds')))
             ])\
             .with_user_id(data.get('userId'))\
+            .with_verify_actions(None if data.get('verifyActions') is None else [
+                VerifyAction.from_dict(data.get('verifyActions')[i])
+                for i in range(len(data.get('verifyActions')))
+            ])\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1197,6 +1219,10 @@ class UpdateRoomFromBackendRequest(core.Gs2Request):
                 for i in range(len(self.white_list_user_ids))
             ],
             "userId": self.user_id,
+            "verifyActions": None if self.verify_actions is None else [
+                self.verify_actions[i].to_dict() if self.verify_actions[i] else None
+                for i in range(len(self.verify_actions))
+            ],
             "timeOffsetToken": self.time_offset_token,
         }
 

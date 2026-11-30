@@ -19,6 +19,47 @@ from typing import *
 from gs2 import core
 
 
+class VerifyAction(core.Gs2Model):
+    action: str = None
+    request: str = None
+
+    def with_action(self, action: str) -> VerifyAction:
+        self.action = action
+        return self
+
+    def with_request(self, request: str) -> VerifyAction:
+        self.request = request
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[VerifyAction]:
+        if data is None:
+            return None
+        return VerifyAction()\
+            .with_action(data.get('action'))\
+            .with_request(data.get('request'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "action": self.action,
+            "request": self.request,
+        }
+
+
 class GitHubCheckoutSetting(core.Gs2Model):
     api_key_id: str = None
     repository_name: str = None
@@ -1089,6 +1130,7 @@ class Room(core.Gs2Model):
     metadata: str = None
     password: str = None
     white_list_user_ids: List[str] = None
+    verify_actions: List[VerifyAction] = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -1115,6 +1157,10 @@ class Room(core.Gs2Model):
 
     def with_white_list_user_ids(self, white_list_user_ids: List[str]) -> Room:
         self.white_list_user_ids = white_list_user_ids
+        return self
+
+    def with_verify_actions(self, verify_actions: List[VerifyAction]) -> Room:
+        self.verify_actions = verify_actions
         return self
 
     def with_created_at(self, created_at: int) -> Room:
@@ -1212,6 +1258,10 @@ class Room(core.Gs2Model):
                 data.get('whiteListUserIds')[i]
                 for i in range(len(data.get('whiteListUserIds')))
             ])\
+            .with_verify_actions(None if data.get('verifyActions') is None else [
+                VerifyAction.from_dict(data.get('verifyActions')[i])
+                for i in range(len(data.get('verifyActions')))
+            ])\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -1226,6 +1276,10 @@ class Room(core.Gs2Model):
             "whiteListUserIds": None if self.white_list_user_ids is None else [
                 self.white_list_user_ids[i]
                 for i in range(len(self.white_list_user_ids))
+            ],
+            "verifyActions": None if self.verify_actions is None else [
+                self.verify_actions[i].to_dict() if self.verify_actions[i] else None
+                for i in range(len(self.verify_actions))
             ],
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,

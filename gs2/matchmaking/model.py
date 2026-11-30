@@ -2323,6 +2323,8 @@ class Namespace(core.Gs2Model):
     enable_collaborate_season_rating: str = None
     collaborate_season_rating_namespace_id: str = None
     collaborate_season_rating_ttl: int = None
+    enable_collaborate_chat: str = None
+    collaborate_chat_namespace_id: str = None
     change_rating_script: ScriptSetting = None
     join_notification: NotificationSetting = None
     leave_notification: NotificationSetting = None
@@ -2399,6 +2401,14 @@ class Namespace(core.Gs2Model):
 
     def with_collaborate_season_rating_ttl(self, collaborate_season_rating_ttl: int) -> Namespace:
         self.collaborate_season_rating_ttl = collaborate_season_rating_ttl
+        return self
+
+    def with_enable_collaborate_chat(self, enable_collaborate_chat: str) -> Namespace:
+        self.enable_collaborate_chat = enable_collaborate_chat
+        return self
+
+    def with_collaborate_chat_namespace_id(self, collaborate_chat_namespace_id: str) -> Namespace:
+        self.collaborate_chat_namespace_id = collaborate_chat_namespace_id
         return self
 
     def with_change_rating_script(self, change_rating_script: ScriptSetting) -> Namespace:
@@ -2516,6 +2526,8 @@ class Namespace(core.Gs2Model):
             .with_enable_collaborate_season_rating(data.get('enableCollaborateSeasonRating'))\
             .with_collaborate_season_rating_namespace_id(data.get('collaborateSeasonRatingNamespaceId'))\
             .with_collaborate_season_rating_ttl(data.get('collaborateSeasonRatingTtl'))\
+            .with_enable_collaborate_chat(data.get('enableCollaborateChat'))\
+            .with_collaborate_chat_namespace_id(data.get('collaborateChatNamespaceId'))\
             .with_change_rating_script(ScriptSetting.from_dict(data.get('changeRatingScript')))\
             .with_join_notification(NotificationSetting.from_dict(data.get('joinNotification')))\
             .with_leave_notification(NotificationSetting.from_dict(data.get('leaveNotification')))\
@@ -2545,6 +2557,8 @@ class Namespace(core.Gs2Model):
             "enableCollaborateSeasonRating": self.enable_collaborate_season_rating,
             "collaborateSeasonRatingNamespaceId": self.collaborate_season_rating_namespace_id,
             "collaborateSeasonRatingTtl": self.collaborate_season_rating_ttl,
+            "enableCollaborateChat": self.enable_collaborate_chat,
+            "collaborateChatNamespaceId": self.collaborate_chat_namespace_id,
             "changeRatingScript": self.change_rating_script.to_dict() if self.change_rating_script else None,
             "joinNotification": self.join_notification.to_dict() if self.join_notification else None,
             "leaveNotification": self.leave_notification.to_dict() if self.leave_notification else None,

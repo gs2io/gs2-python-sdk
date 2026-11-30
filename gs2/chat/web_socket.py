@@ -1281,6 +1281,11 @@ class Gs2ChatWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item
                 for item in request.white_list_user_ids
             ]
+        if request.verify_actions is not None:
+            body["verifyActions"] = [
+                item.to_dict()
+                for item in request.verify_actions
+            ]
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -1530,6 +1535,11 @@ class Gs2ChatWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             ]
         if request.user_id is not None:
             body["userId"] = request.user_id
+        if request.verify_actions is not None:
+            body["verifyActions"] = [
+                item.to_dict()
+                for item in request.verify_actions
+            ]
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

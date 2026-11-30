@@ -88,6 +88,8 @@ class CreateNamespaceRequest(core.Gs2Request):
     leave_guild_script: ScriptSetting = None
     change_role_script: ScriptSetting = None
     delete_guild_script: ScriptSetting = None
+    enable_collaborate_chat: str = None
+    collaborate_chat_namespace_id: str = None
     log_setting: LogSetting = None
 
     def with_name(self, name: str) -> CreateNamespaceRequest:
@@ -162,6 +164,14 @@ class CreateNamespaceRequest(core.Gs2Request):
         self.delete_guild_script = delete_guild_script
         return self
 
+    def with_enable_collaborate_chat(self, enable_collaborate_chat: str) -> CreateNamespaceRequest:
+        self.enable_collaborate_chat = enable_collaborate_chat
+        return self
+
+    def with_collaborate_chat_namespace_id(self, collaborate_chat_namespace_id: str) -> CreateNamespaceRequest:
+        self.collaborate_chat_namespace_id = collaborate_chat_namespace_id
+        return self
+
     def with_log_setting(self, log_setting: LogSetting) -> CreateNamespaceRequest:
         self.log_setting = log_setting
         return self
@@ -203,6 +213,8 @@ class CreateNamespaceRequest(core.Gs2Request):
             .with_leave_guild_script(ScriptSetting.from_dict(data.get('leaveGuildScript')))\
             .with_change_role_script(ScriptSetting.from_dict(data.get('changeRoleScript')))\
             .with_delete_guild_script(ScriptSetting.from_dict(data.get('deleteGuildScript')))\
+            .with_enable_collaborate_chat(data.get('enableCollaborateChat'))\
+            .with_collaborate_chat_namespace_id(data.get('collaborateChatNamespaceId'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -225,6 +237,8 @@ class CreateNamespaceRequest(core.Gs2Request):
             "leaveGuildScript": self.leave_guild_script.to_dict() if self.leave_guild_script else None,
             "changeRoleScript": self.change_role_script.to_dict() if self.change_role_script else None,
             "deleteGuildScript": self.delete_guild_script.to_dict() if self.delete_guild_script else None,
+            "enableCollaborateChat": self.enable_collaborate_chat,
+            "collaborateChatNamespaceId": self.collaborate_chat_namespace_id,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -322,6 +336,8 @@ class UpdateNamespaceRequest(core.Gs2Request):
     leave_guild_script: ScriptSetting = None
     change_role_script: ScriptSetting = None
     delete_guild_script: ScriptSetting = None
+    enable_collaborate_chat: str = None
+    collaborate_chat_namespace_id: str = None
     log_setting: LogSetting = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateNamespaceRequest:
@@ -396,6 +412,14 @@ class UpdateNamespaceRequest(core.Gs2Request):
         self.delete_guild_script = delete_guild_script
         return self
 
+    def with_enable_collaborate_chat(self, enable_collaborate_chat: str) -> UpdateNamespaceRequest:
+        self.enable_collaborate_chat = enable_collaborate_chat
+        return self
+
+    def with_collaborate_chat_namespace_id(self, collaborate_chat_namespace_id: str) -> UpdateNamespaceRequest:
+        self.collaborate_chat_namespace_id = collaborate_chat_namespace_id
+        return self
+
     def with_log_setting(self, log_setting: LogSetting) -> UpdateNamespaceRequest:
         self.log_setting = log_setting
         return self
@@ -437,6 +461,8 @@ class UpdateNamespaceRequest(core.Gs2Request):
             .with_leave_guild_script(ScriptSetting.from_dict(data.get('leaveGuildScript')))\
             .with_change_role_script(ScriptSetting.from_dict(data.get('changeRoleScript')))\
             .with_delete_guild_script(ScriptSetting.from_dict(data.get('deleteGuildScript')))\
+            .with_enable_collaborate_chat(data.get('enableCollaborateChat'))\
+            .with_collaborate_chat_namespace_id(data.get('collaborateChatNamespaceId'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -459,6 +485,8 @@ class UpdateNamespaceRequest(core.Gs2Request):
             "leaveGuildScript": self.leave_guild_script.to_dict() if self.leave_guild_script else None,
             "changeRoleScript": self.change_role_script.to_dict() if self.change_role_script else None,
             "deleteGuildScript": self.delete_guild_script.to_dict() if self.delete_guild_script else None,
+            "enableCollaborateChat": self.enable_collaborate_chat,
+            "collaborateChatNamespaceId": self.collaborate_chat_namespace_id,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 

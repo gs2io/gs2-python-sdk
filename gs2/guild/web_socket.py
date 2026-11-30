@@ -150,6 +150,10 @@ class Gs2GuildWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["changeRoleScript"] = request.change_role_script.to_dict()
         if request.delete_guild_script is not None:
             body["deleteGuildScript"] = request.delete_guild_script.to_dict()
+        if request.enable_collaborate_chat is not None:
+            body["enableCollaborateChat"] = request.enable_collaborate_chat
+        if request.collaborate_chat_namespace_id is not None:
+            body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -399,6 +403,10 @@ class Gs2GuildWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["changeRoleScript"] = request.change_role_script.to_dict()
         if request.delete_guild_script is not None:
             body["deleteGuildScript"] = request.delete_guild_script.to_dict()
+        if request.enable_collaborate_chat is not None:
+            body["enableCollaborateChat"] = request.enable_collaborate_chat
+        if request.collaborate_chat_namespace_id is not None:
+            body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 

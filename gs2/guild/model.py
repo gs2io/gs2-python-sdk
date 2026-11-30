@@ -1744,6 +1744,8 @@ class Namespace(core.Gs2Model):
     leave_guild_script: ScriptSetting = None
     change_role_script: ScriptSetting = None
     delete_guild_script: ScriptSetting = None
+    enable_collaborate_chat: str = None
+    collaborate_chat_namespace_id: str = None
     log_setting: LogSetting = None
     created_at: int = None
     updated_at: int = None
@@ -1823,6 +1825,14 @@ class Namespace(core.Gs2Model):
 
     def with_delete_guild_script(self, delete_guild_script: ScriptSetting) -> Namespace:
         self.delete_guild_script = delete_guild_script
+        return self
+
+    def with_enable_collaborate_chat(self, enable_collaborate_chat: str) -> Namespace:
+        self.enable_collaborate_chat = enable_collaborate_chat
+        return self
+
+    def with_collaborate_chat_namespace_id(self, collaborate_chat_namespace_id: str) -> Namespace:
+        self.collaborate_chat_namespace_id = collaborate_chat_namespace_id
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> Namespace:
@@ -1922,6 +1932,8 @@ class Namespace(core.Gs2Model):
             .with_leave_guild_script(ScriptSetting.from_dict(data.get('leaveGuildScript')))\
             .with_change_role_script(ScriptSetting.from_dict(data.get('changeRoleScript')))\
             .with_delete_guild_script(ScriptSetting.from_dict(data.get('deleteGuildScript')))\
+            .with_enable_collaborate_chat(data.get('enableCollaborateChat'))\
+            .with_collaborate_chat_namespace_id(data.get('collaborateChatNamespaceId'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -1948,6 +1960,8 @@ class Namespace(core.Gs2Model):
             "leaveGuildScript": self.leave_guild_script.to_dict() if self.leave_guild_script else None,
             "changeRoleScript": self.change_role_script.to_dict() if self.change_role_script else None,
             "deleteGuildScript": self.delete_guild_script.to_dict() if self.delete_guild_script else None,
+            "enableCollaborateChat": self.enable_collaborate_chat,
+            "collaborateChatNamespaceId": self.collaborate_chat_namespace_id,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
