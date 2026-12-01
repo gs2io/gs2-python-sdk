@@ -1117,6 +1117,8 @@ class PropertyFormModelMaster(core.Gs2Model):
     description: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -1139,6 +1141,14 @@ class PropertyFormModelMaster(core.Gs2Model):
 
     def with_slots(self, slots: List[SlotModel]) -> PropertyFormModelMaster:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> PropertyFormModelMaster:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> PropertyFormModelMaster:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     def with_created_at(self, created_at: int) -> PropertyFormModelMaster:
@@ -1235,6 +1245,8 @@ class PropertyFormModelMaster(core.Gs2Model):
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
             ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -1249,6 +1261,8 @@ class PropertyFormModelMaster(core.Gs2Model):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,
@@ -1260,6 +1274,8 @@ class PropertyFormModel(core.Gs2Model):
     name: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
 
     def with_property_form_model_id(self, property_form_model_id: str) -> PropertyFormModel:
         self.property_form_model_id = property_form_model_id
@@ -1275,6 +1291,14 @@ class PropertyFormModel(core.Gs2Model):
 
     def with_slots(self, slots: List[SlotModel]) -> PropertyFormModel:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> PropertyFormModel:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> PropertyFormModel:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     @classmethod
@@ -1357,7 +1381,9 @@ class PropertyFormModel(core.Gs2Model):
             .with_slots(None if data.get('slots') is None else [
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
-            ])
+            ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1368,6 +1394,8 @@ class PropertyFormModel(core.Gs2Model):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
         }
 
 
@@ -1653,6 +1681,8 @@ class FormModelMaster(core.Gs2Model):
     description: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -1675,6 +1705,14 @@ class FormModelMaster(core.Gs2Model):
 
     def with_slots(self, slots: List[SlotModel]) -> FormModelMaster:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> FormModelMaster:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> FormModelMaster:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     def with_created_at(self, created_at: int) -> FormModelMaster:
@@ -1771,6 +1809,8 @@ class FormModelMaster(core.Gs2Model):
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
             ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -1785,6 +1825,8 @@ class FormModelMaster(core.Gs2Model):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,
@@ -1796,6 +1838,8 @@ class FormModel(core.Gs2Model):
     name: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
 
     def with_form_model_id(self, form_model_id: str) -> FormModel:
         self.form_model_id = form_model_id
@@ -1811,6 +1855,14 @@ class FormModel(core.Gs2Model):
 
     def with_slots(self, slots: List[SlotModel]) -> FormModel:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> FormModel:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> FormModel:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     @classmethod
@@ -1893,7 +1945,9 @@ class FormModel(core.Gs2Model):
             .with_slots(None if data.get('slots') is None else [
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
-            ])
+            ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1904,6 +1958,8 @@ class FormModel(core.Gs2Model):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
         }
 
 

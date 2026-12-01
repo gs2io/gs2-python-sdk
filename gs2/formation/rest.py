@@ -1256,6 +1256,10 @@ class Gs2FormationRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -1411,6 +1415,10 @@ class Gs2FormationRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -2326,6 +2334,10 @@ class Gs2FormationRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -2481,6 +2493,10 @@ class Gs2FormationRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

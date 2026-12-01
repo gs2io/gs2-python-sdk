@@ -797,6 +797,8 @@ class CreateFormModelMasterRequest(core.Gs2Request):
     description: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
 
     def with_namespace_name(self, namespace_name: str) -> CreateFormModelMasterRequest:
         self.namespace_name = namespace_name
@@ -816,6 +818,14 @@ class CreateFormModelMasterRequest(core.Gs2Request):
 
     def with_slots(self, slots: List[SlotModel]) -> CreateFormModelMasterRequest:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> CreateFormModelMasterRequest:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> CreateFormModelMasterRequest:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     def get(self, key, default=None):
@@ -844,7 +854,9 @@ class CreateFormModelMasterRequest(core.Gs2Request):
             .with_slots(None if data.get('slots') is None else [
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
-            ])
+            ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -856,6 +868,8 @@ class CreateFormModelMasterRequest(core.Gs2Request):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
         }
 
 
@@ -910,6 +924,8 @@ class UpdateFormModelMasterRequest(core.Gs2Request):
     description: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateFormModelMasterRequest:
         self.namespace_name = namespace_name
@@ -929,6 +945,14 @@ class UpdateFormModelMasterRequest(core.Gs2Request):
 
     def with_slots(self, slots: List[SlotModel]) -> UpdateFormModelMasterRequest:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> UpdateFormModelMasterRequest:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> UpdateFormModelMasterRequest:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     def get(self, key, default=None):
@@ -957,7 +981,9 @@ class UpdateFormModelMasterRequest(core.Gs2Request):
             .with_slots(None if data.get('slots') is None else [
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
-            ])
+            ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -969,6 +995,8 @@ class UpdateFormModelMasterRequest(core.Gs2Request):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
         }
 
 
@@ -1537,6 +1565,8 @@ class CreatePropertyFormModelMasterRequest(core.Gs2Request):
     description: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
 
     def with_namespace_name(self, namespace_name: str) -> CreatePropertyFormModelMasterRequest:
         self.namespace_name = namespace_name
@@ -1556,6 +1586,14 @@ class CreatePropertyFormModelMasterRequest(core.Gs2Request):
 
     def with_slots(self, slots: List[SlotModel]) -> CreatePropertyFormModelMasterRequest:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> CreatePropertyFormModelMasterRequest:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> CreatePropertyFormModelMasterRequest:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     def get(self, key, default=None):
@@ -1584,7 +1622,9 @@ class CreatePropertyFormModelMasterRequest(core.Gs2Request):
             .with_slots(None if data.get('slots') is None else [
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
-            ])
+            ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1596,6 +1636,8 @@ class CreatePropertyFormModelMasterRequest(core.Gs2Request):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
         }
 
 
@@ -1650,6 +1692,8 @@ class UpdatePropertyFormModelMasterRequest(core.Gs2Request):
     description: str = None
     metadata: str = None
     slots: List[SlotModel] = None
+    enable_unique_property_id: str = None
+    unique_property_id_regex: str = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdatePropertyFormModelMasterRequest:
         self.namespace_name = namespace_name
@@ -1669,6 +1713,14 @@ class UpdatePropertyFormModelMasterRequest(core.Gs2Request):
 
     def with_slots(self, slots: List[SlotModel]) -> UpdatePropertyFormModelMasterRequest:
         self.slots = slots
+        return self
+
+    def with_enable_unique_property_id(self, enable_unique_property_id: str) -> UpdatePropertyFormModelMasterRequest:
+        self.enable_unique_property_id = enable_unique_property_id
+        return self
+
+    def with_unique_property_id_regex(self, unique_property_id_regex: str) -> UpdatePropertyFormModelMasterRequest:
+        self.unique_property_id_regex = unique_property_id_regex
         return self
 
     def get(self, key, default=None):
@@ -1697,7 +1749,9 @@ class UpdatePropertyFormModelMasterRequest(core.Gs2Request):
             .with_slots(None if data.get('slots') is None else [
                 SlotModel.from_dict(data.get('slots')[i])
                 for i in range(len(data.get('slots')))
-            ])
+            ])\
+            .with_enable_unique_property_id(data.get('enableUniquePropertyId'))\
+            .with_unique_property_id_regex(data.get('uniquePropertyIdRegex'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1709,6 +1763,8 @@ class UpdatePropertyFormModelMasterRequest(core.Gs2Request):
                 self.slots[i].to_dict() if self.slots[i] else None
                 for i in range(len(self.slots))
             ],
+            "enableUniquePropertyId": self.enable_unique_property_id,
+            "uniquePropertyIdRegex": self.unique_property_id_regex,
         }
 
 

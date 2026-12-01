@@ -1244,6 +1244,10 @@ class Gs2FormationWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -1399,6 +1403,10 @@ class Gs2FormationWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -2308,6 +2316,10 @@ class Gs2FormationWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -2463,6 +2475,10 @@ class Gs2FormationWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.slots
             ]
+        if request.enable_unique_property_id is not None:
+            body["enableUniquePropertyId"] = request.enable_unique_property_id
+        if request.unique_property_id_regex is not None:
+            body["uniquePropertyIdRegex"] = request.unique_property_id_regex
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
