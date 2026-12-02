@@ -1182,6 +1182,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["maxRankCap"] = request.max_rank_cap
         if request.rank_threshold_name is not None:
             body["rankThresholdName"] = request.rank_threshold_name
+        if request.level_sync is not None:
+            body["levelSync"] = request.level_sync.to_dict()
         if request.acquire_action_rates is not None:
             body["acquireActionRates"] = [
                 item.to_dict()
@@ -1345,6 +1347,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["maxRankCap"] = request.max_rank_cap
         if request.rank_threshold_name is not None:
             body["rankThresholdName"] = request.rank_threshold_name
+        if request.level_sync is not None:
+            body["levelSync"] = request.level_sync.to_dict()
         if request.acquire_action_rates is not None:
             body["acquireActionRates"] = [
                 item.to_dict()
@@ -3629,6 +3633,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["rankValue"] = request.rank_value
         if request.multiply_value_specifying_quantity is not None:
             body["multiplyValueSpecifyingQuantity"] = request.multiply_value_specifying_quantity
+        if request.use_effective_rank is not None:
+            body["useEffectiveRank"] = request.use_effective_rank
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -3716,6 +3722,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["rankValue"] = request.rank_value
         if request.multiply_value_specifying_quantity is not None:
             body["multiplyValueSpecifyingQuantity"] = request.multiply_value_specifying_quantity
+        if request.use_effective_rank is not None:
+            body["useEffectiveRank"] = request.use_effective_rank
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -4418,6 +4426,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             ]
         if request.base_rate is not None:
             body["baseRate"] = request.base_rate
+        if request.use_effective_rank is not None:
+            body["useEffectiveRank"] = request.use_effective_rank
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -4680,6 +4690,950 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> VerifyRankCapByStampTaskResult:
         async_result = []
         self._verify_rank_cap_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_level_sync(
+        self,
+        request: GetLevelSyncRequest,
+        callback: Callable[[AsyncResult[GetLevelSyncResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='getLevelSync',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetLevelSyncResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_level_sync(
+        self,
+        request: GetLevelSyncRequest,
+    ) -> GetLevelSyncResult:
+        async_result = []
+        with timeout(30):
+            self._get_level_sync(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_level_sync_async(
+        self,
+        request: GetLevelSyncRequest,
+    ) -> GetLevelSyncResult:
+        async_result = []
+        self._get_level_sync(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_level_sync_by_user_id(
+        self,
+        request: GetLevelSyncByUserIdRequest,
+        callback: Callable[[AsyncResult[GetLevelSyncByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='getLevelSyncByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetLevelSyncByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_level_sync_by_user_id(
+        self,
+        request: GetLevelSyncByUserIdRequest,
+    ) -> GetLevelSyncByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._get_level_sync_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_level_sync_by_user_id_async(
+        self,
+        request: GetLevelSyncByUserIdRequest,
+    ) -> GetLevelSyncByUserIdResult:
+        async_result = []
+        self._get_level_sync_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _set_level_sync(
+        self,
+        request: SetLevelSyncRequest,
+        callback: Callable[[AsyncResult[SetLevelSyncResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='setLevelSync',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.property_ids is not None:
+            body["propertyIds"] = [
+                item
+                for item in request.property_ids
+            ]
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SetLevelSyncResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def set_level_sync(
+        self,
+        request: SetLevelSyncRequest,
+    ) -> SetLevelSyncResult:
+        async_result = []
+        with timeout(30):
+            self._set_level_sync(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def set_level_sync_async(
+        self,
+        request: SetLevelSyncRequest,
+    ) -> SetLevelSyncResult:
+        async_result = []
+        self._set_level_sync(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _set_level_sync_by_user_id(
+        self,
+        request: SetLevelSyncByUserIdRequest,
+        callback: Callable[[AsyncResult[SetLevelSyncByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='setLevelSyncByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.property_ids is not None:
+            body["propertyIds"] = [
+                item
+                for item in request.property_ids
+            ]
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SetLevelSyncByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def set_level_sync_by_user_id(
+        self,
+        request: SetLevelSyncByUserIdRequest,
+    ) -> SetLevelSyncByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._set_level_sync_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def set_level_sync_by_user_id_async(
+        self,
+        request: SetLevelSyncByUserIdRequest,
+    ) -> SetLevelSyncByUserIdResult:
+        async_result = []
+        self._set_level_sync_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _set_level_sync_capacity_by_user_id(
+        self,
+        request: SetLevelSyncCapacityByUserIdRequest,
+        callback: Callable[[AsyncResult[SetLevelSyncCapacityByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='setLevelSyncCapacityByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.capacity is not None:
+            body["capacity"] = request.capacity
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SetLevelSyncCapacityByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def set_level_sync_capacity_by_user_id(
+        self,
+        request: SetLevelSyncCapacityByUserIdRequest,
+    ) -> SetLevelSyncCapacityByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._set_level_sync_capacity_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def set_level_sync_capacity_by_user_id_async(
+        self,
+        request: SetLevelSyncCapacityByUserIdRequest,
+    ) -> SetLevelSyncCapacityByUserIdResult:
+        async_result = []
+        self._set_level_sync_capacity_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _add_level_sync_capacity_by_user_id(
+        self,
+        request: AddLevelSyncCapacityByUserIdRequest,
+        callback: Callable[[AsyncResult[AddLevelSyncCapacityByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='addLevelSyncCapacityByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.capacity is not None:
+            body["capacity"] = request.capacity
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=AddLevelSyncCapacityByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def add_level_sync_capacity_by_user_id(
+        self,
+        request: AddLevelSyncCapacityByUserIdRequest,
+    ) -> AddLevelSyncCapacityByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._add_level_sync_capacity_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def add_level_sync_capacity_by_user_id_async(
+        self,
+        request: AddLevelSyncCapacityByUserIdRequest,
+    ) -> AddLevelSyncCapacityByUserIdResult:
+        async_result = []
+        self._add_level_sync_capacity_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _sub_level_sync_capacity(
+        self,
+        request: SubLevelSyncCapacityRequest,
+        callback: Callable[[AsyncResult[SubLevelSyncCapacityResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='subLevelSyncCapacity',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.capacity is not None:
+            body["capacity"] = request.capacity
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SubLevelSyncCapacityResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def sub_level_sync_capacity(
+        self,
+        request: SubLevelSyncCapacityRequest,
+    ) -> SubLevelSyncCapacityResult:
+        async_result = []
+        with timeout(30):
+            self._sub_level_sync_capacity(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def sub_level_sync_capacity_async(
+        self,
+        request: SubLevelSyncCapacityRequest,
+    ) -> SubLevelSyncCapacityResult:
+        async_result = []
+        self._sub_level_sync_capacity(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _sub_level_sync_capacity_by_user_id(
+        self,
+        request: SubLevelSyncCapacityByUserIdRequest,
+        callback: Callable[[AsyncResult[SubLevelSyncCapacityByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='subLevelSyncCapacityByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.capacity is not None:
+            body["capacity"] = request.capacity
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SubLevelSyncCapacityByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def sub_level_sync_capacity_by_user_id(
+        self,
+        request: SubLevelSyncCapacityByUserIdRequest,
+    ) -> SubLevelSyncCapacityByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._sub_level_sync_capacity_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def sub_level_sync_capacity_by_user_id_async(
+        self,
+        request: SubLevelSyncCapacityByUserIdRequest,
+    ) -> SubLevelSyncCapacityByUserIdResult:
+        async_result = []
+        self._sub_level_sync_capacity_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_level_sync_by_user_id(
+        self,
+        request: DeleteLevelSyncByUserIdRequest,
+        callback: Callable[[AsyncResult[DeleteLevelSyncByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='deleteLevelSyncByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.experience_name is not None:
+            body["experienceName"] = request.experience_name
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DeleteLevelSyncByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def delete_level_sync_by_user_id(
+        self,
+        request: DeleteLevelSyncByUserIdRequest,
+    ) -> DeleteLevelSyncByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._delete_level_sync_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_level_sync_by_user_id_async(
+        self,
+        request: DeleteLevelSyncByUserIdRequest,
+    ) -> DeleteLevelSyncByUserIdResult:
+        async_result = []
+        self._delete_level_sync_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _add_level_sync_capacity_by_stamp_sheet(
+        self,
+        request: AddLevelSyncCapacityByStampSheetRequest,
+        callback: Callable[[AsyncResult[AddLevelSyncCapacityByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='addLevelSyncCapacityByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=AddLevelSyncCapacityByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def add_level_sync_capacity_by_stamp_sheet(
+        self,
+        request: AddLevelSyncCapacityByStampSheetRequest,
+    ) -> AddLevelSyncCapacityByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._add_level_sync_capacity_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def add_level_sync_capacity_by_stamp_sheet_async(
+        self,
+        request: AddLevelSyncCapacityByStampSheetRequest,
+    ) -> AddLevelSyncCapacityByStampSheetResult:
+        async_result = []
+        self._add_level_sync_capacity_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _sub_level_sync_capacity_by_stamp_task(
+        self,
+        request: SubLevelSyncCapacityByStampTaskRequest,
+        callback: Callable[[AsyncResult[SubLevelSyncCapacityByStampTaskResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='subLevelSyncCapacityByStampTask',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_task is not None:
+            body["stampTask"] = request.stamp_task
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SubLevelSyncCapacityByStampTaskResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def sub_level_sync_capacity_by_stamp_task(
+        self,
+        request: SubLevelSyncCapacityByStampTaskRequest,
+    ) -> SubLevelSyncCapacityByStampTaskResult:
+        async_result = []
+        with timeout(30):
+            self._sub_level_sync_capacity_by_stamp_task(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def sub_level_sync_capacity_by_stamp_task_async(
+        self,
+        request: SubLevelSyncCapacityByStampTaskRequest,
+    ) -> SubLevelSyncCapacityByStampTaskResult:
+        async_result = []
+        self._sub_level_sync_capacity_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _set_level_sync_capacity_by_stamp_sheet(
+        self,
+        request: SetLevelSyncCapacityByStampSheetRequest,
+        callback: Callable[[AsyncResult[SetLevelSyncCapacityByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="experience",
+            component='levelSync',
+            function='setLevelSyncCapacityByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=SetLevelSyncCapacityByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def set_level_sync_capacity_by_stamp_sheet(
+        self,
+        request: SetLevelSyncCapacityByStampSheetRequest,
+    ) -> SetLevelSyncCapacityByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._set_level_sync_capacity_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def set_level_sync_capacity_by_stamp_sheet_async(
+        self,
+        request: SetLevelSyncCapacityByStampSheetRequest,
+    ) -> SetLevelSyncCapacityByStampSheetResult:
+        async_result = []
+        self._set_level_sync_capacity_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
         )

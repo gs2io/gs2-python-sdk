@@ -356,6 +356,169 @@ class AcquireAction(core.Gs2Model):
         }
 
 
+class LevelSync(core.Gs2Model):
+    level_sync_id: str = None
+    experience_name: str = None
+    user_id: str = None
+    property_ids: List[str] = None
+    capacity: int = None
+    sync_rank_value: int = None
+    created_at: int = None
+    updated_at: int = None
+    revision: int = None
+
+    def with_level_sync_id(self, level_sync_id: str) -> LevelSync:
+        self.level_sync_id = level_sync_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> LevelSync:
+        self.experience_name = experience_name
+        return self
+
+    def with_user_id(self, user_id: str) -> LevelSync:
+        self.user_id = user_id
+        return self
+
+    def with_property_ids(self, property_ids: List[str]) -> LevelSync:
+        self.property_ids = property_ids
+        return self
+
+    def with_capacity(self, capacity: int) -> LevelSync:
+        self.capacity = capacity
+        return self
+
+    def with_sync_rank_value(self, sync_rank_value: int) -> LevelSync:
+        self.sync_rank_value = sync_rank_value
+        return self
+
+    def with_created_at(self, created_at: int) -> LevelSync:
+        self.created_at = created_at
+        return self
+
+    def with_updated_at(self, updated_at: int) -> LevelSync:
+        self.updated_at = updated_at
+        return self
+
+    def with_revision(self, revision: int) -> LevelSync:
+        self.revision = revision
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        user_id,
+        experience_name,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:experience:{namespaceName}:user:{userId}:levelSync:{experienceName}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            userId=user_id,
+            experienceName=experience_name,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):experience:(?P<namespaceName>.+):user:(?P<userId>.+):levelSync:(?P<experienceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):experience:(?P<namespaceName>.+):user:(?P<userId>.+):levelSync:(?P<experienceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):experience:(?P<namespaceName>.+):user:(?P<userId>.+):levelSync:(?P<experienceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_user_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):experience:(?P<namespaceName>.+):user:(?P<userId>.+):levelSync:(?P<experienceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('user_id')
+
+    @classmethod
+    def get_experience_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):experience:(?P<namespaceName>.+):user:(?P<userId>.+):levelSync:(?P<experienceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('experience_name')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[LevelSync]:
+        if data is None:
+            return None
+        return LevelSync()\
+            .with_level_sync_id(data.get('levelSyncId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_property_ids(None if data.get('propertyIds') is None else [
+                data.get('propertyIds')[i]
+                for i in range(len(data.get('propertyIds')))
+            ])\
+            .with_capacity(data.get('capacity'))\
+            .with_sync_rank_value(data.get('syncRankValue'))\
+            .with_created_at(data.get('createdAt'))\
+            .with_updated_at(data.get('updatedAt'))\
+            .with_revision(data.get('revision'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "levelSyncId": self.level_sync_id,
+            "experienceName": self.experience_name,
+            "userId": self.user_id,
+            "propertyIds": None if self.property_ids is None else [
+                self.property_ids[i]
+                for i in range(len(self.property_ids))
+            ],
+            "capacity": self.capacity,
+            "syncRankValue": self.sync_rank_value,
+            "createdAt": self.created_at,
+            "updatedAt": self.updated_at,
+            "revision": self.revision,
+        }
+
+
 class Status(core.Gs2Model):
     status_id: str = None
     experience_name: str = None
@@ -364,6 +527,7 @@ class Status(core.Gs2Model):
     experience_value: int = None
     rank_value: int = None
     rank_cap_value: int = None
+    effective_rank_value: int = None
     next_rank_up_experience_value: int = None
     created_at: int = None
     updated_at: int = None
@@ -395,6 +559,10 @@ class Status(core.Gs2Model):
 
     def with_rank_cap_value(self, rank_cap_value: int) -> Status:
         self.rank_cap_value = rank_cap_value
+        return self
+
+    def with_effective_rank_value(self, effective_rank_value: int) -> Status:
+        self.effective_rank_value = effective_rank_value
         return self
 
     def with_next_rank_up_experience_value(self, next_rank_up_experience_value: int) -> Status:
@@ -518,6 +686,7 @@ class Status(core.Gs2Model):
             .with_experience_value(data.get('experienceValue'))\
             .with_rank_value(data.get('rankValue'))\
             .with_rank_cap_value(data.get('rankCapValue'))\
+            .with_effective_rank_value(data.get('effectiveRankValue'))\
             .with_next_rank_up_experience_value(data.get('nextRankUpExperienceValue'))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -532,6 +701,7 @@ class Status(core.Gs2Model):
             "experienceValue": self.experience_value,
             "rankValue": self.rank_value,
             "rankCapValue": self.rank_cap_value,
+            "effectiveRankValue": self.effective_rank_value,
             "nextRankUpExperienceValue": self.next_rank_up_experience_value,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
@@ -620,6 +790,61 @@ class CurrentExperienceMaster(core.Gs2Model):
         return {
             "namespaceId": self.namespace_id,
             "settings": self.settings,
+        }
+
+
+class LevelSyncSetting(core.Gs2Model):
+    source_count: int = None
+    initial_capacity: int = None
+    max_capacity: int = None
+    exceed_rank_cap: str = None
+
+    def with_source_count(self, source_count: int) -> LevelSyncSetting:
+        self.source_count = source_count
+        return self
+
+    def with_initial_capacity(self, initial_capacity: int) -> LevelSyncSetting:
+        self.initial_capacity = initial_capacity
+        return self
+
+    def with_max_capacity(self, max_capacity: int) -> LevelSyncSetting:
+        self.max_capacity = max_capacity
+        return self
+
+    def with_exceed_rank_cap(self, exceed_rank_cap: str) -> LevelSyncSetting:
+        self.exceed_rank_cap = exceed_rank_cap
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[LevelSyncSetting]:
+        if data is None:
+            return None
+        return LevelSyncSetting()\
+            .with_source_count(data.get('sourceCount'))\
+            .with_initial_capacity(data.get('initialCapacity'))\
+            .with_max_capacity(data.get('maxCapacity'))\
+            .with_exceed_rank_cap(data.get('exceedRankCap'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "sourceCount": self.source_count,
+            "initialCapacity": self.initial_capacity,
+            "maxCapacity": self.max_capacity,
+            "exceedRankCap": self.exceed_rank_cap,
         }
 
 
@@ -889,6 +1114,7 @@ class ExperienceModel(core.Gs2Model):
     default_rank_cap: int = None
     max_rank_cap: int = None
     rank_threshold: Threshold = None
+    level_sync: LevelSyncSetting = None
     acquire_action_rates: List[AcquireActionRate] = None
 
     def with_experience_model_id(self, experience_model_id: str) -> ExperienceModel:
@@ -917,6 +1143,10 @@ class ExperienceModel(core.Gs2Model):
 
     def with_rank_threshold(self, rank_threshold: Threshold) -> ExperienceModel:
         self.rank_threshold = rank_threshold
+        return self
+
+    def with_level_sync(self, level_sync: LevelSyncSetting) -> ExperienceModel:
+        self.level_sync = level_sync
         return self
 
     def with_acquire_action_rates(self, acquire_action_rates: List[AcquireActionRate]) -> ExperienceModel:
@@ -1004,6 +1234,7 @@ class ExperienceModel(core.Gs2Model):
             .with_default_rank_cap(data.get('defaultRankCap'))\
             .with_max_rank_cap(data.get('maxRankCap'))\
             .with_rank_threshold(Threshold.from_dict(data.get('rankThreshold')))\
+            .with_level_sync(LevelSyncSetting.from_dict(data.get('levelSync')))\
             .with_acquire_action_rates(None if data.get('acquireActionRates') is None else [
                 AcquireActionRate.from_dict(data.get('acquireActionRates')[i])
                 for i in range(len(data.get('acquireActionRates')))
@@ -1018,6 +1249,7 @@ class ExperienceModel(core.Gs2Model):
             "defaultRankCap": self.default_rank_cap,
             "maxRankCap": self.max_rank_cap,
             "rankThreshold": self.rank_threshold.to_dict() if self.rank_threshold else None,
+            "levelSync": self.level_sync.to_dict() if self.level_sync else None,
             "acquireActionRates": None if self.acquire_action_rates is None else [
                 self.acquire_action_rates[i].to_dict() if self.acquire_action_rates[i] else None
                 for i in range(len(self.acquire_action_rates))
@@ -1034,6 +1266,7 @@ class ExperienceModelMaster(core.Gs2Model):
     default_rank_cap: int = None
     max_rank_cap: int = None
     rank_threshold_name: str = None
+    level_sync: LevelSyncSetting = None
     acquire_action_rates: List[AcquireActionRate] = None
     created_at: int = None
     updated_at: int = None
@@ -1069,6 +1302,10 @@ class ExperienceModelMaster(core.Gs2Model):
 
     def with_rank_threshold_name(self, rank_threshold_name: str) -> ExperienceModelMaster:
         self.rank_threshold_name = rank_threshold_name
+        return self
+
+    def with_level_sync(self, level_sync: LevelSyncSetting) -> ExperienceModelMaster:
+        self.level_sync = level_sync
         return self
 
     def with_acquire_action_rates(self, acquire_action_rates: List[AcquireActionRate]) -> ExperienceModelMaster:
@@ -1169,6 +1406,7 @@ class ExperienceModelMaster(core.Gs2Model):
             .with_default_rank_cap(data.get('defaultRankCap'))\
             .with_max_rank_cap(data.get('maxRankCap'))\
             .with_rank_threshold_name(data.get('rankThresholdName'))\
+            .with_level_sync(LevelSyncSetting.from_dict(data.get('levelSync')))\
             .with_acquire_action_rates(None if data.get('acquireActionRates') is None else [
                 AcquireActionRate.from_dict(data.get('acquireActionRates')[i])
                 for i in range(len(data.get('acquireActionRates')))
@@ -1187,6 +1425,7 @@ class ExperienceModelMaster(core.Gs2Model):
             "defaultRankCap": self.default_rank_cap,
             "maxRankCap": self.max_rank_cap,
             "rankThresholdName": self.rank_threshold_name,
+            "levelSync": self.level_sync.to_dict() if self.level_sync else None,
             "acquireActionRates": None if self.acquire_action_rates is None else [
                 self.acquire_action_rates[i].to_dict() if self.acquire_action_rates[i] else None
                 for i in range(len(self.acquire_action_rates))

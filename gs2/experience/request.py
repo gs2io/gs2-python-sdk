@@ -785,6 +785,7 @@ class CreateExperienceModelMasterRequest(core.Gs2Request):
     default_rank_cap: int = None
     max_rank_cap: int = None
     rank_threshold_name: str = None
+    level_sync: LevelSyncSetting = None
     acquire_action_rates: List[AcquireActionRate] = None
 
     def with_namespace_name(self, namespace_name: str) -> CreateExperienceModelMasterRequest:
@@ -819,6 +820,10 @@ class CreateExperienceModelMasterRequest(core.Gs2Request):
         self.rank_threshold_name = rank_threshold_name
         return self
 
+    def with_level_sync(self, level_sync: LevelSyncSetting) -> CreateExperienceModelMasterRequest:
+        self.level_sync = level_sync
+        return self
+
     def with_acquire_action_rates(self, acquire_action_rates: List[AcquireActionRate]) -> CreateExperienceModelMasterRequest:
         self.acquire_action_rates = acquire_action_rates
         return self
@@ -850,6 +855,7 @@ class CreateExperienceModelMasterRequest(core.Gs2Request):
             .with_default_rank_cap(data.get('defaultRankCap'))\
             .with_max_rank_cap(data.get('maxRankCap'))\
             .with_rank_threshold_name(data.get('rankThresholdName'))\
+            .with_level_sync(LevelSyncSetting.from_dict(data.get('levelSync')))\
             .with_acquire_action_rates(None if data.get('acquireActionRates') is None else [
                 AcquireActionRate.from_dict(data.get('acquireActionRates')[i])
                 for i in range(len(data.get('acquireActionRates')))
@@ -865,6 +871,7 @@ class CreateExperienceModelMasterRequest(core.Gs2Request):
             "defaultRankCap": self.default_rank_cap,
             "maxRankCap": self.max_rank_cap,
             "rankThresholdName": self.rank_threshold_name,
+            "levelSync": self.level_sync.to_dict() if self.level_sync else None,
             "acquireActionRates": None if self.acquire_action_rates is None else [
                 self.acquire_action_rates[i].to_dict() if self.acquire_action_rates[i] else None
                 for i in range(len(self.acquire_action_rates))
@@ -926,6 +933,7 @@ class UpdateExperienceModelMasterRequest(core.Gs2Request):
     default_rank_cap: int = None
     max_rank_cap: int = None
     rank_threshold_name: str = None
+    level_sync: LevelSyncSetting = None
     acquire_action_rates: List[AcquireActionRate] = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateExperienceModelMasterRequest:
@@ -960,6 +968,10 @@ class UpdateExperienceModelMasterRequest(core.Gs2Request):
         self.rank_threshold_name = rank_threshold_name
         return self
 
+    def with_level_sync(self, level_sync: LevelSyncSetting) -> UpdateExperienceModelMasterRequest:
+        self.level_sync = level_sync
+        return self
+
     def with_acquire_action_rates(self, acquire_action_rates: List[AcquireActionRate]) -> UpdateExperienceModelMasterRequest:
         self.acquire_action_rates = acquire_action_rates
         return self
@@ -991,6 +1003,7 @@ class UpdateExperienceModelMasterRequest(core.Gs2Request):
             .with_default_rank_cap(data.get('defaultRankCap'))\
             .with_max_rank_cap(data.get('maxRankCap'))\
             .with_rank_threshold_name(data.get('rankThresholdName'))\
+            .with_level_sync(LevelSyncSetting.from_dict(data.get('levelSync')))\
             .with_acquire_action_rates(None if data.get('acquireActionRates') is None else [
                 AcquireActionRate.from_dict(data.get('acquireActionRates')[i])
                 for i in range(len(data.get('acquireActionRates')))
@@ -1006,6 +1019,7 @@ class UpdateExperienceModelMasterRequest(core.Gs2Request):
             "defaultRankCap": self.default_rank_cap,
             "maxRankCap": self.max_rank_cap,
             "rankThresholdName": self.rank_threshold_name,
+            "levelSync": self.level_sync.to_dict() if self.level_sync else None,
             "acquireActionRates": None if self.acquire_action_rates is None else [
                 self.acquire_action_rates[i].to_dict() if self.acquire_action_rates[i] else None
                 for i in range(len(self.acquire_action_rates))
@@ -2697,6 +2711,7 @@ class VerifyRankRequest(core.Gs2Request):
     property_id: str = None
     rank_value: int = None
     multiply_value_specifying_quantity: bool = None
+    use_effective_rank: bool = None
     duplication_avoider: str = None
 
     def with_namespace_name(self, namespace_name: str) -> VerifyRankRequest:
@@ -2725,6 +2740,10 @@ class VerifyRankRequest(core.Gs2Request):
 
     def with_multiply_value_specifying_quantity(self, multiply_value_specifying_quantity: bool) -> VerifyRankRequest:
         self.multiply_value_specifying_quantity = multiply_value_specifying_quantity
+        return self
+
+    def with_use_effective_rank(self, use_effective_rank: bool) -> VerifyRankRequest:
+        self.use_effective_rank = use_effective_rank
         return self
 
     def with_duplication_avoider(self, duplication_avoider: str) -> VerifyRankRequest:
@@ -2756,7 +2775,8 @@ class VerifyRankRequest(core.Gs2Request):
             .with_verify_type(data.get('verifyType'))\
             .with_property_id(data.get('propertyId'))\
             .with_rank_value(data.get('rankValue'))\
-            .with_multiply_value_specifying_quantity(data.get('multiplyValueSpecifyingQuantity'))
+            .with_multiply_value_specifying_quantity(data.get('multiplyValueSpecifyingQuantity'))\
+            .with_use_effective_rank(data.get('useEffectiveRank'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -2767,6 +2787,7 @@ class VerifyRankRequest(core.Gs2Request):
             "propertyId": self.property_id,
             "rankValue": self.rank_value,
             "multiplyValueSpecifyingQuantity": self.multiply_value_specifying_quantity,
+            "useEffectiveRank": self.use_effective_rank,
         }
 
 
@@ -2780,6 +2801,7 @@ class VerifyRankByUserIdRequest(core.Gs2Request):
     property_id: str = None
     rank_value: int = None
     multiply_value_specifying_quantity: bool = None
+    use_effective_rank: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2809,6 +2831,10 @@ class VerifyRankByUserIdRequest(core.Gs2Request):
 
     def with_multiply_value_specifying_quantity(self, multiply_value_specifying_quantity: bool) -> VerifyRankByUserIdRequest:
         self.multiply_value_specifying_quantity = multiply_value_specifying_quantity
+        return self
+
+    def with_use_effective_rank(self, use_effective_rank: bool) -> VerifyRankByUserIdRequest:
+        self.use_effective_rank = use_effective_rank
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> VerifyRankByUserIdRequest:
@@ -2845,6 +2871,7 @@ class VerifyRankByUserIdRequest(core.Gs2Request):
             .with_property_id(data.get('propertyId'))\
             .with_rank_value(data.get('rankValue'))\
             .with_multiply_value_specifying_quantity(data.get('multiplyValueSpecifyingQuantity'))\
+            .with_use_effective_rank(data.get('useEffectiveRank'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2856,6 +2883,7 @@ class VerifyRankByUserIdRequest(core.Gs2Request):
             "propertyId": self.property_id,
             "rankValue": self.rank_value,
             "multiplyValueSpecifyingQuantity": self.multiply_value_specifying_quantity,
+            "useEffectiveRank": self.use_effective_rank,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -3301,6 +3329,7 @@ class MultiplyAcquireActionsByUserIdRequest(core.Gs2Request):
     rate_name: str = None
     acquire_actions: List[AcquireAction] = None
     base_rate: float = None
+    use_effective_rank: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -3330,6 +3359,10 @@ class MultiplyAcquireActionsByUserIdRequest(core.Gs2Request):
 
     def with_base_rate(self, base_rate: float) -> MultiplyAcquireActionsByUserIdRequest:
         self.base_rate = base_rate
+        return self
+
+    def with_use_effective_rank(self, use_effective_rank: bool) -> MultiplyAcquireActionsByUserIdRequest:
+        self.use_effective_rank = use_effective_rank
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> MultiplyAcquireActionsByUserIdRequest:
@@ -3369,6 +3402,7 @@ class MultiplyAcquireActionsByUserIdRequest(core.Gs2Request):
                 for i in range(len(data.get('acquireActions')))
             ])\
             .with_base_rate(data.get('baseRate'))\
+            .with_use_effective_rank(data.get('useEffectiveRank'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -3383,6 +3417,7 @@ class MultiplyAcquireActionsByUserIdRequest(core.Gs2Request):
                 for i in range(len(self.acquire_actions))
             ],
             "baseRate": self.base_rate,
+            "useEffectiveRank": self.use_effective_rank,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -3512,5 +3547,715 @@ class VerifyRankCapByStampTaskRequest(core.Gs2Request):
     def to_dict(self) -> Dict[str, Any]:
         return {
             "stampTask": self.stamp_task,
+            "keyId": self.key_id,
+        }
+
+
+class GetLevelSyncRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    experience_name: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> GetLevelSyncRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> GetLevelSyncRequest:
+        self.access_token = access_token
+        return self
+
+    def with_experience_name(self, experience_name: str) -> GetLevelSyncRequest:
+        self.experience_name = experience_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetLevelSyncRequest]:
+        if data is None:
+            return None
+        return GetLevelSyncRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_experience_name(data.get('experienceName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "experienceName": self.experience_name,
+        }
+
+
+class GetLevelSyncByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    experience_name: str = None
+    time_offset_token: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> GetLevelSyncByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> GetLevelSyncByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> GetLevelSyncByUserIdRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> GetLevelSyncByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetLevelSyncByUserIdRequest]:
+        if data is None:
+            return None
+        return GetLevelSyncByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "experienceName": self.experience_name,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class SetLevelSyncRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    experience_name: str = None
+    property_ids: List[str] = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SetLevelSyncRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> SetLevelSyncRequest:
+        self.access_token = access_token
+        return self
+
+    def with_experience_name(self, experience_name: str) -> SetLevelSyncRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_property_ids(self, property_ids: List[str]) -> SetLevelSyncRequest:
+        self.property_ids = property_ids
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SetLevelSyncRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncRequest]:
+        if data is None:
+            return None
+        return SetLevelSyncRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_property_ids(None if data.get('propertyIds') is None else [
+                data.get('propertyIds')[i]
+                for i in range(len(data.get('propertyIds')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "experienceName": self.experience_name,
+            "propertyIds": None if self.property_ids is None else [
+                self.property_ids[i]
+                for i in range(len(self.property_ids))
+            ],
+        }
+
+
+class SetLevelSyncByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    experience_name: str = None
+    property_ids: List[str] = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SetLevelSyncByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> SetLevelSyncByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> SetLevelSyncByUserIdRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_property_ids(self, property_ids: List[str]) -> SetLevelSyncByUserIdRequest:
+        self.property_ids = property_ids
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> SetLevelSyncByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SetLevelSyncByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncByUserIdRequest]:
+        if data is None:
+            return None
+        return SetLevelSyncByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_property_ids(None if data.get('propertyIds') is None else [
+                data.get('propertyIds')[i]
+                for i in range(len(data.get('propertyIds')))
+            ])\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "experienceName": self.experience_name,
+            "propertyIds": None if self.property_ids is None else [
+                self.property_ids[i]
+                for i in range(len(self.property_ids))
+            ],
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class SetLevelSyncCapacityByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    experience_name: str = None
+    capacity: int = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SetLevelSyncCapacityByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> SetLevelSyncCapacityByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> SetLevelSyncCapacityByUserIdRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_capacity(self, capacity: int) -> SetLevelSyncCapacityByUserIdRequest:
+        self.capacity = capacity
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> SetLevelSyncCapacityByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SetLevelSyncCapacityByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncCapacityByUserIdRequest]:
+        if data is None:
+            return None
+        return SetLevelSyncCapacityByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_capacity(data.get('capacity'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "experienceName": self.experience_name,
+            "capacity": self.capacity,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class AddLevelSyncCapacityByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    experience_name: str = None
+    capacity: int = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> AddLevelSyncCapacityByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> AddLevelSyncCapacityByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> AddLevelSyncCapacityByUserIdRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_capacity(self, capacity: int) -> AddLevelSyncCapacityByUserIdRequest:
+        self.capacity = capacity
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> AddLevelSyncCapacityByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> AddLevelSyncCapacityByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddLevelSyncCapacityByUserIdRequest]:
+        if data is None:
+            return None
+        return AddLevelSyncCapacityByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_capacity(data.get('capacity'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "experienceName": self.experience_name,
+            "capacity": self.capacity,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class SubLevelSyncCapacityRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    experience_name: str = None
+    capacity: int = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SubLevelSyncCapacityRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> SubLevelSyncCapacityRequest:
+        self.access_token = access_token
+        return self
+
+    def with_experience_name(self, experience_name: str) -> SubLevelSyncCapacityRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_capacity(self, capacity: int) -> SubLevelSyncCapacityRequest:
+        self.capacity = capacity
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SubLevelSyncCapacityRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SubLevelSyncCapacityRequest]:
+        if data is None:
+            return None
+        return SubLevelSyncCapacityRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_capacity(data.get('capacity'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "experienceName": self.experience_name,
+            "capacity": self.capacity,
+        }
+
+
+class SubLevelSyncCapacityByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    experience_name: str = None
+    capacity: int = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> SubLevelSyncCapacityByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> SubLevelSyncCapacityByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> SubLevelSyncCapacityByUserIdRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_capacity(self, capacity: int) -> SubLevelSyncCapacityByUserIdRequest:
+        self.capacity = capacity
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> SubLevelSyncCapacityByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> SubLevelSyncCapacityByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SubLevelSyncCapacityByUserIdRequest]:
+        if data is None:
+            return None
+        return SubLevelSyncCapacityByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_capacity(data.get('capacity'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "experienceName": self.experience_name,
+            "capacity": self.capacity,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DeleteLevelSyncByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    experience_name: str = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DeleteLevelSyncByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> DeleteLevelSyncByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_experience_name(self, experience_name: str) -> DeleteLevelSyncByUserIdRequest:
+        self.experience_name = experience_name
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> DeleteLevelSyncByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> DeleteLevelSyncByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteLevelSyncByUserIdRequest]:
+        if data is None:
+            return None
+        return DeleteLevelSyncByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_experience_name(data.get('experienceName'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "experienceName": self.experience_name,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class AddLevelSyncCapacityByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> AddLevelSyncCapacityByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> AddLevelSyncCapacityByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddLevelSyncCapacityByStampSheetRequest]:
+        if data is None:
+            return None
+        return AddLevelSyncCapacityByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
+            "keyId": self.key_id,
+        }
+
+
+class SubLevelSyncCapacityByStampTaskRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_task: str = None
+    key_id: str = None
+
+    def with_stamp_task(self, stamp_task: str) -> SubLevelSyncCapacityByStampTaskRequest:
+        self.stamp_task = stamp_task
+        return self
+
+    def with_key_id(self, key_id: str) -> SubLevelSyncCapacityByStampTaskRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SubLevelSyncCapacityByStampTaskRequest]:
+        if data is None:
+            return None
+        return SubLevelSyncCapacityByStampTaskRequest()\
+            .with_stamp_task(data.get('stampTask'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampTask": self.stamp_task,
+            "keyId": self.key_id,
+        }
+
+
+class SetLevelSyncCapacityByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> SetLevelSyncCapacityByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> SetLevelSyncCapacityByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncCapacityByStampSheetRequest]:
+        if data is None:
+            return None
+        return SetLevelSyncCapacityByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
             "keyId": self.key_id,
         }

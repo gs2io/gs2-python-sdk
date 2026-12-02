@@ -2300,3 +2300,509 @@ class VerifyRankCapByStampTaskResult(core.Gs2Result):
             "item": self.item.to_dict() if self.item else None,
             "newContextStack": self.new_context_stack,
         }
+
+
+class GetLevelSyncResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> GetLevelSyncResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> GetLevelSyncResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetLevelSyncResult]:
+        if data is None:
+            return None
+        return GetLevelSyncResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class GetLevelSyncByUserIdResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> GetLevelSyncByUserIdResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> GetLevelSyncByUserIdResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetLevelSyncByUserIdResult]:
+        if data is None:
+            return None
+        return GetLevelSyncByUserIdResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class SetLevelSyncResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> SetLevelSyncResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SetLevelSyncResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncResult]:
+        if data is None:
+            return None
+        return SetLevelSyncResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class SetLevelSyncByUserIdResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> SetLevelSyncByUserIdResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SetLevelSyncByUserIdResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncByUserIdResult]:
+        if data is None:
+            return None
+        return SetLevelSyncByUserIdResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class SetLevelSyncCapacityByUserIdResult(core.Gs2Result):
+    item: LevelSync = None
+    old: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> SetLevelSyncCapacityByUserIdResult:
+        self.item = item
+        return self
+
+    def with_old(self, old: LevelSync) -> SetLevelSyncCapacityByUserIdResult:
+        self.old = old
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SetLevelSyncCapacityByUserIdResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncCapacityByUserIdResult]:
+        if data is None:
+            return None
+        return SetLevelSyncCapacityByUserIdResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_old(LevelSync.from_dict(data.get('old')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "old": self.old.to_dict() if self.old else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class AddLevelSyncCapacityByUserIdResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> AddLevelSyncCapacityByUserIdResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> AddLevelSyncCapacityByUserIdResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddLevelSyncCapacityByUserIdResult]:
+        if data is None:
+            return None
+        return AddLevelSyncCapacityByUserIdResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class SubLevelSyncCapacityResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> SubLevelSyncCapacityResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SubLevelSyncCapacityResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SubLevelSyncCapacityResult]:
+        if data is None:
+            return None
+        return SubLevelSyncCapacityResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class SubLevelSyncCapacityByUserIdResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> SubLevelSyncCapacityByUserIdResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SubLevelSyncCapacityByUserIdResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SubLevelSyncCapacityByUserIdResult]:
+        if data is None:
+            return None
+        return SubLevelSyncCapacityByUserIdResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class DeleteLevelSyncByUserIdResult(core.Gs2Result):
+    item: LevelSync = None
+
+    def with_item(self, item: LevelSync) -> DeleteLevelSyncByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteLevelSyncByUserIdResult]:
+        if data is None:
+            return None
+        return DeleteLevelSyncByUserIdResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class AddLevelSyncCapacityByStampSheetResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> AddLevelSyncCapacityByStampSheetResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> AddLevelSyncCapacityByStampSheetResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddLevelSyncCapacityByStampSheetResult]:
+        if data is None:
+            return None
+        return AddLevelSyncCapacityByStampSheetResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
+
+
+class SubLevelSyncCapacityByStampTaskResult(core.Gs2Result):
+    item: LevelSync = None
+    experience_model: ExperienceModel = None
+    new_context_stack: str = None
+
+    def with_item(self, item: LevelSync) -> SubLevelSyncCapacityByStampTaskResult:
+        self.item = item
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SubLevelSyncCapacityByStampTaskResult:
+        self.experience_model = experience_model
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> SubLevelSyncCapacityByStampTaskResult:
+        self.new_context_stack = new_context_stack
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SubLevelSyncCapacityByStampTaskResult]:
+        if data is None:
+            return None
+        return SubLevelSyncCapacityByStampTaskResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))\
+            .with_new_context_stack(data.get('newContextStack'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+            "newContextStack": self.new_context_stack,
+        }
+
+
+class SetLevelSyncCapacityByStampSheetResult(core.Gs2Result):
+    item: LevelSync = None
+    old: LevelSync = None
+    experience_model: ExperienceModel = None
+
+    def with_item(self, item: LevelSync) -> SetLevelSyncCapacityByStampSheetResult:
+        self.item = item
+        return self
+
+    def with_old(self, old: LevelSync) -> SetLevelSyncCapacityByStampSheetResult:
+        self.old = old
+        return self
+
+    def with_experience_model(self, experience_model: ExperienceModel) -> SetLevelSyncCapacityByStampSheetResult:
+        self.experience_model = experience_model
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[SetLevelSyncCapacityByStampSheetResult]:
+        if data is None:
+            return None
+        return SetLevelSyncCapacityByStampSheetResult()\
+            .with_item(LevelSync.from_dict(data.get('item')))\
+            .with_old(LevelSync.from_dict(data.get('old')))\
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "old": self.old.to_dict() if self.old else None,
+            "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+        }
