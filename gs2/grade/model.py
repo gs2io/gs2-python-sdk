@@ -771,6 +771,7 @@ class GradeModel(core.Gs2Model):
     metadata: str = None
     default_grades: List[DefaultGradeModel] = None
     experience_model_id: str = None
+    acquire_experience_suffix: str = None
     grade_entries: List[GradeEntryModel] = None
     acquire_action_rates: List[AcquireActionRate] = None
 
@@ -792,6 +793,10 @@ class GradeModel(core.Gs2Model):
 
     def with_experience_model_id(self, experience_model_id: str) -> GradeModel:
         self.experience_model_id = experience_model_id
+        return self
+
+    def with_acquire_experience_suffix(self, acquire_experience_suffix: str) -> GradeModel:
+        self.acquire_experience_suffix = acquire_experience_suffix
         return self
 
     def with_grade_entries(self, grade_entries: List[GradeEntryModel]) -> GradeModel:
@@ -884,6 +889,7 @@ class GradeModel(core.Gs2Model):
                 for i in range(len(data.get('defaultGrades')))
             ])\
             .with_experience_model_id(data.get('experienceModelId'))\
+            .with_acquire_experience_suffix(data.get('acquireExperienceSuffix'))\
             .with_grade_entries(None if data.get('gradeEntries') is None else [
                 GradeEntryModel.from_dict(data.get('gradeEntries')[i])
                 for i in range(len(data.get('gradeEntries')))
@@ -903,6 +909,7 @@ class GradeModel(core.Gs2Model):
                 for i in range(len(self.default_grades))
             ],
             "experienceModelId": self.experience_model_id,
+            "acquireExperienceSuffix": self.acquire_experience_suffix,
             "gradeEntries": None if self.grade_entries is None else [
                 self.grade_entries[i].to_dict() if self.grade_entries[i] else None
                 for i in range(len(self.grade_entries))
@@ -921,6 +928,7 @@ class GradeModelMaster(core.Gs2Model):
     metadata: str = None
     default_grades: List[DefaultGradeModel] = None
     experience_model_id: str = None
+    acquire_experience_suffix: str = None
     grade_entries: List[GradeEntryModel] = None
     acquire_action_rates: List[AcquireActionRate] = None
     created_at: int = None
@@ -949,6 +957,10 @@ class GradeModelMaster(core.Gs2Model):
 
     def with_experience_model_id(self, experience_model_id: str) -> GradeModelMaster:
         self.experience_model_id = experience_model_id
+        return self
+
+    def with_acquire_experience_suffix(self, acquire_experience_suffix: str) -> GradeModelMaster:
+        self.acquire_experience_suffix = acquire_experience_suffix
         return self
 
     def with_grade_entries(self, grade_entries: List[GradeEntryModel]) -> GradeModelMaster:
@@ -1054,6 +1066,7 @@ class GradeModelMaster(core.Gs2Model):
                 for i in range(len(data.get('defaultGrades')))
             ])\
             .with_experience_model_id(data.get('experienceModelId'))\
+            .with_acquire_experience_suffix(data.get('acquireExperienceSuffix'))\
             .with_grade_entries(None if data.get('gradeEntries') is None else [
                 GradeEntryModel.from_dict(data.get('gradeEntries')[i])
                 for i in range(len(data.get('gradeEntries')))
@@ -1077,6 +1090,7 @@ class GradeModelMaster(core.Gs2Model):
                 for i in range(len(self.default_grades))
             ],
             "experienceModelId": self.experience_model_id,
+            "acquireExperienceSuffix": self.acquire_experience_suffix,
             "gradeEntries": None if self.grade_entries is None else [
                 self.grade_entries[i].to_dict() if self.grade_entries[i] else None
                 for i in range(len(self.grade_entries))

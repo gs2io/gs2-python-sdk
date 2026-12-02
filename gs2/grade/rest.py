@@ -1177,6 +1177,8 @@ class Gs2GradeRestClient(rest.AbstractGs2RestClient):
             ]
         if request.experience_model_id is not None:
             body["experienceModelId"] = request.experience_model_id
+        if request.acquire_experience_suffix is not None:
+            body["acquireExperienceSuffix"] = request.acquire_experience_suffix
         if request.grade_entries is not None:
             body["gradeEntries"] = [
                 item.to_dict()
@@ -1344,6 +1346,8 @@ class Gs2GradeRestClient(rest.AbstractGs2RestClient):
             ]
         if request.experience_model_id is not None:
             body["experienceModelId"] = request.experience_model_id
+        if request.acquire_experience_suffix is not None:
+            body["acquireExperienceSuffix"] = request.acquire_experience_suffix
         if request.grade_entries is not None:
             body["gradeEntries"] = [
                 item.to_dict()
