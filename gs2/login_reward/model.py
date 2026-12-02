@@ -485,6 +485,8 @@ class ReceiveStatus(core.Gs2Model):
     user_id: str = None
     received_steps: List[bool] = None
     last_received_at: int = None
+    receivable: bool = None
+    next_receivable_at: int = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -507,6 +509,14 @@ class ReceiveStatus(core.Gs2Model):
 
     def with_last_received_at(self, last_received_at: int) -> ReceiveStatus:
         self.last_received_at = last_received_at
+        return self
+
+    def with_receivable(self, receivable: bool) -> ReceiveStatus:
+        self.receivable = receivable
+        return self
+
+    def with_next_receivable_at(self, next_receivable_at: int) -> ReceiveStatus:
+        self.next_receivable_at = next_receivable_at
         return self
 
     def with_created_at(self, created_at: int) -> ReceiveStatus:
@@ -615,6 +625,8 @@ class ReceiveStatus(core.Gs2Model):
                 for i in range(len(data.get('receivedSteps')))
             ])\
             .with_last_received_at(data.get('lastReceivedAt'))\
+            .with_receivable(data.get('receivable'))\
+            .with_next_receivable_at(data.get('nextReceivableAt'))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -629,6 +641,8 @@ class ReceiveStatus(core.Gs2Model):
                 for i in range(len(self.received_steps))
             ],
             "lastReceivedAt": self.last_received_at,
+            "receivable": self.receivable,
+            "nextReceivableAt": self.next_receivable_at,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,
