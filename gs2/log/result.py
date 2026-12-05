@@ -1871,3 +1871,130 @@ class DescribeLabelValuesResult(core.Gs2Result):
             ],
             "nextPageToken": self.next_page_token,
         }
+
+
+class QueryResourceFlowResult(core.Gs2Result):
+    nodes: List[ResourceFlowNode] = None
+    links: List[ResourceFlowLink] = None
+    triggers: List[ResourceFlowTrigger] = None
+    acquired: float = None
+    consumed: float = None
+    units: int = None
+
+    def with_nodes(self, nodes: List[ResourceFlowNode]) -> QueryResourceFlowResult:
+        self.nodes = nodes
+        return self
+
+    def with_links(self, links: List[ResourceFlowLink]) -> QueryResourceFlowResult:
+        self.links = links
+        return self
+
+    def with_triggers(self, triggers: List[ResourceFlowTrigger]) -> QueryResourceFlowResult:
+        self.triggers = triggers
+        return self
+
+    def with_acquired(self, acquired: float) -> QueryResourceFlowResult:
+        self.acquired = acquired
+        return self
+
+    def with_consumed(self, consumed: float) -> QueryResourceFlowResult:
+        self.consumed = consumed
+        return self
+
+    def with_units(self, units: int) -> QueryResourceFlowResult:
+        self.units = units
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[QueryResourceFlowResult]:
+        if data is None:
+            return None
+        return QueryResourceFlowResult()\
+            .with_nodes(None if data.get('nodes') is None else [
+                ResourceFlowNode.from_dict(data.get('nodes')[i])
+                for i in range(len(data.get('nodes')))
+            ])\
+            .with_links(None if data.get('links') is None else [
+                ResourceFlowLink.from_dict(data.get('links')[i])
+                for i in range(len(data.get('links')))
+            ])\
+            .with_triggers(None if data.get('triggers') is None else [
+                ResourceFlowTrigger.from_dict(data.get('triggers')[i])
+                for i in range(len(data.get('triggers')))
+            ])\
+            .with_acquired(data.get('acquired'))\
+            .with_consumed(data.get('consumed'))\
+            .with_units(data.get('units'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "nodes": None if self.nodes is None else [
+                self.nodes[i].to_dict() if self.nodes[i] else None
+                for i in range(len(self.nodes))
+            ],
+            "links": None if self.links is None else [
+                self.links[i].to_dict() if self.links[i] else None
+                for i in range(len(self.links))
+            ],
+            "triggers": None if self.triggers is None else [
+                self.triggers[i].to_dict() if self.triggers[i] else None
+                for i in range(len(self.triggers))
+            ],
+            "acquired": self.acquired,
+            "consumed": self.consumed,
+            "units": self.units,
+        }
+
+
+class DescribeResourceFlowPivotsResult(core.Gs2Result):
+    items: List[ResourceFlowPivot] = None
+
+    def with_items(self, items: List[ResourceFlowPivot]) -> DescribeResourceFlowPivotsResult:
+        self.items = items
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeResourceFlowPivotsResult]:
+        if data is None:
+            return None
+        return DescribeResourceFlowPivotsResult()\
+            .with_items(None if data.get('items') is None else [
+                ResourceFlowPivot.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+        }

@@ -60,6 +60,205 @@ class InGameLogTag(core.Gs2Model):
         }
 
 
+class ResourceFlowTrigger(core.Gs2Model):
+    key: str = None
+    count: float = None
+
+    def with_key(self, key: str) -> ResourceFlowTrigger:
+        self.key = key
+        return self
+
+    def with_count(self, count: float) -> ResourceFlowTrigger:
+        self.count = count
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ResourceFlowTrigger]:
+        if data is None:
+            return None
+        return ResourceFlowTrigger()\
+            .with_key(data.get('key'))\
+            .with_count(data.get('count'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "key": self.key,
+            "count": self.count,
+        }
+
+
+class ResourceFlowPivot(core.Gs2Model):
+    pivot_type: str = None
+    key: str = None
+    units: int = None
+
+    def with_pivot_type(self, pivot_type: str) -> ResourceFlowPivot:
+        self.pivot_type = pivot_type
+        return self
+
+    def with_key(self, key: str) -> ResourceFlowPivot:
+        self.key = key
+        return self
+
+    def with_units(self, units: int) -> ResourceFlowPivot:
+        self.units = units
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ResourceFlowPivot]:
+        if data is None:
+            return None
+        return ResourceFlowPivot()\
+            .with_pivot_type(data.get('pivotType'))\
+            .with_key(data.get('key'))\
+            .with_units(data.get('units'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "pivotType": self.pivot_type,
+            "key": self.key,
+            "units": self.units,
+        }
+
+
+class ResourceFlowLink(core.Gs2Model):
+    source: int = None
+    target: int = None
+    value: float = None
+    units: int = None
+    amount: float = None
+
+    def with_source(self, source: int) -> ResourceFlowLink:
+        self.source = source
+        return self
+
+    def with_target(self, target: int) -> ResourceFlowLink:
+        self.target = target
+        return self
+
+    def with_value(self, value: float) -> ResourceFlowLink:
+        self.value = value
+        return self
+
+    def with_units(self, units: int) -> ResourceFlowLink:
+        self.units = units
+        return self
+
+    def with_amount(self, amount: float) -> ResourceFlowLink:
+        self.amount = amount
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ResourceFlowLink]:
+        if data is None:
+            return None
+        return ResourceFlowLink()\
+            .with_source(data.get('source'))\
+            .with_target(data.get('target'))\
+            .with_value(data.get('value'))\
+            .with_units(data.get('units'))\
+            .with_amount(data.get('amount'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "source": self.source,
+            "target": self.target,
+            "value": self.value,
+            "units": self.units,
+            "amount": self.amount,
+        }
+
+
+class ResourceFlowNode(core.Gs2Model):
+    column: int = None
+    kind: str = None
+    key: str = None
+
+    def with_column(self, column: int) -> ResourceFlowNode:
+        self.column = column
+        return self
+
+    def with_kind(self, kind: str) -> ResourceFlowNode:
+        self.kind = kind
+        return self
+
+    def with_key(self, key: str) -> ResourceFlowNode:
+        self.key = key
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ResourceFlowNode]:
+        if data is None:
+            return None
+        return ResourceFlowNode()\
+            .with_column(data.get('column'))\
+            .with_kind(data.get('kind'))\
+            .with_key(data.get('key'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "column": self.column,
+            "kind": self.kind,
+            "key": self.key,
+        }
+
+
 class MetricModel(core.Gs2Model):
     name: str = None
     type: str = None

@@ -2894,3 +2894,124 @@ class DescribeLabelValuesRequest(core.Gs2Request):
             "pageToken": self.page_token,
             "limit": self.limit,
         }
+
+
+class QueryResourceFlowRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    begin: int = None
+    end: int = None
+    pivot_type: str = None
+    pivot_key: str = None
+    max_nodes_per_column: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> QueryResourceFlowRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_begin(self, begin: int) -> QueryResourceFlowRequest:
+        self.begin = begin
+        return self
+
+    def with_end(self, end: int) -> QueryResourceFlowRequest:
+        self.end = end
+        return self
+
+    def with_pivot_type(self, pivot_type: str) -> QueryResourceFlowRequest:
+        self.pivot_type = pivot_type
+        return self
+
+    def with_pivot_key(self, pivot_key: str) -> QueryResourceFlowRequest:
+        self.pivot_key = pivot_key
+        return self
+
+    def with_max_nodes_per_column(self, max_nodes_per_column: int) -> QueryResourceFlowRequest:
+        self.max_nodes_per_column = max_nodes_per_column
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[QueryResourceFlowRequest]:
+        if data is None:
+            return None
+        return QueryResourceFlowRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_begin(data.get('begin'))\
+            .with_end(data.get('end'))\
+            .with_pivot_type(data.get('pivotType'))\
+            .with_pivot_key(data.get('pivotKey'))\
+            .with_max_nodes_per_column(data.get('maxNodesPerColumn'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "begin": self.begin,
+            "end": self.end,
+            "pivotType": self.pivot_type,
+            "pivotKey": self.pivot_key,
+            "maxNodesPerColumn": self.max_nodes_per_column,
+        }
+
+
+class DescribeResourceFlowPivotsRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    begin: int = None
+    end: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeResourceFlowPivotsRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_begin(self, begin: int) -> DescribeResourceFlowPivotsRequest:
+        self.begin = begin
+        return self
+
+    def with_end(self, end: int) -> DescribeResourceFlowPivotsRequest:
+        self.end = end
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeResourceFlowPivotsRequest]:
+        if data is None:
+            return None
+        return DescribeResourceFlowPivotsRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_begin(data.get('begin'))\
+            .with_end(data.get('end'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "begin": self.begin,
+            "end": self.end,
+        }

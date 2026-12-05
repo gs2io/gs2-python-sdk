@@ -3431,3 +3431,161 @@ class Gs2LogRestClient(rest.AbstractGs2RestClient):
         if async_result[0].error:
             raise async_result[0].error
         return async_result[0].result
+
+    def _query_resource_flow(
+        self,
+        request: QueryResourceFlowRequest,
+        callback: Callable[[AsyncResult[QueryResourceFlowResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='log',
+            region=self.session.region,
+        ) + "/{namespaceName}/metrics/resourceFlow".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.begin is not None:
+            body["begin"] = request.begin
+        if request.end is not None:
+            body["end"] = request.end
+        if request.pivot_type is not None:
+            body["pivotType"] = request.pivot_type
+        if request.pivot_key is not None:
+            body["pivotKey"] = request.pivot_key
+        if request.max_nodes_per_column is not None:
+            body["maxNodesPerColumn"] = request.max_nodes_per_column
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=QueryResourceFlowResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def query_resource_flow(
+        self,
+        request: QueryResourceFlowRequest,
+    ) -> QueryResourceFlowResult:
+        async_result = []
+        with timeout(30):
+            self._query_resource_flow(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def query_resource_flow_async(
+        self,
+        request: QueryResourceFlowRequest,
+    ) -> QueryResourceFlowResult:
+        async_result = []
+        self._query_resource_flow(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_resource_flow_pivots(
+        self,
+        request: DescribeResourceFlowPivotsRequest,
+        callback: Callable[[AsyncResult[DescribeResourceFlowPivotsResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='log',
+            region=self.session.region,
+        ) + "/{namespaceName}/metrics/resourceFlow/pivots".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.begin is not None:
+            body["begin"] = request.begin
+        if request.end is not None:
+            body["end"] = request.end
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=DescribeResourceFlowPivotsResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_resource_flow_pivots(
+        self,
+        request: DescribeResourceFlowPivotsRequest,
+    ) -> DescribeResourceFlowPivotsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_resource_flow_pivots(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_resource_flow_pivots_async(
+        self,
+        request: DescribeResourceFlowPivotsRequest,
+    ) -> DescribeResourceFlowPivotsResult:
+        async_result = []
+        self._describe_resource_flow_pivots(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
