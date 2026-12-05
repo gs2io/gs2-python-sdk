@@ -764,9 +764,14 @@ class ReceiveGlobalMessageByUserIdResult(core.Gs2Result):
 
 class OpenMessageResult(core.Gs2Result):
     item: Message = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Message) -> OpenMessageResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> OpenMessageResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -788,19 +793,32 @@ class OpenMessageResult(core.Gs2Result):
         if data is None:
             return None
         return OpenMessageResult()\
-            .with_item(Message.from_dict(data.get('item')))
+            .with_item(Message.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class OpenMessageByUserIdResult(core.Gs2Result):
     item: Message = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Message) -> OpenMessageByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> OpenMessageByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -822,11 +840,19 @@ class OpenMessageByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return OpenMessageByUserIdResult()\
-            .with_item(Message.from_dict(data.get('item')))
+            .with_item(Message.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -1208,11 +1234,50 @@ class BatchReadMessagesByUserIdResult(core.Gs2Result):
         }
 
 
+class RestoreMessageByUserIdResult(core.Gs2Result):
+    item: Message = None
+
+    def with_item(self, item: Message) -> RestoreMessageByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreMessageByUserIdResult]:
+        if data is None:
+            return None
+        return RestoreMessageByUserIdResult()\
+            .with_item(Message.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DeleteMessageResult(core.Gs2Result):
     item: Message = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Message) -> DeleteMessageResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DeleteMessageResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1234,19 +1299,32 @@ class DeleteMessageResult(core.Gs2Result):
         if data is None:
             return None
         return DeleteMessageResult()\
-            .with_item(Message.from_dict(data.get('item')))
+            .with_item(Message.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class DeleteMessageByUserIdResult(core.Gs2Result):
     item: Message = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Message) -> DeleteMessageByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DeleteMessageByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1268,11 +1346,19 @@ class DeleteMessageByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return DeleteMessageByUserIdResult()\
-            .with_item(Message.from_dict(data.get('item')))
+            .with_item(Message.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -1302,6 +1388,74 @@ class SendByStampSheetResult(core.Gs2Result):
         if data is None:
             return None
         return SendByStampSheetResult()\
+            .with_item(Message.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class CloseByStampSheetResult(core.Gs2Result):
+    item: Message = None
+
+    def with_item(self, item: Message) -> CloseByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[CloseByStampSheetResult]:
+        if data is None:
+            return None
+        return CloseByStampSheetResult()\
+            .with_item(Message.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class RestoreByStampSheetResult(core.Gs2Result):
+    item: Message = None
+
+    def with_item(self, item: Message) -> RestoreByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreByStampSheetResult]:
+        if data is None:
+            return None
+        return RestoreByStampSheetResult()\
             .with_item(Message.from_dict(data.get('item')))
 
     def to_dict(self) -> Dict[str, Any]:

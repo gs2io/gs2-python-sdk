@@ -685,6 +685,7 @@ class DepositByUserIdResult(core.Gs2Result):
 class WithdrawResult(core.Gs2Result):
     item: Wallet = None
     withdraw_transactions: List[DepositTransaction] = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Wallet) -> WithdrawResult:
         self.item = item
@@ -692,6 +693,10 @@ class WithdrawResult(core.Gs2Result):
 
     def with_withdraw_transactions(self, withdraw_transactions: List[DepositTransaction]) -> WithdrawResult:
         self.withdraw_transactions = withdraw_transactions
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> WithdrawResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -717,6 +722,10 @@ class WithdrawResult(core.Gs2Result):
             .with_withdraw_transactions(None if data.get('withdrawTransactions') is None else [
                 DepositTransaction.from_dict(data.get('withdrawTransactions')[i])
                 for i in range(len(data.get('withdrawTransactions')))
+            ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -726,12 +735,17 @@ class WithdrawResult(core.Gs2Result):
                 self.withdraw_transactions[i].to_dict() if self.withdraw_transactions[i] else None
                 for i in range(len(self.withdraw_transactions))
             ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class WithdrawByUserIdResult(core.Gs2Result):
     item: Wallet = None
     withdraw_transactions: List[DepositTransaction] = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Wallet) -> WithdrawByUserIdResult:
         self.item = item
@@ -739,6 +753,10 @@ class WithdrawByUserIdResult(core.Gs2Result):
 
     def with_withdraw_transactions(self, withdraw_transactions: List[DepositTransaction]) -> WithdrawByUserIdResult:
         self.withdraw_transactions = withdraw_transactions
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> WithdrawByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -764,6 +782,10 @@ class WithdrawByUserIdResult(core.Gs2Result):
             .with_withdraw_transactions(None if data.get('withdrawTransactions') is None else [
                 DepositTransaction.from_dict(data.get('withdrawTransactions')[i])
                 for i in range(len(data.get('withdrawTransactions')))
+            ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -772,6 +794,10 @@ class WithdrawByUserIdResult(core.Gs2Result):
             "withdrawTransactions": None if self.withdraw_transactions is None else [
                 self.withdraw_transactions[i].to_dict() if self.withdraw_transactions[i] else None
                 for i in range(len(self.withdraw_transactions))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
         }
 

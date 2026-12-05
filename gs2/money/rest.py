@@ -1428,6 +1428,8 @@ class Gs2MoneyRestClient(rest.AbstractGs2RestClient):
             body["price"] = request.price
         if request.count is not None:
             body["count"] = request.count
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -1591,6 +1593,8 @@ class Gs2MoneyRestClient(rest.AbstractGs2RestClient):
             body["count"] = request.count
         if request.paid_only is not None:
             body["paidOnly"] = request.paid_only
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

@@ -594,6 +594,7 @@ class Await(core.Gs2Model):
     count: int = None
     skip_seconds: int = None
     config: List[Config] = None
+    revert_acquire_actions: List[AcquireAction] = None
     acquirable_at: int = None
     exchanged_at: int = None
     created_at: int = None
@@ -625,6 +626,10 @@ class Await(core.Gs2Model):
 
     def with_config(self, config: List[Config]) -> Await:
         self.config = config
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> Await:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def with_acquirable_at(self, acquirable_at: int) -> Await:
@@ -739,6 +744,10 @@ class Await(core.Gs2Model):
                 Config.from_dict(data.get('config')[i])
                 for i in range(len(data.get('config')))
             ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])\
             .with_acquirable_at(data.get('acquirableAt'))\
             .with_exchanged_at(data.get('exchangedAt'))\
             .with_created_at(data.get('createdAt'))\
@@ -755,6 +764,10 @@ class Await(core.Gs2Model):
             "config": None if self.config is None else [
                 self.config[i].to_dict() if self.config[i] else None
                 for i in range(len(self.config))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
             "acquirableAt": self.acquirable_at,
             "exchangedAt": self.exchanged_at,
@@ -1215,6 +1228,8 @@ class RateModelMaster(core.Gs2Model):
     timing_type: str = None
     lock_time: int = None
     acquire_actions: List[AcquireAction] = None
+    cancel_mode: str = None
+    cancel_acquire_actions: List[AcquireAction] = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -1253,6 +1268,14 @@ class RateModelMaster(core.Gs2Model):
 
     def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> RateModelMaster:
         self.acquire_actions = acquire_actions
+        return self
+
+    def with_cancel_mode(self, cancel_mode: str) -> RateModelMaster:
+        self.cancel_mode = cancel_mode
+        return self
+
+    def with_cancel_acquire_actions(self, cancel_acquire_actions: List[AcquireAction]) -> RateModelMaster:
+        self.cancel_acquire_actions = cancel_acquire_actions
         return self
 
     def with_created_at(self, created_at: int) -> RateModelMaster:
@@ -1359,6 +1382,11 @@ class RateModelMaster(core.Gs2Model):
                 AcquireAction.from_dict(data.get('acquireActions')[i])
                 for i in range(len(data.get('acquireActions')))
             ])\
+            .with_cancel_mode(data.get('cancelMode'))\
+            .with_cancel_acquire_actions(None if data.get('cancelAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('cancelAcquireActions')[i])
+                for i in range(len(data.get('cancelAcquireActions')))
+            ])\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -1383,6 +1411,11 @@ class RateModelMaster(core.Gs2Model):
                 self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
                 for i in range(len(self.acquire_actions))
             ],
+            "cancelMode": self.cancel_mode,
+            "cancelAcquireActions": None if self.cancel_acquire_actions is None else [
+                self.cancel_acquire_actions[i].to_dict() if self.cancel_acquire_actions[i] else None
+                for i in range(len(self.cancel_acquire_actions))
+            ],
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,
@@ -1398,6 +1431,8 @@ class RateModel(core.Gs2Model):
     timing_type: str = None
     lock_time: int = None
     acquire_actions: List[AcquireAction] = None
+    cancel_mode: str = None
+    cancel_acquire_actions: List[AcquireAction] = None
 
     def with_rate_model_id(self, rate_model_id: str) -> RateModel:
         self.rate_model_id = rate_model_id
@@ -1429,6 +1464,14 @@ class RateModel(core.Gs2Model):
 
     def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> RateModel:
         self.acquire_actions = acquire_actions
+        return self
+
+    def with_cancel_mode(self, cancel_mode: str) -> RateModel:
+        self.cancel_mode = cancel_mode
+        return self
+
+    def with_cancel_acquire_actions(self, cancel_acquire_actions: List[AcquireAction]) -> RateModel:
+        self.cancel_acquire_actions = cancel_acquire_actions
         return self
 
     @classmethod
@@ -1521,6 +1564,11 @@ class RateModel(core.Gs2Model):
             .with_acquire_actions(None if data.get('acquireActions') is None else [
                 AcquireAction.from_dict(data.get('acquireActions')[i])
                 for i in range(len(data.get('acquireActions')))
+            ])\
+            .with_cancel_mode(data.get('cancelMode'))\
+            .with_cancel_acquire_actions(None if data.get('cancelAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('cancelAcquireActions')[i])
+                for i in range(len(data.get('cancelAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1541,6 +1589,11 @@ class RateModel(core.Gs2Model):
             "acquireActions": None if self.acquire_actions is None else [
                 self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
                 for i in range(len(self.acquire_actions))
+            ],
+            "cancelMode": self.cancel_mode,
+            "cancelAcquireActions": None if self.cancel_acquire_actions is None else [
+                self.cancel_acquire_actions[i].to_dict() if self.cancel_acquire_actions[i] else None
+                for i in range(len(self.cancel_acquire_actions))
             ],
         }
 

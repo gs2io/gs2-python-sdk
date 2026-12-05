@@ -568,6 +568,7 @@ class Status(core.Gs2Model):
     user_id: str = None
     property_id: str = None
     released_node_names: List[str] = None
+    revert_acquire_actions: List[AcquireAction] = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -586,6 +587,10 @@ class Status(core.Gs2Model):
 
     def with_released_node_names(self, released_node_names: List[str]) -> Status:
         self.released_node_names = released_node_names
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> Status:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def with_created_at(self, created_at: int) -> Status:
@@ -693,6 +698,10 @@ class Status(core.Gs2Model):
                 data.get('releasedNodeNames')[i]
                 for i in range(len(data.get('releasedNodeNames')))
             ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -705,6 +714,10 @@ class Status(core.Gs2Model):
             "releasedNodeNames": None if self.released_node_names is None else [
                 self.released_node_names[i]
                 for i in range(len(self.released_node_names))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
@@ -719,7 +732,6 @@ class NodeModelMaster(core.Gs2Model):
     metadata: str = None
     release_verify_actions: List[VerifyAction] = None
     release_consume_actions: List[ConsumeAction] = None
-    restrain_return_rate: float = None
     premise_node_names: List[str] = None
     created_at: int = None
     updated_at: int = None
@@ -747,10 +759,6 @@ class NodeModelMaster(core.Gs2Model):
 
     def with_release_consume_actions(self, release_consume_actions: List[ConsumeAction]) -> NodeModelMaster:
         self.release_consume_actions = release_consume_actions
-        return self
-
-    def with_restrain_return_rate(self, restrain_return_rate: float) -> NodeModelMaster:
-        self.restrain_return_rate = restrain_return_rate
         return self
 
     def with_premise_node_names(self, premise_node_names: List[str]) -> NodeModelMaster:
@@ -855,7 +863,6 @@ class NodeModelMaster(core.Gs2Model):
                 ConsumeAction.from_dict(data.get('releaseConsumeActions')[i])
                 for i in range(len(data.get('releaseConsumeActions')))
             ])\
-            .with_restrain_return_rate(data.get('restrainReturnRate'))\
             .with_premise_node_names(None if data.get('premiseNodeNames') is None else [
                 data.get('premiseNodeNames')[i]
                 for i in range(len(data.get('premiseNodeNames')))
@@ -878,7 +885,6 @@ class NodeModelMaster(core.Gs2Model):
                 self.release_consume_actions[i].to_dict() if self.release_consume_actions[i] else None
                 for i in range(len(self.release_consume_actions))
             ],
-            "restrainReturnRate": self.restrain_return_rate,
             "premiseNodeNames": None if self.premise_node_names is None else [
                 self.premise_node_names[i]
                 for i in range(len(self.premise_node_names))
@@ -895,8 +901,6 @@ class NodeModel(core.Gs2Model):
     metadata: str = None
     release_verify_actions: List[VerifyAction] = None
     release_consume_actions: List[ConsumeAction] = None
-    return_acquire_actions: List[AcquireAction] = None
-    restrain_return_rate: float = None
     premise_node_names: List[str] = None
 
     def with_node_model_id(self, node_model_id: str) -> NodeModel:
@@ -917,14 +921,6 @@ class NodeModel(core.Gs2Model):
 
     def with_release_consume_actions(self, release_consume_actions: List[ConsumeAction]) -> NodeModel:
         self.release_consume_actions = release_consume_actions
-        return self
-
-    def with_return_acquire_actions(self, return_acquire_actions: List[AcquireAction]) -> NodeModel:
-        self.return_acquire_actions = return_acquire_actions
-        return self
-
-    def with_restrain_return_rate(self, restrain_return_rate: float) -> NodeModel:
-        self.restrain_return_rate = restrain_return_rate
         return self
 
     def with_premise_node_names(self, premise_node_names: List[str]) -> NodeModel:
@@ -1016,11 +1012,6 @@ class NodeModel(core.Gs2Model):
                 ConsumeAction.from_dict(data.get('releaseConsumeActions')[i])
                 for i in range(len(data.get('releaseConsumeActions')))
             ])\
-            .with_return_acquire_actions(None if data.get('returnAcquireActions') is None else [
-                AcquireAction.from_dict(data.get('returnAcquireActions')[i])
-                for i in range(len(data.get('returnAcquireActions')))
-            ])\
-            .with_restrain_return_rate(data.get('restrainReturnRate'))\
             .with_premise_node_names(None if data.get('premiseNodeNames') is None else [
                 data.get('premiseNodeNames')[i]
                 for i in range(len(data.get('premiseNodeNames')))
@@ -1039,11 +1030,6 @@ class NodeModel(core.Gs2Model):
                 self.release_consume_actions[i].to_dict() if self.release_consume_actions[i] else None
                 for i in range(len(self.release_consume_actions))
             ],
-            "returnAcquireActions": None if self.return_acquire_actions is None else [
-                self.return_acquire_actions[i].to_dict() if self.return_acquire_actions[i] else None
-                for i in range(len(self.return_acquire_actions))
-            ],
-            "restrainReturnRate": self.restrain_return_rate,
             "premiseNodeNames": None if self.premise_node_names is None else [
                 self.premise_node_names[i]
                 for i in range(len(self.premise_node_names))

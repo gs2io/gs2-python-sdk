@@ -685,6 +685,7 @@ class DepositByUserIdResult(core.Gs2Result):
 class WithdrawResult(core.Gs2Result):
     item: Wallet = None
     price: float = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Wallet) -> WithdrawResult:
         self.item = item
@@ -692,6 +693,10 @@ class WithdrawResult(core.Gs2Result):
 
     def with_price(self, price: float) -> WithdrawResult:
         self.price = price
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> WithdrawResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -714,18 +719,27 @@ class WithdrawResult(core.Gs2Result):
             return None
         return WithdrawResult()\
             .with_item(Wallet.from_dict(data.get('item')))\
-            .with_price(data.get('price'))
+            .with_price(data.get('price'))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "price": self.price,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class WithdrawByUserIdResult(core.Gs2Result):
     item: Wallet = None
     price: float = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Wallet) -> WithdrawByUserIdResult:
         self.item = item
@@ -733,6 +747,10 @@ class WithdrawByUserIdResult(core.Gs2Result):
 
     def with_price(self, price: float) -> WithdrawByUserIdResult:
         self.price = price
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> WithdrawByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -755,12 +773,20 @@ class WithdrawByUserIdResult(core.Gs2Result):
             return None
         return WithdrawByUserIdResult()\
             .with_item(Wallet.from_dict(data.get('item')))\
-            .with_price(data.get('price'))
+            .with_price(data.get('price'))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "price": self.price,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -929,9 +955,14 @@ class GetByUserIdAndTransactionIdResult(core.Gs2Result):
 
 class RecordReceiptResult(core.Gs2Result):
     item: Receipt = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Receipt) -> RecordReceiptResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> RecordReceiptResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -953,11 +984,19 @@ class RecordReceiptResult(core.Gs2Result):
         if data is None:
             return None
         return RecordReceiptResult()\
-            .with_item(Receipt.from_dict(data.get('item')))
+            .with_item(Receipt.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

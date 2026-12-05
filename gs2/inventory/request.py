@@ -4339,6 +4339,7 @@ class AcquireItemSetByUserIdRequest(core.Gs2Request):
     expires_at: int = None
     create_new_item_set: bool = None
     item_set_name: str = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -4372,6 +4373,10 @@ class AcquireItemSetByUserIdRequest(core.Gs2Request):
 
     def with_item_set_name(self, item_set_name: str) -> AcquireItemSetByUserIdRequest:
         self.item_set_name = item_set_name
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> AcquireItemSetByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> AcquireItemSetByUserIdRequest:
@@ -4409,6 +4414,7 @@ class AcquireItemSetByUserIdRequest(core.Gs2Request):
             .with_expires_at(data.get('expiresAt'))\
             .with_create_new_item_set(data.get('createNewItemSet'))\
             .with_item_set_name(data.get('itemSetName'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -4421,6 +4427,7 @@ class AcquireItemSetByUserIdRequest(core.Gs2Request):
             "expiresAt": self.expires_at,
             "createNewItemSet": self.create_new_item_set,
             "itemSetName": self.item_set_name,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -4593,6 +4600,7 @@ class ConsumeItemSetByUserIdRequest(core.Gs2Request):
     item_name: str = None
     consume_count: int = None
     item_set_name: str = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -4618,6 +4626,10 @@ class ConsumeItemSetByUserIdRequest(core.Gs2Request):
 
     def with_item_set_name(self, item_set_name: str) -> ConsumeItemSetByUserIdRequest:
         self.item_set_name = item_set_name
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> ConsumeItemSetByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> ConsumeItemSetByUserIdRequest:
@@ -4653,6 +4665,7 @@ class ConsumeItemSetByUserIdRequest(core.Gs2Request):
             .with_item_name(data.get('itemName'))\
             .with_consume_count(data.get('consumeCount'))\
             .with_item_set_name(data.get('itemSetName'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -4663,6 +4676,7 @@ class ConsumeItemSetByUserIdRequest(core.Gs2Request):
             "itemName": self.item_name,
             "consumeCount": self.consume_count,
             "itemSetName": self.item_set_name,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -6404,6 +6418,7 @@ class AcquireSimpleItemsByUserIdRequest(core.Gs2Request):
     inventory_name: str = None
     user_id: str = None
     acquire_counts: List[AcquireCount] = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -6421,6 +6436,10 @@ class AcquireSimpleItemsByUserIdRequest(core.Gs2Request):
 
     def with_acquire_counts(self, acquire_counts: List[AcquireCount]) -> AcquireSimpleItemsByUserIdRequest:
         self.acquire_counts = acquire_counts
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> AcquireSimpleItemsByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> AcquireSimpleItemsByUserIdRequest:
@@ -6457,6 +6476,7 @@ class AcquireSimpleItemsByUserIdRequest(core.Gs2Request):
                 AcquireCount.from_dict(data.get('acquireCounts')[i])
                 for i in range(len(data.get('acquireCounts')))
             ])\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -6468,6 +6488,7 @@ class AcquireSimpleItemsByUserIdRequest(core.Gs2Request):
                 self.acquire_counts[i].to_dict() if self.acquire_counts[i] else None
                 for i in range(len(self.acquire_counts))
             ],
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -6547,6 +6568,7 @@ class ConsumeSimpleItemsByUserIdRequest(core.Gs2Request):
     inventory_name: str = None
     user_id: str = None
     consume_counts: List[ConsumeCount] = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -6564,6 +6586,10 @@ class ConsumeSimpleItemsByUserIdRequest(core.Gs2Request):
 
     def with_consume_counts(self, consume_counts: List[ConsumeCount]) -> ConsumeSimpleItemsByUserIdRequest:
         self.consume_counts = consume_counts
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> ConsumeSimpleItemsByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> ConsumeSimpleItemsByUserIdRequest:
@@ -6600,6 +6626,7 @@ class ConsumeSimpleItemsByUserIdRequest(core.Gs2Request):
                 ConsumeCount.from_dict(data.get('consumeCounts')[i])
                 for i in range(len(data.get('consumeCounts')))
             ])\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -6611,6 +6638,7 @@ class ConsumeSimpleItemsByUserIdRequest(core.Gs2Request):
                 self.consume_counts[i].to_dict() if self.consume_counts[i] else None
                 for i in range(len(self.consume_counts))
             ],
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -7361,6 +7389,7 @@ class AcquireBigItemByUserIdRequest(core.Gs2Request):
     user_id: str = None
     item_name: str = None
     acquire_count: str = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -7382,6 +7411,10 @@ class AcquireBigItemByUserIdRequest(core.Gs2Request):
 
     def with_acquire_count(self, acquire_count: str) -> AcquireBigItemByUserIdRequest:
         self.acquire_count = acquire_count
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> AcquireBigItemByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> AcquireBigItemByUserIdRequest:
@@ -7416,6 +7449,7 @@ class AcquireBigItemByUserIdRequest(core.Gs2Request):
             .with_user_id(data.get('userId'))\
             .with_item_name(data.get('itemName'))\
             .with_acquire_count(data.get('acquireCount'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -7425,6 +7459,7 @@ class AcquireBigItemByUserIdRequest(core.Gs2Request):
             "userId": self.user_id,
             "itemName": self.item_name,
             "acquireCount": self.acquire_count,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -7506,6 +7541,7 @@ class ConsumeBigItemByUserIdRequest(core.Gs2Request):
     user_id: str = None
     item_name: str = None
     consume_count: str = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -7527,6 +7563,10 @@ class ConsumeBigItemByUserIdRequest(core.Gs2Request):
 
     def with_consume_count(self, consume_count: str) -> ConsumeBigItemByUserIdRequest:
         self.consume_count = consume_count
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> ConsumeBigItemByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> ConsumeBigItemByUserIdRequest:
@@ -7561,6 +7601,7 @@ class ConsumeBigItemByUserIdRequest(core.Gs2Request):
             .with_user_id(data.get('userId'))\
             .with_item_name(data.get('itemName'))\
             .with_consume_count(data.get('consumeCount'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -7570,6 +7611,7 @@ class ConsumeBigItemByUserIdRequest(core.Gs2Request):
             "userId": self.user_id,
             "itemName": self.item_name,
             "consumeCount": self.consume_count,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 

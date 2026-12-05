@@ -1825,6 +1825,10 @@ class Gs2ScheduleRestClient(rest.AbstractGs2RestClient):
             body["ttl"] = request.ttl
         if request.event_id is not None:
             body["eventId"] = request.event_id
+        if request.triggered_at is not None:
+            body["triggeredAt"] = request.triggered_at
+        if request.expires_at is not None:
+            body["expiresAt"] = request.expires_at
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

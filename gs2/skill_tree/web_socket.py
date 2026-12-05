@@ -1316,8 +1316,6 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.release_consume_actions
             ]
-        if request.restrain_return_rate is not None:
-            body["restrainReturnRate"] = request.restrain_return_rate
         if request.premise_node_names is not None:
             body["premiseNodeNames"] = [
                 item
@@ -1483,8 +1481,6 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.release_consume_actions
             ]
-        if request.restrain_return_rate is not None:
-            body["restrainReturnRate"] = request.restrain_return_rate
         if request.premise_node_names is not None:
             body["premiseNodeNames"] = [
                 item
@@ -1642,6 +1638,11 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["nodeModelNames"] = [
                 item
                 for item in request.node_model_names
+            ]
+        if request.revert_acquire_actions is not None:
+            body["revertAcquireActions"] = [
+                item.to_dict()
+                for item in request.revert_acquire_actions
             ]
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
@@ -1864,352 +1865,6 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> ReleaseByUserIdResult:
         async_result = []
         self._release_by_user_id(
-            request,
-            lambda result: async_result.append(result),
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _mark_restrain(
-        self,
-        request: MarkRestrainRequest,
-        callback: Callable[[AsyncResult[MarkRestrainResult]], None],
-    ):
-        import uuid
-
-        request_id = str(uuid.uuid4())
-        body = self._create_metadata(
-            service="skillTree",
-            component='status',
-            function='markRestrain',
-            request_id=request_id,
-        )
-
-        if request.context_stack:
-            body['contextStack'] = str(request.context_stack)
-        if request.namespace_name is not None:
-            body["namespaceName"] = request.namespace_name
-        if request.access_token is not None:
-            body["accessToken"] = request.access_token
-        if request.property_id is not None:
-            body["propertyId"] = request.property_id
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-
-        if request.request_id:
-            body["xGs2RequestId"] = request.request_id
-        if request.access_token:
-            body["xGs2AccessToken"] = request.access_token
-        if request.duplication_avoider:
-            body["xGs2DuplicationAvoider"] = request.duplication_avoider
-
-        self.session.send(
-            web_socket.NetworkJob(
-                request_id=request_id,
-                result_type=MarkRestrainResult,
-                callback=callback,
-                body=body,
-            )
-        )
-
-    def mark_restrain(
-        self,
-        request: MarkRestrainRequest,
-    ) -> MarkRestrainResult:
-        async_result = []
-        with timeout(30):
-            self._mark_restrain(
-                request,
-                lambda result: async_result.append(result),
-            )
-
-        with timeout(30):
-            while not async_result:
-                time.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def mark_restrain_async(
-        self,
-        request: MarkRestrainRequest,
-    ) -> MarkRestrainResult:
-        async_result = []
-        self._mark_restrain(
-            request,
-            lambda result: async_result.append(result),
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _mark_restrain_by_user_id(
-        self,
-        request: MarkRestrainByUserIdRequest,
-        callback: Callable[[AsyncResult[MarkRestrainByUserIdResult]], None],
-    ):
-        import uuid
-
-        request_id = str(uuid.uuid4())
-        body = self._create_metadata(
-            service="skillTree",
-            component='status',
-            function='markRestrainByUserId',
-            request_id=request_id,
-        )
-
-        if request.context_stack:
-            body['contextStack'] = str(request.context_stack)
-        if request.namespace_name is not None:
-            body["namespaceName"] = request.namespace_name
-        if request.user_id is not None:
-            body["userId"] = request.user_id
-        if request.property_id is not None:
-            body["propertyId"] = request.property_id
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-        if request.time_offset_token is not None:
-            body["timeOffsetToken"] = request.time_offset_token
-
-        if request.request_id:
-            body["xGs2RequestId"] = request.request_id
-        if request.duplication_avoider:
-            body["xGs2DuplicationAvoider"] = request.duplication_avoider
-
-        self.session.send(
-            web_socket.NetworkJob(
-                request_id=request_id,
-                result_type=MarkRestrainByUserIdResult,
-                callback=callback,
-                body=body,
-            )
-        )
-
-    def mark_restrain_by_user_id(
-        self,
-        request: MarkRestrainByUserIdRequest,
-    ) -> MarkRestrainByUserIdResult:
-        async_result = []
-        with timeout(30):
-            self._mark_restrain_by_user_id(
-                request,
-                lambda result: async_result.append(result),
-            )
-
-        with timeout(30):
-            while not async_result:
-                time.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def mark_restrain_by_user_id_async(
-        self,
-        request: MarkRestrainByUserIdRequest,
-    ) -> MarkRestrainByUserIdResult:
-        async_result = []
-        self._mark_restrain_by_user_id(
-            request,
-            lambda result: async_result.append(result),
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _restrain(
-        self,
-        request: RestrainRequest,
-        callback: Callable[[AsyncResult[RestrainResult]], None],
-    ):
-        import uuid
-
-        request_id = str(uuid.uuid4())
-        body = self._create_metadata(
-            service="skillTree",
-            component='status',
-            function='restrain',
-            request_id=request_id,
-        )
-
-        if request.context_stack:
-            body['contextStack'] = str(request.context_stack)
-        if request.namespace_name is not None:
-            body["namespaceName"] = request.namespace_name
-        if request.access_token is not None:
-            body["accessToken"] = request.access_token
-        if request.property_id is not None:
-            body["propertyId"] = request.property_id
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-        if request.config is not None:
-            body["config"] = [
-                item.to_dict()
-                for item in request.config
-            ]
-
-        if request.request_id:
-            body["xGs2RequestId"] = request.request_id
-        if request.access_token:
-            body["xGs2AccessToken"] = request.access_token
-        if request.duplication_avoider:
-            body["xGs2DuplicationAvoider"] = request.duplication_avoider
-
-        self.session.send(
-            web_socket.NetworkJob(
-                request_id=request_id,
-                result_type=RestrainResult,
-                callback=callback,
-                body=body,
-            )
-        )
-
-    def restrain(
-        self,
-        request: RestrainRequest,
-    ) -> RestrainResult:
-        async_result = []
-        with timeout(30):
-            self._restrain(
-                request,
-                lambda result: async_result.append(result),
-            )
-
-        with timeout(30):
-            while not async_result:
-                time.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def restrain_async(
-        self,
-        request: RestrainRequest,
-    ) -> RestrainResult:
-        async_result = []
-        self._restrain(
-            request,
-            lambda result: async_result.append(result),
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _restrain_by_user_id(
-        self,
-        request: RestrainByUserIdRequest,
-        callback: Callable[[AsyncResult[RestrainByUserIdResult]], None],
-    ):
-        import uuid
-
-        request_id = str(uuid.uuid4())
-        body = self._create_metadata(
-            service="skillTree",
-            component='status',
-            function='restrainByUserId',
-            request_id=request_id,
-        )
-
-        if request.context_stack:
-            body['contextStack'] = str(request.context_stack)
-        if request.namespace_name is not None:
-            body["namespaceName"] = request.namespace_name
-        if request.user_id is not None:
-            body["userId"] = request.user_id
-        if request.property_id is not None:
-            body["propertyId"] = request.property_id
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-        if request.config is not None:
-            body["config"] = [
-                item.to_dict()
-                for item in request.config
-            ]
-        if request.time_offset_token is not None:
-            body["timeOffsetToken"] = request.time_offset_token
-
-        if request.request_id:
-            body["xGs2RequestId"] = request.request_id
-        if request.duplication_avoider:
-            body["xGs2DuplicationAvoider"] = request.duplication_avoider
-
-        self.session.send(
-            web_socket.NetworkJob(
-                request_id=request_id,
-                result_type=RestrainByUserIdResult,
-                callback=callback,
-                body=body,
-            )
-        )
-
-    def restrain_by_user_id(
-        self,
-        request: RestrainByUserIdRequest,
-    ) -> RestrainByUserIdResult:
-        async_result = []
-        with timeout(30):
-            self._restrain_by_user_id(
-                request,
-                lambda result: async_result.append(result),
-            )
-
-        with timeout(30):
-            while not async_result:
-                time.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def restrain_by_user_id_async(
-        self,
-        request: RestrainByUserIdRequest,
-    ) -> RestrainByUserIdResult:
-        async_result = []
-        self._restrain_by_user_id(
             request,
             lambda result: async_result.append(result),
         )
@@ -2869,6 +2524,164 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _mark_reset_by_user_id(
+        self,
+        request: MarkResetByUserIdRequest,
+        callback: Callable[[AsyncResult[MarkResetByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="skillTree",
+            component='status',
+            function='markResetByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.property_id is not None:
+            body["propertyId"] = request.property_id
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=MarkResetByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def mark_reset_by_user_id(
+        self,
+        request: MarkResetByUserIdRequest,
+    ) -> MarkResetByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._mark_reset_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def mark_reset_by_user_id_async(
+        self,
+        request: MarkResetByUserIdRequest,
+    ) -> MarkResetByUserIdResult:
+        async_result = []
+        self._mark_reset_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_status_by_user_id(
+        self,
+        request: RestoreStatusByUserIdRequest,
+        callback: Callable[[AsyncResult[RestoreStatusByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="skillTree",
+            component='status',
+            function='restoreStatusByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.status is not None:
+            body["status"] = request.status.to_dict()
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=RestoreStatusByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def restore_status_by_user_id(
+        self,
+        request: RestoreStatusByUserIdRequest,
+    ) -> RestoreStatusByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._restore_status_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_status_by_user_id_async(
+        self,
+        request: RestoreStatusByUserIdRequest,
+    ) -> RestoreStatusByUserIdResult:
+        async_result = []
+        self._restore_status_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _mark_release_by_stamp_sheet(
         self,
         request: MarkReleaseByStampSheetRequest,
@@ -2942,10 +2755,10 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
-    def _mark_restrain_by_stamp_task(
+    def _mark_reset_by_stamp_task(
         self,
-        request: MarkRestrainByStampTaskRequest,
-        callback: Callable[[AsyncResult[MarkRestrainByStampTaskResult]], None],
+        request: MarkResetByStampTaskRequest,
+        callback: Callable[[AsyncResult[MarkResetByStampTaskResult]], None],
     ):
         import uuid
 
@@ -2953,7 +2766,7 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
         body = self._create_metadata(
             service="skillTree",
             component='status',
-            function='markRestrainByStampTask',
+            function='markResetByStampTask',
             request_id=request_id,
         )
 
@@ -2970,19 +2783,19 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
         self.session.send(
             web_socket.NetworkJob(
                 request_id=request_id,
-                result_type=MarkRestrainByStampTaskResult,
+                result_type=MarkResetByStampTaskResult,
                 callback=callback,
                 body=body,
             )
         )
 
-    def mark_restrain_by_stamp_task(
+    def mark_reset_by_stamp_task(
         self,
-        request: MarkRestrainByStampTaskRequest,
-    ) -> MarkRestrainByStampTaskResult:
+        request: MarkResetByStampTaskRequest,
+    ) -> MarkResetByStampTaskResult:
         async_result = []
         with timeout(30):
-            self._mark_restrain_by_stamp_task(
+            self._mark_reset_by_stamp_task(
                 request,
                 lambda result: async_result.append(result),
             )
@@ -2996,12 +2809,85 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
         return async_result[0].result
 
 
-    async def mark_restrain_by_stamp_task_async(
+    async def mark_reset_by_stamp_task_async(
         self,
-        request: MarkRestrainByStampTaskRequest,
-    ) -> MarkRestrainByStampTaskResult:
+        request: MarkResetByStampTaskRequest,
+    ) -> MarkResetByStampTaskResult:
         async_result = []
-        self._mark_restrain_by_stamp_task(
+        self._mark_reset_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_status_by_stamp_sheet(
+        self,
+        request: RestoreStatusByStampSheetRequest,
+        callback: Callable[[AsyncResult[RestoreStatusByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="skillTree",
+            component='status',
+            function='restoreStatusByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=RestoreStatusByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def restore_status_by_stamp_sheet(
+        self,
+        request: RestoreStatusByStampSheetRequest,
+    ) -> RestoreStatusByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._restore_status_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_status_by_stamp_sheet_async(
+        self,
+        request: RestoreStatusByStampSheetRequest,
+    ) -> RestoreStatusByStampSheetResult:
+        async_result = []
+        self._restore_status_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
         )

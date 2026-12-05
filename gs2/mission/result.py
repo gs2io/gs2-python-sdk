@@ -418,9 +418,14 @@ class BatchCompleteByUserIdResult(core.Gs2Result):
 
 class ReceiveByUserIdResult(core.Gs2Result):
     item: Complete = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Complete) -> ReceiveByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> ReceiveByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -442,19 +447,32 @@ class ReceiveByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return ReceiveByUserIdResult()\
-            .with_item(Complete.from_dict(data.get('item')))
+            .with_item(Complete.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class BatchReceiveByUserIdResult(core.Gs2Result):
     item: Complete = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Complete) -> BatchReceiveByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> BatchReceiveByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -476,11 +494,19 @@ class BatchReceiveByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return BatchReceiveByUserIdResult()\
-            .with_item(Complete.from_dict(data.get('item')))
+            .with_item(Complete.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -510,6 +536,40 @@ class RevertReceiveByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return RevertReceiveByUserIdResult()\
+            .with_item(Complete.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class BatchRevertReceiveByUserIdResult(core.Gs2Result):
+    item: Complete = None
+
+    def with_item(self, item: Complete) -> BatchRevertReceiveByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[BatchRevertReceiveByUserIdResult]:
+        if data is None:
+            return None
+        return BatchRevertReceiveByUserIdResult()\
             .with_item(Complete.from_dict(data.get('item')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -864,6 +924,40 @@ class RevertReceiveByStampSheetResult(core.Gs2Result):
         if data is None:
             return None
         return RevertReceiveByStampSheetResult()\
+            .with_item(Complete.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class BatchRevertReceiveByStampSheetResult(core.Gs2Result):
+    item: Complete = None
+
+    def with_item(self, item: Complete) -> BatchRevertReceiveByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[BatchRevertReceiveByStampSheetResult]:
+        if data is None:
+            return None
+        return BatchRevertReceiveByStampSheetResult()\
             .with_item(Complete.from_dict(data.get('item')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1945,6 +2039,7 @@ class SetCounterByUserIdResult(core.Gs2Result):
 class DecreaseCounterResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Counter) -> DecreaseCounterResult:
         self.item = item
@@ -1952,6 +2047,10 @@ class DecreaseCounterResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> DecreaseCounterResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DecreaseCounterResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1977,6 +2076,10 @@ class DecreaseCounterResult(core.Gs2Result):
             .with_changed_completes(None if data.get('changedCompletes') is None else [
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
+            ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1986,12 +2089,17 @@ class DecreaseCounterResult(core.Gs2Result):
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
             ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class DecreaseCounterByUserIdResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Counter) -> DecreaseCounterByUserIdResult:
         self.item = item
@@ -1999,6 +2107,10 @@ class DecreaseCounterByUserIdResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> DecreaseCounterByUserIdResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DecreaseCounterByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2024,6 +2136,10 @@ class DecreaseCounterByUserIdResult(core.Gs2Result):
             .with_changed_completes(None if data.get('changedCompletes') is None else [
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
+            ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2032,6 +2148,10 @@ class DecreaseCounterByUserIdResult(core.Gs2Result):
             "changedCompletes": None if self.changed_completes is None else [
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
         }
 
@@ -2174,9 +2294,14 @@ class VerifyCounterValueByUserIdResult(core.Gs2Result):
 
 class ResetCounterResult(core.Gs2Result):
     item: Counter = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Counter) -> ResetCounterResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> ResetCounterResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2198,19 +2323,32 @@ class ResetCounterResult(core.Gs2Result):
         if data is None:
             return None
         return ResetCounterResult()\
-            .with_item(Counter.from_dict(data.get('item')))
+            .with_item(Counter.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class ResetCounterByUserIdResult(core.Gs2Result):
     item: Counter = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Counter) -> ResetCounterByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> ResetCounterByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2232,11 +2370,19 @@ class ResetCounterByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return ResetCounterByUserIdResult()\
-            .with_item(Counter.from_dict(data.get('item')))
+            .with_item(Counter.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

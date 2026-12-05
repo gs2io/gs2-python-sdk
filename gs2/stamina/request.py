@@ -2588,6 +2588,7 @@ class ConsumeStaminaByUserIdRequest(core.Gs2Request):
     stamina_name: str = None
     user_id: str = None
     consume_value: int = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2605,6 +2606,10 @@ class ConsumeStaminaByUserIdRequest(core.Gs2Request):
 
     def with_consume_value(self, consume_value: int) -> ConsumeStaminaByUserIdRequest:
         self.consume_value = consume_value
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> ConsumeStaminaByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> ConsumeStaminaByUserIdRequest:
@@ -2638,6 +2643,7 @@ class ConsumeStaminaByUserIdRequest(core.Gs2Request):
             .with_stamina_name(data.get('staminaName'))\
             .with_user_id(data.get('userId'))\
             .with_consume_value(data.get('consumeValue'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2646,6 +2652,7 @@ class ConsumeStaminaByUserIdRequest(core.Gs2Request):
             "staminaName": self.stamina_name,
             "userId": self.user_id,
             "consumeValue": self.consume_value,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -2774,6 +2781,7 @@ class RecoverStaminaByUserIdRequest(core.Gs2Request):
     stamina_name: str = None
     user_id: str = None
     recover_value: int = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2791,6 +2799,10 @@ class RecoverStaminaByUserIdRequest(core.Gs2Request):
 
     def with_recover_value(self, recover_value: int) -> RecoverStaminaByUserIdRequest:
         self.recover_value = recover_value
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> RecoverStaminaByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> RecoverStaminaByUserIdRequest:
@@ -2824,6 +2836,7 @@ class RecoverStaminaByUserIdRequest(core.Gs2Request):
             .with_stamina_name(data.get('staminaName'))\
             .with_user_id(data.get('userId'))\
             .with_recover_value(data.get('recoverValue'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2832,6 +2845,7 @@ class RecoverStaminaByUserIdRequest(core.Gs2Request):
             "staminaName": self.stamina_name,
             "userId": self.user_id,
             "recoverValue": self.recover_value,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 

@@ -3648,6 +3648,8 @@ class Gs2StaminaWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["userId"] = request.user_id
         if request.consume_value is not None:
             body["consumeValue"] = request.consume_value
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -3887,6 +3889,8 @@ class Gs2StaminaWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["userId"] = request.user_id
         if request.recover_value is not None:
             body["recoverValue"] = request.recover_value
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

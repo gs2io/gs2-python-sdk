@@ -488,6 +488,7 @@ class QuestModel(core.Gs2Model):
     first_complete_acquire_actions: List[AcquireAction] = None
     verify_actions: List[VerifyAction] = None
     consume_actions: List[ConsumeAction] = None
+    failed_acquire_actions_mode: str = None
     failed_acquire_actions: List[AcquireAction] = None
     premise_quest_names: List[str] = None
 
@@ -521,6 +522,10 @@ class QuestModel(core.Gs2Model):
 
     def with_consume_actions(self, consume_actions: List[ConsumeAction]) -> QuestModel:
         self.consume_actions = consume_actions
+        return self
+
+    def with_failed_acquire_actions_mode(self, failed_acquire_actions_mode: str) -> QuestModel:
+        self.failed_acquire_actions_mode = failed_acquire_actions_mode
         return self
 
     def with_failed_acquire_actions(self, failed_acquire_actions: List[AcquireAction]) -> QuestModel:
@@ -637,6 +642,7 @@ class QuestModel(core.Gs2Model):
                 ConsumeAction.from_dict(data.get('consumeActions')[i])
                 for i in range(len(data.get('consumeActions')))
             ])\
+            .with_failed_acquire_actions_mode(data.get('failedAcquireActionsMode'))\
             .with_failed_acquire_actions(None if data.get('failedAcquireActions') is None else [
                 AcquireAction.from_dict(data.get('failedAcquireActions')[i])
                 for i in range(len(data.get('failedAcquireActions')))
@@ -668,6 +674,7 @@ class QuestModel(core.Gs2Model):
                 self.consume_actions[i].to_dict() if self.consume_actions[i] else None
                 for i in range(len(self.consume_actions))
             ],
+            "failedAcquireActionsMode": self.failed_acquire_actions_mode,
             "failedAcquireActions": None if self.failed_acquire_actions is None else [
                 self.failed_acquire_actions[i].to_dict() if self.failed_acquire_actions[i] else None
                 for i in range(len(self.failed_acquire_actions))
@@ -1326,6 +1333,7 @@ class QuestModelMaster(core.Gs2Model):
     first_complete_acquire_actions: List[AcquireAction] = None
     verify_actions: List[VerifyAction] = None
     consume_actions: List[ConsumeAction] = None
+    failed_acquire_actions_mode: str = None
     failed_acquire_actions: List[AcquireAction] = None
     premise_quest_names: List[str] = None
     created_at: int = None
@@ -1370,6 +1378,10 @@ class QuestModelMaster(core.Gs2Model):
 
     def with_consume_actions(self, consume_actions: List[ConsumeAction]) -> QuestModelMaster:
         self.consume_actions = consume_actions
+        return self
+
+    def with_failed_acquire_actions_mode(self, failed_acquire_actions_mode: str) -> QuestModelMaster:
+        self.failed_acquire_actions_mode = failed_acquire_actions_mode
         return self
 
     def with_failed_acquire_actions(self, failed_acquire_actions: List[AcquireAction]) -> QuestModelMaster:
@@ -1500,6 +1512,7 @@ class QuestModelMaster(core.Gs2Model):
                 ConsumeAction.from_dict(data.get('consumeActions')[i])
                 for i in range(len(data.get('consumeActions')))
             ])\
+            .with_failed_acquire_actions_mode(data.get('failedAcquireActionsMode'))\
             .with_failed_acquire_actions(None if data.get('failedAcquireActions') is None else [
                 AcquireAction.from_dict(data.get('failedAcquireActions')[i])
                 for i in range(len(data.get('failedAcquireActions')))
@@ -1536,6 +1549,7 @@ class QuestModelMaster(core.Gs2Model):
                 self.consume_actions[i].to_dict() if self.consume_actions[i] else None
                 for i in range(len(self.consume_actions))
             ],
+            "failedAcquireActionsMode": self.failed_acquire_actions_mode,
             "failedAcquireActions": None if self.failed_acquire_actions is None else [
                 self.failed_acquire_actions[i].to_dict() if self.failed_acquire_actions[i] else None
                 for i in range(len(self.failed_acquire_actions))

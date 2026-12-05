@@ -957,6 +957,7 @@ class SubGradeResult(core.Gs2Result):
     item: Status = None
     experience_namespace_name: str = None
     experience_status: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Status) -> SubGradeResult:
         self.item = item
@@ -968,6 +969,10 @@ class SubGradeResult(core.Gs2Result):
 
     def with_experience_status(self, experience_status: Status) -> SubGradeResult:
         self.experience_status = experience_status
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubGradeResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -991,13 +996,21 @@ class SubGradeResult(core.Gs2Result):
         return SubGradeResult()\
             .with_item(Status.from_dict(data.get('item')))\
             .with_experience_namespace_name(data.get('experienceNamespaceName'))\
-            .with_experience_status(Status.from_dict(data.get('experienceStatus')))
+            .with_experience_status(Status.from_dict(data.get('experienceStatus')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "experienceNamespaceName": self.experience_namespace_name,
             "experienceStatus": self.experience_status.to_dict() if self.experience_status else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -1005,6 +1018,7 @@ class SubGradeByUserIdResult(core.Gs2Result):
     item: Status = None
     experience_namespace_name: str = None
     experience_status: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Status) -> SubGradeByUserIdResult:
         self.item = item
@@ -1016,6 +1030,10 @@ class SubGradeByUserIdResult(core.Gs2Result):
 
     def with_experience_status(self, experience_status: Status) -> SubGradeByUserIdResult:
         self.experience_status = experience_status
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubGradeByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1039,13 +1057,21 @@ class SubGradeByUserIdResult(core.Gs2Result):
         return SubGradeByUserIdResult()\
             .with_item(Status.from_dict(data.get('item')))\
             .with_experience_namespace_name(data.get('experienceNamespaceName'))\
-            .with_experience_status(Status.from_dict(data.get('experienceStatus')))
+            .with_experience_status(Status.from_dict(data.get('experienceStatus')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "experienceNamespaceName": self.experience_namespace_name,
             "experienceStatus": self.experience_status.to_dict() if self.experience_status else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

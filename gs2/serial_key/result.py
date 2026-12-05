@@ -842,6 +842,7 @@ class VerifyCodeByUserIdResult(core.Gs2Result):
 class UseResult(core.Gs2Result):
     item: SerialKey = None
     campaign_model: CampaignModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: SerialKey) -> UseResult:
         self.item = item
@@ -849,6 +850,10 @@ class UseResult(core.Gs2Result):
 
     def with_campaign_model(self, campaign_model: CampaignModel) -> UseResult:
         self.campaign_model = campaign_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> UseResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -871,18 +876,27 @@ class UseResult(core.Gs2Result):
             return None
         return UseResult()\
             .with_item(SerialKey.from_dict(data.get('item')))\
-            .with_campaign_model(CampaignModel.from_dict(data.get('campaignModel')))
+            .with_campaign_model(CampaignModel.from_dict(data.get('campaignModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "campaignModel": self.campaign_model.to_dict() if self.campaign_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class UseByUserIdResult(core.Gs2Result):
     item: SerialKey = None
     campaign_model: CampaignModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: SerialKey) -> UseByUserIdResult:
         self.item = item
@@ -890,6 +904,10 @@ class UseByUserIdResult(core.Gs2Result):
 
     def with_campaign_model(self, campaign_model: CampaignModel) -> UseByUserIdResult:
         self.campaign_model = campaign_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> UseByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -912,12 +930,20 @@ class UseByUserIdResult(core.Gs2Result):
             return None
         return UseByUserIdResult()\
             .with_item(SerialKey.from_dict(data.get('item')))\
-            .with_campaign_model(CampaignModel.from_dict(data.get('campaignModel')))
+            .with_campaign_model(CampaignModel.from_dict(data.get('campaignModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "campaignModel": self.campaign_model.to_dict() if self.campaign_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

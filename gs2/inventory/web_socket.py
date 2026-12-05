@@ -6098,6 +6098,8 @@ class Gs2InventoryWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["createNewItemSet"] = request.create_new_item_set
         if request.item_set_name is not None:
             body["itemSetName"] = request.item_set_name
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -6353,6 +6355,8 @@ class Gs2InventoryWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["consumeCount"] = request.consume_count
         if request.item_set_name is not None:
             body["itemSetName"] = request.item_set_name
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -8533,6 +8537,8 @@ class Gs2InventoryWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.acquire_counts
             ]
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -8701,6 +8707,8 @@ class Gs2InventoryWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.consume_counts
             ]
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -9733,6 +9741,8 @@ class Gs2InventoryWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["itemName"] = request.item_name
         if request.acquire_count is not None:
             body["acquireCount"] = request.acquire_count
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -9899,6 +9909,8 @@ class Gs2InventoryWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["itemName"] = request.item_name
         if request.consume_count is not None:
             body["consumeCount"] = request.consume_count
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

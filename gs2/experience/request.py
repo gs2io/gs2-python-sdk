@@ -2040,6 +2040,7 @@ class AddExperienceByUserIdRequest(core.Gs2Request):
     property_id: str = None
     experience_value: int = None
     truncate_experience_when_rank_up: bool = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2065,6 +2066,10 @@ class AddExperienceByUserIdRequest(core.Gs2Request):
 
     def with_truncate_experience_when_rank_up(self, truncate_experience_when_rank_up: bool) -> AddExperienceByUserIdRequest:
         self.truncate_experience_when_rank_up = truncate_experience_when_rank_up
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> AddExperienceByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> AddExperienceByUserIdRequest:
@@ -2100,6 +2105,7 @@ class AddExperienceByUserIdRequest(core.Gs2Request):
             .with_property_id(data.get('propertyId'))\
             .with_experience_value(data.get('experienceValue'))\
             .with_truncate_experience_when_rank_up(data.get('truncateExperienceWhenRankUp'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2110,6 +2116,7 @@ class AddExperienceByUserIdRequest(core.Gs2Request):
             "propertyId": self.property_id,
             "experienceValue": self.experience_value,
             "truncateExperienceWhenRankUp": self.truncate_experience_when_rank_up,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -2191,6 +2198,7 @@ class SubExperienceByUserIdRequest(core.Gs2Request):
     experience_name: str = None
     property_id: str = None
     experience_value: int = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2212,6 +2220,10 @@ class SubExperienceByUserIdRequest(core.Gs2Request):
 
     def with_experience_value(self, experience_value: int) -> SubExperienceByUserIdRequest:
         self.experience_value = experience_value
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> SubExperienceByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> SubExperienceByUserIdRequest:
@@ -2246,6 +2258,7 @@ class SubExperienceByUserIdRequest(core.Gs2Request):
             .with_experience_name(data.get('experienceName'))\
             .with_property_id(data.get('propertyId'))\
             .with_experience_value(data.get('experienceValue'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2255,6 +2268,7 @@ class SubExperienceByUserIdRequest(core.Gs2Request):
             "experienceName": self.experience_name,
             "propertyId": self.property_id,
             "experienceValue": self.experience_value,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 

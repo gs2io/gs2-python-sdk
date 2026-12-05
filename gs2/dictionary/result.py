@@ -1124,9 +1124,14 @@ class VerifyEntryByUserIdResult(core.Gs2Result):
 
 class DeleteEntriesResult(core.Gs2Result):
     items: List[Entry] = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_items(self, items: List[Entry]) -> DeleteEntriesResult:
         self.items = items
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DeleteEntriesResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1151,6 +1156,10 @@ class DeleteEntriesResult(core.Gs2Result):
             .with_items(None if data.get('items') is None else [
                 Entry.from_dict(data.get('items')[i])
                 for i in range(len(data.get('items')))
+            ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1159,14 +1168,23 @@ class DeleteEntriesResult(core.Gs2Result):
                 self.items[i].to_dict() if self.items[i] else None
                 for i in range(len(self.items))
             ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class DeleteEntriesByUserIdResult(core.Gs2Result):
     items: List[Entry] = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_items(self, items: List[Entry]) -> DeleteEntriesByUserIdResult:
         self.items = items
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DeleteEntriesByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1191,6 +1209,10 @@ class DeleteEntriesByUserIdResult(core.Gs2Result):
             .with_items(None if data.get('items') is None else [
                 Entry.from_dict(data.get('items')[i])
                 for i in range(len(data.get('items')))
+            ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1198,6 +1220,10 @@ class DeleteEntriesByUserIdResult(core.Gs2Result):
             "items": None if self.items is None else [
                 self.items[i].to_dict() if self.items[i] else None
                 for i in range(len(self.items))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
         }
 

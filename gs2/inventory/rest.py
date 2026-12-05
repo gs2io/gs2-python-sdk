@@ -6099,6 +6099,8 @@ class Gs2InventoryRestClient(rest.AbstractGs2RestClient):
             body["createNewItemSet"] = request.create_new_item_set
         if request.item_set_name is not None:
             body["itemSetName"] = request.item_set_name
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -6347,6 +6349,8 @@ class Gs2InventoryRestClient(rest.AbstractGs2RestClient):
             body["consumeCount"] = request.consume_count
         if request.item_set_name is not None:
             body["itemSetName"] = request.item_set_name
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -8468,6 +8472,8 @@ class Gs2InventoryRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.acquire_counts
             ]
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -8633,6 +8639,8 @@ class Gs2InventoryRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.consume_counts
             ]
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -9650,6 +9658,8 @@ class Gs2InventoryRestClient(rest.AbstractGs2RestClient):
         }
         if request.acquire_count is not None:
             body["acquireCount"] = request.acquire_count
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -9811,6 +9821,8 @@ class Gs2InventoryRestClient(rest.AbstractGs2RestClient):
         }
         if request.consume_count is not None:
             body["consumeCount"] = request.consume_count
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

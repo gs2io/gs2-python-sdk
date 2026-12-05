@@ -1212,9 +1212,14 @@ class DescribeGlobalRankingReceivedRewardsByUserIdResult(core.Gs2Result):
 
 class CreateGlobalRankingReceivedRewardResult(core.Gs2Result):
     item: GlobalRankingReceivedReward = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: GlobalRankingReceivedReward) -> CreateGlobalRankingReceivedRewardResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> CreateGlobalRankingReceivedRewardResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1236,19 +1241,32 @@ class CreateGlobalRankingReceivedRewardResult(core.Gs2Result):
         if data is None:
             return None
         return CreateGlobalRankingReceivedRewardResult()\
-            .with_item(GlobalRankingReceivedReward.from_dict(data.get('item')))
+            .with_item(GlobalRankingReceivedReward.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class CreateGlobalRankingReceivedRewardByUserIdResult(core.Gs2Result):
     item: GlobalRankingReceivedReward = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: GlobalRankingReceivedReward) -> CreateGlobalRankingReceivedRewardByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> CreateGlobalRankingReceivedRewardByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1270,11 +1288,19 @@ class CreateGlobalRankingReceivedRewardByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return CreateGlobalRankingReceivedRewardByUserIdResult()\
-            .with_item(GlobalRankingReceivedReward.from_dict(data.get('item')))
+            .with_item(GlobalRankingReceivedReward.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -1610,6 +1636,40 @@ class CreateGlobalRankingReceivedRewardByStampTaskResult(core.Gs2Result):
         return {
             "item": self.item.to_dict() if self.item else None,
             "newContextStack": self.new_context_stack,
+        }
+
+
+class DeleteGlobalRankingReceivedRewardByStampSheetResult(core.Gs2Result):
+    item: GlobalRankingReceivedReward = None
+
+    def with_item(self, item: GlobalRankingReceivedReward) -> DeleteGlobalRankingReceivedRewardByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteGlobalRankingReceivedRewardByStampSheetResult]:
+        if data is None:
+            return None
+        return DeleteGlobalRankingReceivedRewardByStampSheetResult()\
+            .with_item(GlobalRankingReceivedReward.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
         }
 
 
@@ -2501,9 +2561,14 @@ class DescribeClusterRankingReceivedRewardsByUserIdResult(core.Gs2Result):
 
 class CreateClusterRankingReceivedRewardResult(core.Gs2Result):
     item: ClusterRankingReceivedReward = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: ClusterRankingReceivedReward) -> CreateClusterRankingReceivedRewardResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> CreateClusterRankingReceivedRewardResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2525,19 +2590,32 @@ class CreateClusterRankingReceivedRewardResult(core.Gs2Result):
         if data is None:
             return None
         return CreateClusterRankingReceivedRewardResult()\
-            .with_item(ClusterRankingReceivedReward.from_dict(data.get('item')))
+            .with_item(ClusterRankingReceivedReward.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class CreateClusterRankingReceivedRewardByUserIdResult(core.Gs2Result):
     item: ClusterRankingReceivedReward = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: ClusterRankingReceivedReward) -> CreateClusterRankingReceivedRewardByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> CreateClusterRankingReceivedRewardByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2559,11 +2637,19 @@ class CreateClusterRankingReceivedRewardByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return CreateClusterRankingReceivedRewardByUserIdResult()\
-            .with_item(ClusterRankingReceivedReward.from_dict(data.get('item')))
+            .with_item(ClusterRankingReceivedReward.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -2899,6 +2985,40 @@ class CreateClusterRankingReceivedRewardByStampTaskResult(core.Gs2Result):
         return {
             "item": self.item.to_dict() if self.item else None,
             "newContextStack": self.new_context_stack,
+        }
+
+
+class DeleteClusterRankingReceivedRewardByStampSheetResult(core.Gs2Result):
+    item: ClusterRankingReceivedReward = None
+
+    def with_item(self, item: ClusterRankingReceivedReward) -> DeleteClusterRankingReceivedRewardByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteClusterRankingReceivedRewardByStampSheetResult]:
+        if data is None:
+            return None
+        return DeleteClusterRankingReceivedRewardByStampSheetResult()\
+            .with_item(ClusterRankingReceivedReward.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
         }
 
 

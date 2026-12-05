@@ -3237,6 +3237,79 @@ class Gs2Ranking2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _delete_global_ranking_received_reward_by_stamp_sheet(
+        self,
+        request: DeleteGlobalRankingReceivedRewardByStampSheetRequest,
+        callback: Callable[[AsyncResult[DeleteGlobalRankingReceivedRewardByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='globalRankingReceivedReward',
+            function='deleteGlobalRankingReceivedRewardByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DeleteGlobalRankingReceivedRewardByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def delete_global_ranking_received_reward_by_stamp_sheet(
+        self,
+        request: DeleteGlobalRankingReceivedRewardByStampSheetRequest,
+    ) -> DeleteGlobalRankingReceivedRewardByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._delete_global_ranking_received_reward_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_global_ranking_received_reward_by_stamp_sheet_async(
+        self,
+        request: DeleteGlobalRankingReceivedRewardByStampSheetRequest,
+    ) -> DeleteGlobalRankingReceivedRewardByStampSheetResult:
+        async_result = []
+        self._delete_global_ranking_received_reward_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_global_rankings(
         self,
         request: DescribeGlobalRankingsRequest,
@@ -5777,6 +5850,79 @@ class Gs2Ranking2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> CreateClusterRankingReceivedRewardByStampTaskResult:
         async_result = []
         self._create_cluster_ranking_received_reward_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_cluster_ranking_received_reward_by_stamp_sheet(
+        self,
+        request: DeleteClusterRankingReceivedRewardByStampSheetRequest,
+        callback: Callable[[AsyncResult[DeleteClusterRankingReceivedRewardByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='clusterRankingReceivedReward',
+            function='deleteClusterRankingReceivedRewardByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DeleteClusterRankingReceivedRewardByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def delete_cluster_ranking_received_reward_by_stamp_sheet(
+        self,
+        request: DeleteClusterRankingReceivedRewardByStampSheetRequest,
+    ) -> DeleteClusterRankingReceivedRewardByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._delete_cluster_ranking_received_reward_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_cluster_ranking_received_reward_by_stamp_sheet_async(
+        self,
+        request: DeleteClusterRankingReceivedRewardByStampSheetRequest,
+    ) -> DeleteClusterRankingReceivedRewardByStampSheetResult:
+        async_result = []
+        self._delete_cluster_ranking_received_reward_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
         )

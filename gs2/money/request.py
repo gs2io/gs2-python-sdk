@@ -995,6 +995,7 @@ class DepositByUserIdRequest(core.Gs2Request):
     slot: int = None
     price: float = None
     count: int = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1016,6 +1017,10 @@ class DepositByUserIdRequest(core.Gs2Request):
 
     def with_count(self, count: int) -> DepositByUserIdRequest:
         self.count = count
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> DepositByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> DepositByUserIdRequest:
@@ -1050,6 +1055,7 @@ class DepositByUserIdRequest(core.Gs2Request):
             .with_slot(data.get('slot'))\
             .with_price(data.get('price'))\
             .with_count(data.get('count'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1059,6 +1065,7 @@ class DepositByUserIdRequest(core.Gs2Request):
             "slot": self.slot,
             "price": self.price,
             "count": self.count,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -1140,6 +1147,7 @@ class WithdrawByUserIdRequest(core.Gs2Request):
     slot: int = None
     count: int = None
     paid_only: bool = None
+    ignore_buff: bool = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1161,6 +1169,10 @@ class WithdrawByUserIdRequest(core.Gs2Request):
 
     def with_paid_only(self, paid_only: bool) -> WithdrawByUserIdRequest:
         self.paid_only = paid_only
+        return self
+
+    def with_ignore_buff(self, ignore_buff: bool) -> WithdrawByUserIdRequest:
+        self.ignore_buff = ignore_buff
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> WithdrawByUserIdRequest:
@@ -1195,6 +1207,7 @@ class WithdrawByUserIdRequest(core.Gs2Request):
             .with_slot(data.get('slot'))\
             .with_count(data.get('count'))\
             .with_paid_only(data.get('paidOnly'))\
+            .with_ignore_buff(data.get('ignoreBuff'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1204,6 +1217,7 @@ class WithdrawByUserIdRequest(core.Gs2Request):
             "slot": self.slot,
             "count": self.count,
             "paidOnly": self.paid_only,
+            "ignoreBuff": self.ignore_buff,
             "timeOffsetToken": self.time_offset_token,
         }
 

@@ -1662,6 +1662,7 @@ class AddMoldCapacityByUserIdResult(core.Gs2Result):
 class SubMoldCapacityResult(core.Gs2Result):
     item: Mold = None
     mold_model: MoldModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Mold) -> SubMoldCapacityResult:
         self.item = item
@@ -1669,6 +1670,10 @@ class SubMoldCapacityResult(core.Gs2Result):
 
     def with_mold_model(self, mold_model: MoldModel) -> SubMoldCapacityResult:
         self.mold_model = mold_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubMoldCapacityResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1691,18 +1696,27 @@ class SubMoldCapacityResult(core.Gs2Result):
             return None
         return SubMoldCapacityResult()\
             .with_item(Mold.from_dict(data.get('item')))\
-            .with_mold_model(MoldModel.from_dict(data.get('moldModel')))
+            .with_mold_model(MoldModel.from_dict(data.get('moldModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "moldModel": self.mold_model.to_dict() if self.mold_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class SubMoldCapacityByUserIdResult(core.Gs2Result):
     item: Mold = None
     mold_model: MoldModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Mold) -> SubMoldCapacityByUserIdResult:
         self.item = item
@@ -1710,6 +1724,10 @@ class SubMoldCapacityByUserIdResult(core.Gs2Result):
 
     def with_mold_model(self, mold_model: MoldModel) -> SubMoldCapacityByUserIdResult:
         self.mold_model = mold_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubMoldCapacityByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1732,12 +1750,20 @@ class SubMoldCapacityByUserIdResult(core.Gs2Result):
             return None
         return SubMoldCapacityByUserIdResult()\
             .with_item(Mold.from_dict(data.get('item')))\
-            .with_mold_model(MoldModel.from_dict(data.get('moldModel')))
+            .with_mold_model(MoldModel.from_dict(data.get('moldModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "moldModel": self.mold_model.to_dict() if self.mold_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

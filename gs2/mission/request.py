@@ -677,6 +677,81 @@ class RevertReceiveByUserIdRequest(core.Gs2Request):
         }
 
 
+class BatchRevertReceiveByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    mission_group_name: str = None
+    user_id: str = None
+    mission_task_names: List[str] = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> BatchRevertReceiveByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_mission_group_name(self, mission_group_name: str) -> BatchRevertReceiveByUserIdRequest:
+        self.mission_group_name = mission_group_name
+        return self
+
+    def with_user_id(self, user_id: str) -> BatchRevertReceiveByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_mission_task_names(self, mission_task_names: List[str]) -> BatchRevertReceiveByUserIdRequest:
+        self.mission_task_names = mission_task_names
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> BatchRevertReceiveByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> BatchRevertReceiveByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[BatchRevertReceiveByUserIdRequest]:
+        if data is None:
+            return None
+        return BatchRevertReceiveByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_mission_group_name(data.get('missionGroupName'))\
+            .with_user_id(data.get('userId'))\
+            .with_mission_task_names(None if data.get('missionTaskNames') is None else [
+                data.get('missionTaskNames')[i]
+                for i in range(len(data.get('missionTaskNames')))
+            ])\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "missionGroupName": self.mission_group_name,
+            "userId": self.user_id,
+            "missionTaskNames": None if self.mission_task_names is None else [
+                self.mission_task_names[i]
+                for i in range(len(self.mission_task_names))
+            ],
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
 class GetCompleteRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -1241,6 +1316,49 @@ class RevertReceiveByStampSheetRequest(core.Gs2Request):
         if data is None:
             return None
         return RevertReceiveByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
+            "keyId": self.key_id,
+        }
+
+
+class BatchRevertReceiveByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> BatchRevertReceiveByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> BatchRevertReceiveByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[BatchRevertReceiveByStampSheetRequest]:
+        if data is None:
+            return None
+        return BatchRevertReceiveByStampSheetRequest()\
             .with_stamp_sheet(data.get('stampSheet'))\
             .with_key_id(data.get('keyId'))
 

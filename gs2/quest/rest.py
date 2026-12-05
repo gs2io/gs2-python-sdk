@@ -1593,6 +1593,8 @@ class Gs2QuestRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.consume_actions
             ]
+        if request.failed_acquire_actions_mode is not None:
+            body["failedAcquireActionsMode"] = request.failed_acquire_actions_mode
         if request.failed_acquire_actions is not None:
             body["failedAcquireActions"] = [
                 item.to_dict()
@@ -1777,6 +1779,8 @@ class Gs2QuestRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.consume_actions
             ]
+        if request.failed_acquire_actions_mode is not None:
+            body["failedAcquireActionsMode"] = request.failed_acquire_actions_mode
         if request.failed_acquire_actions is not None:
             body["failedAcquireActions"] = [
                 item.to_dict()
@@ -2404,6 +2408,11 @@ class Gs2QuestRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.config
             ]
+        if request.revert_acquire_actions is not None:
+            body["revertAcquireActions"] = [
+                item.to_dict()
+                for item in request.revert_acquire_actions
+            ]
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -2959,6 +2968,85 @@ class Gs2QuestRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _restore_progress_by_user_id(
+        self,
+        request: RestoreProgressByUserIdRequest,
+        callback: Callable[[AsyncResult[RestoreProgressByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='quest',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/progress/restore".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.progress is not None:
+            body["progress"] = request.progress.to_dict()
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreProgressByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_progress_by_user_id(
+        self,
+        request: RestoreProgressByUserIdRequest,
+    ) -> RestoreProgressByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._restore_progress_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_progress_by_user_id_async(
+        self,
+        request: RestoreProgressByUserIdRequest,
+    ) -> RestoreProgressByUserIdResult:
+        async_result = []
+        self._restore_progress_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _delete_progress(
         self,
         request: DeleteProgressRequest,
@@ -3172,6 +3260,80 @@ class Gs2QuestRestClient(rest.AbstractGs2RestClient):
     ) -> CreateProgressByStampSheetResult:
         async_result = []
         self._create_progress_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_progress_by_stamp_sheet(
+        self,
+        request: RestoreProgressByStampSheetRequest,
+        callback: Callable[[AsyncResult[RestoreProgressByStampSheetResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='quest',
+            region=self.session.region,
+        ) + "/stamp/progress/restore"
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreProgressByStampSheetResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_progress_by_stamp_sheet(
+        self,
+        request: RestoreProgressByStampSheetRequest,
+    ) -> RestoreProgressByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._restore_progress_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_progress_by_stamp_sheet_async(
+        self,
+        request: RestoreProgressByStampSheetRequest,
+    ) -> RestoreProgressByStampSheetResult:
+        async_result = []
+        self._restore_progress_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

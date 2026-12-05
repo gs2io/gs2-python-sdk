@@ -1434,6 +1434,8 @@ class Gs2Money2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.deposit_transactions
             ]
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -1600,6 +1602,8 @@ class Gs2Money2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["withdrawCount"] = request.withdraw_count
         if request.paid_only is not None:
             body["paidOnly"] = request.paid_only
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

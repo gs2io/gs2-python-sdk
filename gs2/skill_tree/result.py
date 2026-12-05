@@ -943,240 +943,6 @@ class ReleaseByUserIdResult(core.Gs2Result):
         }
 
 
-class MarkRestrainResult(core.Gs2Result):
-    item: Status = None
-
-    def with_item(self, item: Status) -> MarkRestrainResult:
-        self.item = item
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[MarkRestrainResult]:
-        if data is None:
-            return None
-        return MarkRestrainResult()\
-            .with_item(Status.from_dict(data.get('item')))
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "item": self.item.to_dict() if self.item else None,
-        }
-
-
-class MarkRestrainByUserIdResult(core.Gs2Result):
-    item: Status = None
-
-    def with_item(self, item: Status) -> MarkRestrainByUserIdResult:
-        self.item = item
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[MarkRestrainByUserIdResult]:
-        if data is None:
-            return None
-        return MarkRestrainByUserIdResult()\
-            .with_item(Status.from_dict(data.get('item')))
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "item": self.item.to_dict() if self.item else None,
-        }
-
-
-class RestrainResult(core.Gs2Result):
-    item: Status = None
-    transaction_id: str = None
-    stamp_sheet: str = None
-    stamp_sheet_encryption_key_id: str = None
-    auto_run_stamp_sheet: bool = None
-    atomic_commit: bool = None
-    transaction: str = None
-    transaction_result: TransactionResult = None
-
-    def with_item(self, item: Status) -> RestrainResult:
-        self.item = item
-        return self
-
-    def with_transaction_id(self, transaction_id: str) -> RestrainResult:
-        self.transaction_id = transaction_id
-        return self
-
-    def with_stamp_sheet(self, stamp_sheet: str) -> RestrainResult:
-        self.stamp_sheet = stamp_sheet
-        return self
-
-    def with_stamp_sheet_encryption_key_id(self, stamp_sheet_encryption_key_id: str) -> RestrainResult:
-        self.stamp_sheet_encryption_key_id = stamp_sheet_encryption_key_id
-        return self
-
-    def with_auto_run_stamp_sheet(self, auto_run_stamp_sheet: bool) -> RestrainResult:
-        self.auto_run_stamp_sheet = auto_run_stamp_sheet
-        return self
-
-    def with_atomic_commit(self, atomic_commit: bool) -> RestrainResult:
-        self.atomic_commit = atomic_commit
-        return self
-
-    def with_transaction(self, transaction: str) -> RestrainResult:
-        self.transaction = transaction
-        return self
-
-    def with_transaction_result(self, transaction_result: TransactionResult) -> RestrainResult:
-        self.transaction_result = transaction_result
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[RestrainResult]:
-        if data is None:
-            return None
-        return RestrainResult()\
-            .with_item(Status.from_dict(data.get('item')))\
-            .with_transaction_id(data.get('transactionId'))\
-            .with_stamp_sheet(data.get('stampSheet'))\
-            .with_stamp_sheet_encryption_key_id(data.get('stampSheetEncryptionKeyId'))\
-            .with_auto_run_stamp_sheet(data.get('autoRunStampSheet'))\
-            .with_atomic_commit(data.get('atomicCommit'))\
-            .with_transaction(data.get('transaction'))\
-            .with_transaction_result(TransactionResult.from_dict(data.get('transactionResult')))
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "item": self.item.to_dict() if self.item else None,
-            "transactionId": self.transaction_id,
-            "stampSheet": self.stamp_sheet,
-            "stampSheetEncryptionKeyId": self.stamp_sheet_encryption_key_id,
-            "autoRunStampSheet": self.auto_run_stamp_sheet,
-            "atomicCommit": self.atomic_commit,
-            "transaction": self.transaction,
-            "transactionResult": self.transaction_result.to_dict() if self.transaction_result else None,
-        }
-
-
-class RestrainByUserIdResult(core.Gs2Result):
-    item: Status = None
-    transaction_id: str = None
-    stamp_sheet: str = None
-    stamp_sheet_encryption_key_id: str = None
-    auto_run_stamp_sheet: bool = None
-    atomic_commit: bool = None
-    transaction: str = None
-    transaction_result: TransactionResult = None
-
-    def with_item(self, item: Status) -> RestrainByUserIdResult:
-        self.item = item
-        return self
-
-    def with_transaction_id(self, transaction_id: str) -> RestrainByUserIdResult:
-        self.transaction_id = transaction_id
-        return self
-
-    def with_stamp_sheet(self, stamp_sheet: str) -> RestrainByUserIdResult:
-        self.stamp_sheet = stamp_sheet
-        return self
-
-    def with_stamp_sheet_encryption_key_id(self, stamp_sheet_encryption_key_id: str) -> RestrainByUserIdResult:
-        self.stamp_sheet_encryption_key_id = stamp_sheet_encryption_key_id
-        return self
-
-    def with_auto_run_stamp_sheet(self, auto_run_stamp_sheet: bool) -> RestrainByUserIdResult:
-        self.auto_run_stamp_sheet = auto_run_stamp_sheet
-        return self
-
-    def with_atomic_commit(self, atomic_commit: bool) -> RestrainByUserIdResult:
-        self.atomic_commit = atomic_commit
-        return self
-
-    def with_transaction(self, transaction: str) -> RestrainByUserIdResult:
-        self.transaction = transaction
-        return self
-
-    def with_transaction_result(self, transaction_result: TransactionResult) -> RestrainByUserIdResult:
-        self.transaction_result = transaction_result
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[RestrainByUserIdResult]:
-        if data is None:
-            return None
-        return RestrainByUserIdResult()\
-            .with_item(Status.from_dict(data.get('item')))\
-            .with_transaction_id(data.get('transactionId'))\
-            .with_stamp_sheet(data.get('stampSheet'))\
-            .with_stamp_sheet_encryption_key_id(data.get('stampSheetEncryptionKeyId'))\
-            .with_auto_run_stamp_sheet(data.get('autoRunStampSheet'))\
-            .with_atomic_commit(data.get('atomicCommit'))\
-            .with_transaction(data.get('transaction'))\
-            .with_transaction_result(TransactionResult.from_dict(data.get('transactionResult')))
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "item": self.item.to_dict() if self.item else None,
-            "transactionId": self.transaction_id,
-            "stampSheet": self.stamp_sheet,
-            "stampSheetEncryptionKeyId": self.stamp_sheet_encryption_key_id,
-            "autoRunStampSheet": self.auto_run_stamp_sheet,
-            "atomicCommit": self.atomic_commit,
-            "transaction": self.transaction,
-            "transactionResult": self.transaction_result.to_dict() if self.transaction_result else None,
-        }
-
-
 class DescribeStatusesResult(core.Gs2Result):
     items: List[Status] = None
     next_page_token: str = None
@@ -1573,6 +1339,87 @@ class ResetByUserIdResult(core.Gs2Result):
         }
 
 
+class MarkResetByUserIdResult(core.Gs2Result):
+    item: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
+
+    def with_item(self, item: Status) -> MarkResetByUserIdResult:
+        self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> MarkResetByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MarkResetByUserIdResult]:
+        if data is None:
+            return None
+        return MarkResetByUserIdResult()\
+            .with_item(Status.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
+        }
+
+
+class RestoreStatusByUserIdResult(core.Gs2Result):
+    item: Status = None
+
+    def with_item(self, item: Status) -> RestoreStatusByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreStatusByUserIdResult]:
+        if data is None:
+            return None
+        return RestoreStatusByUserIdResult()\
+            .with_item(Status.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class MarkReleaseByStampSheetResult(core.Gs2Result):
     item: Status = None
 
@@ -1607,15 +1454,15 @@ class MarkReleaseByStampSheetResult(core.Gs2Result):
         }
 
 
-class MarkRestrainByStampTaskResult(core.Gs2Result):
+class MarkResetByStampTaskResult(core.Gs2Result):
     item: Status = None
     new_context_stack: str = None
 
-    def with_item(self, item: Status) -> MarkRestrainByStampTaskResult:
+    def with_item(self, item: Status) -> MarkResetByStampTaskResult:
         self.item = item
         return self
 
-    def with_new_context_stack(self, new_context_stack: str) -> MarkRestrainByStampTaskResult:
+    def with_new_context_stack(self, new_context_stack: str) -> MarkResetByStampTaskResult:
         self.new_context_stack = new_context_stack
         return self
 
@@ -1634,10 +1481,10 @@ class MarkRestrainByStampTaskResult(core.Gs2Result):
     @staticmethod
     def from_dict(
         data: Dict[str, Any],
-    ) -> Optional[MarkRestrainByStampTaskResult]:
+    ) -> Optional[MarkResetByStampTaskResult]:
         if data is None:
             return None
-        return MarkRestrainByStampTaskResult()\
+        return MarkResetByStampTaskResult()\
             .with_item(Status.from_dict(data.get('item')))\
             .with_new_context_stack(data.get('newContextStack'))
 
@@ -1645,6 +1492,40 @@ class MarkRestrainByStampTaskResult(core.Gs2Result):
         return {
             "item": self.item.to_dict() if self.item else None,
             "newContextStack": self.new_context_stack,
+        }
+
+
+class RestoreStatusByStampSheetResult(core.Gs2Result):
+    item: Status = None
+
+    def with_item(self, item: Status) -> RestoreStatusByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreStatusByStampSheetResult]:
+        if data is None:
+            return None
+        return RestoreStatusByStampSheetResult()\
+            .with_item(Status.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
         }
 
 

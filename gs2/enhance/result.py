@@ -1988,11 +1988,50 @@ class EndByUserIdResult(core.Gs2Result):
         }
 
 
+class RestoreProgressByUserIdResult(core.Gs2Result):
+    item: Progress = None
+
+    def with_item(self, item: Progress) -> RestoreProgressByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreProgressByUserIdResult]:
+        if data is None:
+            return None
+        return RestoreProgressByUserIdResult()\
+            .with_item(Progress.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DeleteProgressResult(core.Gs2Result):
     item: Progress = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Progress) -> DeleteProgressResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DeleteProgressResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2014,19 +2053,32 @@ class DeleteProgressResult(core.Gs2Result):
         if data is None:
             return None
         return DeleteProgressResult()\
-            .with_item(Progress.from_dict(data.get('item')))
+            .with_item(Progress.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class DeleteProgressByUserIdResult(core.Gs2Result):
     item: Progress = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Progress) -> DeleteProgressByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DeleteProgressByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2048,11 +2100,19 @@ class DeleteProgressByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return DeleteProgressByUserIdResult()\
-            .with_item(Progress.from_dict(data.get('item')))
+            .with_item(Progress.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -2082,6 +2142,40 @@ class CreateProgressByStampSheetResult(core.Gs2Result):
         if data is None:
             return None
         return CreateProgressByStampSheetResult()\
+            .with_item(Progress.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class RestoreProgressByStampSheetResult(core.Gs2Result):
+    item: Progress = None
+
+    def with_item(self, item: Progress) -> RestoreProgressByStampSheetResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreProgressByStampSheetResult]:
+        if data is None:
+            return None
+        return RestoreProgressByStampSheetResult()\
             .with_item(Progress.from_dict(data.get('item')))
 
     def to_dict(self) -> Dict[str, Any]:

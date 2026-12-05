@@ -1329,8 +1329,6 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.release_consume_actions
             ]
-        if request.restrain_return_rate is not None:
-            body["restrainReturnRate"] = request.restrain_return_rate
         if request.premise_node_names is not None:
             body["premiseNodeNames"] = [
                 item
@@ -1496,8 +1494,6 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.release_consume_actions
             ]
-        if request.restrain_return_rate is not None:
-            body["restrainReturnRate"] = request.restrain_return_rate
         if request.premise_node_names is not None:
             body["premiseNodeNames"] = [
                 item
@@ -1654,6 +1650,11 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
             body["nodeModelNames"] = [
                 item
                 for item in request.node_model_names
+            ]
+        if request.revert_acquire_actions is not None:
+            body["revertAcquireActions"] = [
+                item.to_dict()
+                for item in request.revert_acquire_actions
             ]
 
         if request.request_id:
@@ -1874,346 +1875,6 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
     ) -> ReleaseByUserIdResult:
         async_result = []
         self._release_by_user_id(
-            request,
-            lambda result: async_result.append(result),
-            is_blocking=False,
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _mark_restrain(
-        self,
-        request: MarkRestrainRequest,
-        callback: Callable[[AsyncResult[MarkRestrainResult]], None],
-        is_blocking: bool,
-    ):
-
-        url = Gs2Constant.ENDPOINT_HOST.format(
-            service='skill-tree',
-            region=self.session.region,
-        ) + "/{namespaceName}/user/me/status/{propertyId}/node/restrain/mark".format(
-            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
-            propertyId=request.property_id if request.property_id is not None and request.property_id != '' else 'null',
-        )
-
-        headers = self._create_authorized_headers()
-        body = {
-            'contextStack': request.context_stack,
-        }
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-
-        if request.request_id:
-            headers["X-GS2-REQUEST-ID"] = request.request_id
-        if request.access_token:
-            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
-        if request.duplication_avoider:
-            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-        _job = rest.NetworkJob(
-            url=url,
-            method='POST',
-            result_type=MarkRestrainResult,
-            callback=callback,
-            headers=headers,
-            body=body,
-        )
-
-        self.session.send(
-            job=_job,
-            is_blocking=is_blocking,
-        )
-
-    def mark_restrain(
-        self,
-        request: MarkRestrainRequest,
-    ) -> MarkRestrainResult:
-        async_result = []
-        with timeout(30):
-            self._mark_restrain(
-                request,
-                lambda result: async_result.append(result),
-                is_blocking=True,
-            )
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def mark_restrain_async(
-        self,
-        request: MarkRestrainRequest,
-    ) -> MarkRestrainResult:
-        async_result = []
-        self._mark_restrain(
-            request,
-            lambda result: async_result.append(result),
-            is_blocking=False,
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _mark_restrain_by_user_id(
-        self,
-        request: MarkRestrainByUserIdRequest,
-        callback: Callable[[AsyncResult[MarkRestrainByUserIdResult]], None],
-        is_blocking: bool,
-    ):
-
-        url = Gs2Constant.ENDPOINT_HOST.format(
-            service='skill-tree',
-            region=self.session.region,
-        ) + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain/mark".format(
-            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
-            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
-            propertyId=request.property_id if request.property_id is not None and request.property_id != '' else 'null',
-        )
-
-        headers = self._create_authorized_headers()
-        body = {
-            'contextStack': request.context_stack,
-        }
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-
-        if request.request_id:
-            headers["X-GS2-REQUEST-ID"] = request.request_id
-        if request.duplication_avoider:
-            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-        if request.time_offset_token:
-            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
-        _job = rest.NetworkJob(
-            url=url,
-            method='POST',
-            result_type=MarkRestrainByUserIdResult,
-            callback=callback,
-            headers=headers,
-            body=body,
-        )
-
-        self.session.send(
-            job=_job,
-            is_blocking=is_blocking,
-        )
-
-    def mark_restrain_by_user_id(
-        self,
-        request: MarkRestrainByUserIdRequest,
-    ) -> MarkRestrainByUserIdResult:
-        async_result = []
-        with timeout(30):
-            self._mark_restrain_by_user_id(
-                request,
-                lambda result: async_result.append(result),
-                is_blocking=True,
-            )
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def mark_restrain_by_user_id_async(
-        self,
-        request: MarkRestrainByUserIdRequest,
-    ) -> MarkRestrainByUserIdResult:
-        async_result = []
-        self._mark_restrain_by_user_id(
-            request,
-            lambda result: async_result.append(result),
-            is_blocking=False,
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _restrain(
-        self,
-        request: RestrainRequest,
-        callback: Callable[[AsyncResult[RestrainResult]], None],
-        is_blocking: bool,
-    ):
-
-        url = Gs2Constant.ENDPOINT_HOST.format(
-            service='skill-tree',
-            region=self.session.region,
-        ) + "/{namespaceName}/user/me/status/{propertyId}/node/restrain".format(
-            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
-            propertyId=request.property_id if request.property_id is not None and request.property_id != '' else 'null',
-        )
-
-        headers = self._create_authorized_headers()
-        body = {
-            'contextStack': request.context_stack,
-        }
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-        if request.config is not None:
-            body["config"] = [
-                item.to_dict()
-                for item in request.config
-            ]
-
-        if request.request_id:
-            headers["X-GS2-REQUEST-ID"] = request.request_id
-        if request.access_token:
-            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
-        if request.duplication_avoider:
-            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-        _job = rest.NetworkJob(
-            url=url,
-            method='POST',
-            result_type=RestrainResult,
-            callback=callback,
-            headers=headers,
-            body=body,
-        )
-
-        self.session.send(
-            job=_job,
-            is_blocking=is_blocking,
-        )
-
-    def restrain(
-        self,
-        request: RestrainRequest,
-    ) -> RestrainResult:
-        async_result = []
-        with timeout(30):
-            self._restrain(
-                request,
-                lambda result: async_result.append(result),
-                is_blocking=True,
-            )
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def restrain_async(
-        self,
-        request: RestrainRequest,
-    ) -> RestrainResult:
-        async_result = []
-        self._restrain(
-            request,
-            lambda result: async_result.append(result),
-            is_blocking=False,
-        )
-
-        import asyncio
-        with timeout(30):
-            while not async_result:
-                await asyncio.sleep(0.01)
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-    def _restrain_by_user_id(
-        self,
-        request: RestrainByUserIdRequest,
-        callback: Callable[[AsyncResult[RestrainByUserIdResult]], None],
-        is_blocking: bool,
-    ):
-
-        url = Gs2Constant.ENDPOINT_HOST.format(
-            service='skill-tree',
-            region=self.session.region,
-        ) + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain".format(
-            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
-            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
-            propertyId=request.property_id if request.property_id is not None and request.property_id != '' else 'null',
-        )
-
-        headers = self._create_authorized_headers()
-        body = {
-            'contextStack': request.context_stack,
-        }
-        if request.node_model_names is not None:
-            body["nodeModelNames"] = [
-                item
-                for item in request.node_model_names
-            ]
-        if request.config is not None:
-            body["config"] = [
-                item.to_dict()
-                for item in request.config
-            ]
-
-        if request.request_id:
-            headers["X-GS2-REQUEST-ID"] = request.request_id
-        if request.duplication_avoider:
-            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-        if request.time_offset_token:
-            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
-        _job = rest.NetworkJob(
-            url=url,
-            method='POST',
-            result_type=RestrainByUserIdResult,
-            callback=callback,
-            headers=headers,
-            body=body,
-        )
-
-        self.session.send(
-            job=_job,
-            is_blocking=is_blocking,
-        )
-
-    def restrain_by_user_id(
-        self,
-        request: RestrainByUserIdRequest,
-    ) -> RestrainByUserIdResult:
-        async_result = []
-        with timeout(30):
-            self._restrain_by_user_id(
-                request,
-                lambda result: async_result.append(result),
-                is_blocking=True,
-            )
-
-        if async_result[0].error:
-            raise async_result[0].error
-        return async_result[0].result
-
-
-    async def restrain_by_user_id_async(
-        self,
-        request: RestrainByUserIdRequest,
-    ) -> RestrainByUserIdResult:
-        async_result = []
-        self._restrain_by_user_id(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,
@@ -2855,6 +2516,163 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _mark_reset_by_user_id(
+        self,
+        request: MarkResetByUserIdRequest,
+        callback: Callable[[AsyncResult[MarkResetByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='skill-tree',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/status/{propertyId}/reset/mark".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            propertyId=request.property_id if request.property_id is not None and request.property_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=MarkResetByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def mark_reset_by_user_id(
+        self,
+        request: MarkResetByUserIdRequest,
+    ) -> MarkResetByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._mark_reset_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def mark_reset_by_user_id_async(
+        self,
+        request: MarkResetByUserIdRequest,
+    ) -> MarkResetByUserIdResult:
+        async_result = []
+        self._mark_reset_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_status_by_user_id(
+        self,
+        request: RestoreStatusByUserIdRequest,
+        callback: Callable[[AsyncResult[RestoreStatusByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='skill-tree',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/status/restore".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.status is not None:
+            body["status"] = request.status.to_dict()
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreStatusByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_status_by_user_id(
+        self,
+        request: RestoreStatusByUserIdRequest,
+    ) -> RestoreStatusByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._restore_status_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_status_by_user_id_async(
+        self,
+        request: RestoreStatusByUserIdRequest,
+    ) -> RestoreStatusByUserIdResult:
+        async_result = []
+        self._restore_status_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _mark_release_by_stamp_sheet(
         self,
         request: MarkReleaseByStampSheetRequest,
@@ -2929,17 +2747,17 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
-    def _mark_restrain_by_stamp_task(
+    def _mark_reset_by_stamp_task(
         self,
-        request: MarkRestrainByStampTaskRequest,
-        callback: Callable[[AsyncResult[MarkRestrainByStampTaskResult]], None],
+        request: MarkResetByStampTaskRequest,
+        callback: Callable[[AsyncResult[MarkResetByStampTaskResult]], None],
         is_blocking: bool,
     ):
 
         url = Gs2Constant.ENDPOINT_HOST.format(
             service='skill-tree',
             region=self.session.region,
-        ) + "/stamp/status/restrain"
+        ) + "/stamp/status/reset/mark"
 
         headers = self._create_authorized_headers()
         body = {
@@ -2955,7 +2773,7 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
         _job = rest.NetworkJob(
             url=url,
             method='POST',
-            result_type=MarkRestrainByStampTaskResult,
+            result_type=MarkResetByStampTaskResult,
             callback=callback,
             headers=headers,
             body=body,
@@ -2966,13 +2784,13 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
             is_blocking=is_blocking,
         )
 
-    def mark_restrain_by_stamp_task(
+    def mark_reset_by_stamp_task(
         self,
-        request: MarkRestrainByStampTaskRequest,
-    ) -> MarkRestrainByStampTaskResult:
+        request: MarkResetByStampTaskRequest,
+    ) -> MarkResetByStampTaskResult:
         async_result = []
         with timeout(30):
-            self._mark_restrain_by_stamp_task(
+            self._mark_reset_by_stamp_task(
                 request,
                 lambda result: async_result.append(result),
                 is_blocking=True,
@@ -2983,12 +2801,86 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
         return async_result[0].result
 
 
-    async def mark_restrain_by_stamp_task_async(
+    async def mark_reset_by_stamp_task_async(
         self,
-        request: MarkRestrainByStampTaskRequest,
-    ) -> MarkRestrainByStampTaskResult:
+        request: MarkResetByStampTaskRequest,
+    ) -> MarkResetByStampTaskResult:
         async_result = []
-        self._mark_restrain_by_stamp_task(
+        self._mark_reset_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_status_by_stamp_sheet(
+        self,
+        request: RestoreStatusByStampSheetRequest,
+        callback: Callable[[AsyncResult[RestoreStatusByStampSheetResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='skill-tree',
+            region=self.session.region,
+        ) + "/stamp/status/restore"
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreStatusByStampSheetResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_status_by_stamp_sheet(
+        self,
+        request: RestoreStatusByStampSheetRequest,
+    ) -> RestoreStatusByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._restore_status_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_status_by_stamp_sheet_async(
+        self,
+        request: RestoreStatusByStampSheetRequest,
+    ) -> RestoreStatusByStampSheetResult:
+        async_result = []
+        self._restore_status_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

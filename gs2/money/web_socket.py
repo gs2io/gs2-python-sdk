@@ -1423,6 +1423,8 @@ class Gs2MoneyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["price"] = request.price
         if request.count is not None:
             body["count"] = request.count
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -1589,6 +1591,8 @@ class Gs2MoneyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["count"] = request.count
         if request.paid_only is not None:
             body["paidOnly"] = request.paid_only
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

@@ -1689,6 +1689,7 @@ class UpdateStaminaByUserIdResult(core.Gs2Result):
 class ConsumeStaminaResult(core.Gs2Result):
     item: Stamina = None
     stamina_model: StaminaModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Stamina) -> ConsumeStaminaResult:
         self.item = item
@@ -1696,6 +1697,10 @@ class ConsumeStaminaResult(core.Gs2Result):
 
     def with_stamina_model(self, stamina_model: StaminaModel) -> ConsumeStaminaResult:
         self.stamina_model = stamina_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> ConsumeStaminaResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1718,18 +1723,27 @@ class ConsumeStaminaResult(core.Gs2Result):
             return None
         return ConsumeStaminaResult()\
             .with_item(Stamina.from_dict(data.get('item')))\
-            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))
+            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class ConsumeStaminaByUserIdResult(core.Gs2Result):
     item: Stamina = None
     stamina_model: StaminaModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Stamina) -> ConsumeStaminaByUserIdResult:
         self.item = item
@@ -1737,6 +1751,10 @@ class ConsumeStaminaByUserIdResult(core.Gs2Result):
 
     def with_stamina_model(self, stamina_model: StaminaModel) -> ConsumeStaminaByUserIdResult:
         self.stamina_model = stamina_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> ConsumeStaminaByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1759,12 +1777,20 @@ class ConsumeStaminaByUserIdResult(core.Gs2Result):
             return None
         return ConsumeStaminaByUserIdResult()\
             .with_item(Stamina.from_dict(data.get('item')))\
-            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))
+            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -1942,6 +1968,7 @@ class RaiseMaxValueByUserIdResult(core.Gs2Result):
 class DecreaseMaxValueResult(core.Gs2Result):
     item: Stamina = None
     stamina_model: StaminaModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Stamina) -> DecreaseMaxValueResult:
         self.item = item
@@ -1949,6 +1976,10 @@ class DecreaseMaxValueResult(core.Gs2Result):
 
     def with_stamina_model(self, stamina_model: StaminaModel) -> DecreaseMaxValueResult:
         self.stamina_model = stamina_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DecreaseMaxValueResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1971,18 +2002,27 @@ class DecreaseMaxValueResult(core.Gs2Result):
             return None
         return DecreaseMaxValueResult()\
             .with_item(Stamina.from_dict(data.get('item')))\
-            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))
+            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class DecreaseMaxValueByUserIdResult(core.Gs2Result):
     item: Stamina = None
     stamina_model: StaminaModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Stamina) -> DecreaseMaxValueByUserIdResult:
         self.item = item
@@ -1990,6 +2030,10 @@ class DecreaseMaxValueByUserIdResult(core.Gs2Result):
 
     def with_stamina_model(self, stamina_model: StaminaModel) -> DecreaseMaxValueByUserIdResult:
         self.stamina_model = stamina_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DecreaseMaxValueByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2012,12 +2056,20 @@ class DecreaseMaxValueByUserIdResult(core.Gs2Result):
             return None
         return DecreaseMaxValueByUserIdResult()\
             .with_item(Stamina.from_dict(data.get('item')))\
-            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))
+            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

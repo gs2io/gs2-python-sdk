@@ -1466,6 +1466,85 @@ class Gs2JobQueueRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _restore_job_by_user_id(
+        self,
+        request: RestoreJobByUserIdRequest,
+        callback: Callable[[AsyncResult[RestoreJobByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='job-queue',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/job/restore".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.job is not None:
+            body["job"] = request.job.to_dict()
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreJobByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_job_by_user_id(
+        self,
+        request: RestoreJobByUserIdRequest,
+    ) -> RestoreJobByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._restore_job_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_job_by_user_id_async(
+        self,
+        request: RestoreJobByUserIdRequest,
+    ) -> RestoreJobByUserIdResult:
+        async_result = []
+        self._restore_job_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _delete_job(
         self,
         request: DeleteJobRequest,
@@ -1681,6 +1760,80 @@ class Gs2JobQueueRestClient(rest.AbstractGs2RestClient):
     ) -> PushByStampSheetResult:
         async_result = []
         self._push_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_job_by_stamp_sheet(
+        self,
+        request: RestoreJobByStampSheetRequest,
+        callback: Callable[[AsyncResult[RestoreJobByStampSheetResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='job-queue',
+            region=self.session.region,
+        ) + "/stamp/job/restore"
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreJobByStampSheetResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_job_by_stamp_sheet(
+        self,
+        request: RestoreJobByStampSheetRequest,
+    ) -> RestoreJobByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._restore_job_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_job_by_stamp_sheet_async(
+        self,
+        request: RestoreJobByStampSheetRequest,
+    ) -> RestoreJobByStampSheetResult:
+        async_result = []
+        self._restore_job_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

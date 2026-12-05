@@ -820,7 +820,6 @@ class CreateNodeModelMasterRequest(core.Gs2Request):
     metadata: str = None
     release_verify_actions: List[VerifyAction] = None
     release_consume_actions: List[ConsumeAction] = None
-    restrain_return_rate: float = None
     premise_node_names: List[str] = None
 
     def with_namespace_name(self, namespace_name: str) -> CreateNodeModelMasterRequest:
@@ -845,10 +844,6 @@ class CreateNodeModelMasterRequest(core.Gs2Request):
 
     def with_release_consume_actions(self, release_consume_actions: List[ConsumeAction]) -> CreateNodeModelMasterRequest:
         self.release_consume_actions = release_consume_actions
-        return self
-
-    def with_restrain_return_rate(self, restrain_return_rate: float) -> CreateNodeModelMasterRequest:
-        self.restrain_return_rate = restrain_return_rate
         return self
 
     def with_premise_node_names(self, premise_node_names: List[str]) -> CreateNodeModelMasterRequest:
@@ -886,7 +881,6 @@ class CreateNodeModelMasterRequest(core.Gs2Request):
                 ConsumeAction.from_dict(data.get('releaseConsumeActions')[i])
                 for i in range(len(data.get('releaseConsumeActions')))
             ])\
-            .with_restrain_return_rate(data.get('restrainReturnRate'))\
             .with_premise_node_names(None if data.get('premiseNodeNames') is None else [
                 data.get('premiseNodeNames')[i]
                 for i in range(len(data.get('premiseNodeNames')))
@@ -906,7 +900,6 @@ class CreateNodeModelMasterRequest(core.Gs2Request):
                 self.release_consume_actions[i].to_dict() if self.release_consume_actions[i] else None
                 for i in range(len(self.release_consume_actions))
             ],
-            "restrainReturnRate": self.restrain_return_rate,
             "premiseNodeNames": None if self.premise_node_names is None else [
                 self.premise_node_names[i]
                 for i in range(len(self.premise_node_names))
@@ -966,7 +959,6 @@ class UpdateNodeModelMasterRequest(core.Gs2Request):
     metadata: str = None
     release_verify_actions: List[VerifyAction] = None
     release_consume_actions: List[ConsumeAction] = None
-    restrain_return_rate: float = None
     premise_node_names: List[str] = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateNodeModelMasterRequest:
@@ -991,10 +983,6 @@ class UpdateNodeModelMasterRequest(core.Gs2Request):
 
     def with_release_consume_actions(self, release_consume_actions: List[ConsumeAction]) -> UpdateNodeModelMasterRequest:
         self.release_consume_actions = release_consume_actions
-        return self
-
-    def with_restrain_return_rate(self, restrain_return_rate: float) -> UpdateNodeModelMasterRequest:
-        self.restrain_return_rate = restrain_return_rate
         return self
 
     def with_premise_node_names(self, premise_node_names: List[str]) -> UpdateNodeModelMasterRequest:
@@ -1032,7 +1020,6 @@ class UpdateNodeModelMasterRequest(core.Gs2Request):
                 ConsumeAction.from_dict(data.get('releaseConsumeActions')[i])
                 for i in range(len(data.get('releaseConsumeActions')))
             ])\
-            .with_restrain_return_rate(data.get('restrainReturnRate'))\
             .with_premise_node_names(None if data.get('premiseNodeNames') is None else [
                 data.get('premiseNodeNames')[i]
                 for i in range(len(data.get('premiseNodeNames')))
@@ -1052,7 +1039,6 @@ class UpdateNodeModelMasterRequest(core.Gs2Request):
                 self.release_consume_actions[i].to_dict() if self.release_consume_actions[i] else None
                 for i in range(len(self.release_consume_actions))
             ],
-            "restrainReturnRate": self.restrain_return_rate,
             "premiseNodeNames": None if self.premise_node_names is None else [
                 self.premise_node_names[i]
                 for i in range(len(self.premise_node_names))
@@ -1110,6 +1096,7 @@ class MarkReleaseByUserIdRequest(core.Gs2Request):
     user_id: str = None
     property_id: str = None
     node_model_names: List[str] = None
+    revert_acquire_actions: List[AcquireAction] = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1127,6 +1114,10 @@ class MarkReleaseByUserIdRequest(core.Gs2Request):
 
     def with_node_model_names(self, node_model_names: List[str]) -> MarkReleaseByUserIdRequest:
         self.node_model_names = node_model_names
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> MarkReleaseByUserIdRequest:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> MarkReleaseByUserIdRequest:
@@ -1163,6 +1154,10 @@ class MarkReleaseByUserIdRequest(core.Gs2Request):
                 data.get('nodeModelNames')[i]
                 for i in range(len(data.get('nodeModelNames')))
             ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1173,6 +1168,10 @@ class MarkReleaseByUserIdRequest(core.Gs2Request):
             "nodeModelNames": None if self.node_model_names is None else [
                 self.node_model_names[i]
                 for i in range(len(self.node_model_names))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
             "timeOffsetToken": self.time_offset_token,
         }
@@ -1317,318 +1316,6 @@ class ReleaseByUserIdRequest(core.Gs2Request):
         if data is None:
             return None
         return ReleaseByUserIdRequest()\
-            .with_namespace_name(data.get('namespaceName'))\
-            .with_user_id(data.get('userId'))\
-            .with_property_id(data.get('propertyId'))\
-            .with_node_model_names(None if data.get('nodeModelNames') is None else [
-                data.get('nodeModelNames')[i]
-                for i in range(len(data.get('nodeModelNames')))
-            ])\
-            .with_config(None if data.get('config') is None else [
-                Config.from_dict(data.get('config')[i])
-                for i in range(len(data.get('config')))
-            ])\
-            .with_time_offset_token(data.get('timeOffsetToken'))
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "namespaceName": self.namespace_name,
-            "userId": self.user_id,
-            "propertyId": self.property_id,
-            "nodeModelNames": None if self.node_model_names is None else [
-                self.node_model_names[i]
-                for i in range(len(self.node_model_names))
-            ],
-            "config": None if self.config is None else [
-                self.config[i].to_dict() if self.config[i] else None
-                for i in range(len(self.config))
-            ],
-            "timeOffsetToken": self.time_offset_token,
-        }
-
-
-class MarkRestrainRequest(core.Gs2Request):
-
-    context_stack: str = None
-    namespace_name: str = None
-    access_token: str = None
-    property_id: str = None
-    node_model_names: List[str] = None
-    duplication_avoider: str = None
-
-    def with_namespace_name(self, namespace_name: str) -> MarkRestrainRequest:
-        self.namespace_name = namespace_name
-        return self
-
-    def with_access_token(self, access_token: str) -> MarkRestrainRequest:
-        self.access_token = access_token
-        return self
-
-    def with_property_id(self, property_id: str) -> MarkRestrainRequest:
-        self.property_id = property_id
-        return self
-
-    def with_node_model_names(self, node_model_names: List[str]) -> MarkRestrainRequest:
-        self.node_model_names = node_model_names
-        return self
-
-    def with_duplication_avoider(self, duplication_avoider: str) -> MarkRestrainRequest:
-        self.duplication_avoider = duplication_avoider
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[MarkRestrainRequest]:
-        if data is None:
-            return None
-        return MarkRestrainRequest()\
-            .with_namespace_name(data.get('namespaceName'))\
-            .with_access_token(data.get('accessToken'))\
-            .with_property_id(data.get('propertyId'))\
-            .with_node_model_names(None if data.get('nodeModelNames') is None else [
-                data.get('nodeModelNames')[i]
-                for i in range(len(data.get('nodeModelNames')))
-            ])
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "namespaceName": self.namespace_name,
-            "accessToken": self.access_token,
-            "propertyId": self.property_id,
-            "nodeModelNames": None if self.node_model_names is None else [
-                self.node_model_names[i]
-                for i in range(len(self.node_model_names))
-            ],
-        }
-
-
-class MarkRestrainByUserIdRequest(core.Gs2Request):
-
-    context_stack: str = None
-    namespace_name: str = None
-    user_id: str = None
-    property_id: str = None
-    node_model_names: List[str] = None
-    time_offset_token: str = None
-    duplication_avoider: str = None
-
-    def with_namespace_name(self, namespace_name: str) -> MarkRestrainByUserIdRequest:
-        self.namespace_name = namespace_name
-        return self
-
-    def with_user_id(self, user_id: str) -> MarkRestrainByUserIdRequest:
-        self.user_id = user_id
-        return self
-
-    def with_property_id(self, property_id: str) -> MarkRestrainByUserIdRequest:
-        self.property_id = property_id
-        return self
-
-    def with_node_model_names(self, node_model_names: List[str]) -> MarkRestrainByUserIdRequest:
-        self.node_model_names = node_model_names
-        return self
-
-    def with_time_offset_token(self, time_offset_token: str) -> MarkRestrainByUserIdRequest:
-        self.time_offset_token = time_offset_token
-        return self
-
-    def with_duplication_avoider(self, duplication_avoider: str) -> MarkRestrainByUserIdRequest:
-        self.duplication_avoider = duplication_avoider
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[MarkRestrainByUserIdRequest]:
-        if data is None:
-            return None
-        return MarkRestrainByUserIdRequest()\
-            .with_namespace_name(data.get('namespaceName'))\
-            .with_user_id(data.get('userId'))\
-            .with_property_id(data.get('propertyId'))\
-            .with_node_model_names(None if data.get('nodeModelNames') is None else [
-                data.get('nodeModelNames')[i]
-                for i in range(len(data.get('nodeModelNames')))
-            ])\
-            .with_time_offset_token(data.get('timeOffsetToken'))
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "namespaceName": self.namespace_name,
-            "userId": self.user_id,
-            "propertyId": self.property_id,
-            "nodeModelNames": None if self.node_model_names is None else [
-                self.node_model_names[i]
-                for i in range(len(self.node_model_names))
-            ],
-            "timeOffsetToken": self.time_offset_token,
-        }
-
-
-class RestrainRequest(core.Gs2Request):
-
-    context_stack: str = None
-    namespace_name: str = None
-    access_token: str = None
-    property_id: str = None
-    node_model_names: List[str] = None
-    config: List[Config] = None
-    duplication_avoider: str = None
-
-    def with_namespace_name(self, namespace_name: str) -> RestrainRequest:
-        self.namespace_name = namespace_name
-        return self
-
-    def with_access_token(self, access_token: str) -> RestrainRequest:
-        self.access_token = access_token
-        return self
-
-    def with_property_id(self, property_id: str) -> RestrainRequest:
-        self.property_id = property_id
-        return self
-
-    def with_node_model_names(self, node_model_names: List[str]) -> RestrainRequest:
-        self.node_model_names = node_model_names
-        return self
-
-    def with_config(self, config: List[Config]) -> RestrainRequest:
-        self.config = config
-        return self
-
-    def with_duplication_avoider(self, duplication_avoider: str) -> RestrainRequest:
-        self.duplication_avoider = duplication_avoider
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[RestrainRequest]:
-        if data is None:
-            return None
-        return RestrainRequest()\
-            .with_namespace_name(data.get('namespaceName'))\
-            .with_access_token(data.get('accessToken'))\
-            .with_property_id(data.get('propertyId'))\
-            .with_node_model_names(None if data.get('nodeModelNames') is None else [
-                data.get('nodeModelNames')[i]
-                for i in range(len(data.get('nodeModelNames')))
-            ])\
-            .with_config(None if data.get('config') is None else [
-                Config.from_dict(data.get('config')[i])
-                for i in range(len(data.get('config')))
-            ])
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "namespaceName": self.namespace_name,
-            "accessToken": self.access_token,
-            "propertyId": self.property_id,
-            "nodeModelNames": None if self.node_model_names is None else [
-                self.node_model_names[i]
-                for i in range(len(self.node_model_names))
-            ],
-            "config": None if self.config is None else [
-                self.config[i].to_dict() if self.config[i] else None
-                for i in range(len(self.config))
-            ],
-        }
-
-
-class RestrainByUserIdRequest(core.Gs2Request):
-
-    context_stack: str = None
-    namespace_name: str = None
-    user_id: str = None
-    property_id: str = None
-    node_model_names: List[str] = None
-    config: List[Config] = None
-    time_offset_token: str = None
-    duplication_avoider: str = None
-
-    def with_namespace_name(self, namespace_name: str) -> RestrainByUserIdRequest:
-        self.namespace_name = namespace_name
-        return self
-
-    def with_user_id(self, user_id: str) -> RestrainByUserIdRequest:
-        self.user_id = user_id
-        return self
-
-    def with_property_id(self, property_id: str) -> RestrainByUserIdRequest:
-        self.property_id = property_id
-        return self
-
-    def with_node_model_names(self, node_model_names: List[str]) -> RestrainByUserIdRequest:
-        self.node_model_names = node_model_names
-        return self
-
-    def with_config(self, config: List[Config]) -> RestrainByUserIdRequest:
-        self.config = config
-        return self
-
-    def with_time_offset_token(self, time_offset_token: str) -> RestrainByUserIdRequest:
-        self.time_offset_token = time_offset_token
-        return self
-
-    def with_duplication_avoider(self, duplication_avoider: str) -> RestrainByUserIdRequest:
-        self.duplication_avoider = duplication_avoider
-        return self
-
-    def get(self, key, default=None):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return default
-
-    def __getitem__(self, key):
-        items = self.to_dict()
-        if key in items.keys():
-            return items[key]
-        return None
-
-    @staticmethod
-    def from_dict(
-        data: Dict[str, Any],
-    ) -> Optional[RestrainByUserIdRequest]:
-        if data is None:
-            return None
-        return RestrainByUserIdRequest()\
             .with_namespace_name(data.get('namespaceName'))\
             .with_user_id(data.get('userId'))\
             .with_property_id(data.get('propertyId'))\
@@ -2175,6 +1862,130 @@ class ResetByUserIdRequest(core.Gs2Request):
         }
 
 
+class MarkResetByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    property_id: str = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> MarkResetByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> MarkResetByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_property_id(self, property_id: str) -> MarkResetByUserIdRequest:
+        self.property_id = property_id
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> MarkResetByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> MarkResetByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MarkResetByUserIdRequest]:
+        if data is None:
+            return None
+        return MarkResetByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_property_id(data.get('propertyId'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "propertyId": self.property_id,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class RestoreStatusByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    status: Status = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> RestoreStatusByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> RestoreStatusByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_status(self, status: Status) -> RestoreStatusByUserIdRequest:
+        self.status = status
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> RestoreStatusByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> RestoreStatusByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreStatusByUserIdRequest]:
+        if data is None:
+            return None
+        return RestoreStatusByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_status(Status.from_dict(data.get('status')))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "status": self.status.to_dict() if self.status else None,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
 class MarkReleaseByStampSheetRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -2218,17 +2029,17 @@ class MarkReleaseByStampSheetRequest(core.Gs2Request):
         }
 
 
-class MarkRestrainByStampTaskRequest(core.Gs2Request):
+class MarkResetByStampTaskRequest(core.Gs2Request):
 
     context_stack: str = None
     stamp_task: str = None
     key_id: str = None
 
-    def with_stamp_task(self, stamp_task: str) -> MarkRestrainByStampTaskRequest:
+    def with_stamp_task(self, stamp_task: str) -> MarkResetByStampTaskRequest:
         self.stamp_task = stamp_task
         return self
 
-    def with_key_id(self, key_id: str) -> MarkRestrainByStampTaskRequest:
+    def with_key_id(self, key_id: str) -> MarkResetByStampTaskRequest:
         self.key_id = key_id
         return self
 
@@ -2247,16 +2058,59 @@ class MarkRestrainByStampTaskRequest(core.Gs2Request):
     @staticmethod
     def from_dict(
         data: Dict[str, Any],
-    ) -> Optional[MarkRestrainByStampTaskRequest]:
+    ) -> Optional[MarkResetByStampTaskRequest]:
         if data is None:
             return None
-        return MarkRestrainByStampTaskRequest()\
+        return MarkResetByStampTaskRequest()\
             .with_stamp_task(data.get('stampTask'))\
             .with_key_id(data.get('keyId'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "stampTask": self.stamp_task,
+            "keyId": self.key_id,
+        }
+
+
+class RestoreStatusByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> RestoreStatusByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> RestoreStatusByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreStatusByStampSheetRequest]:
+        if data is None:
+            return None
+        return RestoreStatusByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
             "keyId": self.key_id,
         }
 

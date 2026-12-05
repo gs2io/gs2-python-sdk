@@ -1540,6 +1540,7 @@ class BatchExecuteApiResult(core.Gs2Result):
 class IfExpressionByUserIdResult(core.Gs2Result):
     item: TransactionResult = None
     expression_result: bool = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: TransactionResult) -> IfExpressionByUserIdResult:
         self.item = item
@@ -1547,6 +1548,10 @@ class IfExpressionByUserIdResult(core.Gs2Result):
 
     def with_expression_result(self, expression_result: bool) -> IfExpressionByUserIdResult:
         self.expression_result = expression_result
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> IfExpressionByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1569,12 +1574,20 @@ class IfExpressionByUserIdResult(core.Gs2Result):
             return None
         return IfExpressionByUserIdResult()\
             .with_item(TransactionResult.from_dict(data.get('item')))\
-            .with_expression_result(data.get('expressionResult'))
+            .with_expression_result(data.get('expressionResult'))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "expressionResult": self.expression_result,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

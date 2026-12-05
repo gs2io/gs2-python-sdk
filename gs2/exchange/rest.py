@@ -1348,6 +1348,13 @@ class Gs2ExchangeRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.acquire_actions
             ]
+        if request.cancel_mode is not None:
+            body["cancelMode"] = request.cancel_mode
+        if request.cancel_acquire_actions is not None:
+            body["cancelAcquireActions"] = [
+                item.to_dict()
+                for item in request.cancel_acquire_actions
+            ]
         if request.verify_actions is not None:
             body["verifyActions"] = [
                 item.to_dict()
@@ -1516,6 +1523,13 @@ class Gs2ExchangeRestClient(rest.AbstractGs2RestClient):
             body["acquireActions"] = [
                 item.to_dict()
                 for item in request.acquire_actions
+            ]
+        if request.cancel_mode is not None:
+            body["cancelMode"] = request.cancel_mode
+        if request.cancel_acquire_actions is not None:
+            body["cancelAcquireActions"] = [
+                item.to_dict()
+                for item in request.cancel_acquire_actions
             ]
         if request.verify_actions is not None:
             body["verifyActions"] = [
@@ -3110,6 +3124,11 @@ class Gs2ExchangeRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.config
             ]
+        if request.revert_acquire_actions is not None:
+            body["revertAcquireActions"] = [
+                item.to_dict()
+                for item in request.revert_acquire_actions
+            ]
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -3645,6 +3664,171 @@ class Gs2ExchangeRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _cancel_await(
+        self,
+        request: CancelAwaitRequest,
+        callback: Callable[[AsyncResult[CancelAwaitResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='exchange',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/exchange/await/{awaitName}/cancel".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            awaitName=request.await_name if request.await_name is not None and request.await_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.config is not None:
+            body["config"] = [
+                item.to_dict()
+                for item in request.config
+            ]
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=CancelAwaitResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def cancel_await(
+        self,
+        request: CancelAwaitRequest,
+    ) -> CancelAwaitResult:
+        async_result = []
+        with timeout(30):
+            self._cancel_await(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def cancel_await_async(
+        self,
+        request: CancelAwaitRequest,
+    ) -> CancelAwaitResult:
+        async_result = []
+        self._cancel_await(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _cancel_await_by_user_id(
+        self,
+        request: CancelAwaitByUserIdRequest,
+        callback: Callable[[AsyncResult[CancelAwaitByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='exchange',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/exchange/await/{awaitName}/cancel".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            awaitName=request.await_name if request.await_name is not None and request.await_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.config is not None:
+            body["config"] = [
+                item.to_dict()
+                for item in request.config
+            ]
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=CancelAwaitByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def cancel_await_by_user_id(
+        self,
+        request: CancelAwaitByUserIdRequest,
+    ) -> CancelAwaitByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._cancel_await_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def cancel_await_by_user_id_async(
+        self,
+        request: CancelAwaitByUserIdRequest,
+    ) -> CancelAwaitByUserIdResult:
+        async_result = []
+        self._cancel_await_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _acquire_force_by_user_id(
         self,
         request: AcquireForceByUserIdRequest,
@@ -3798,6 +3982,85 @@ class Gs2ExchangeRestClient(rest.AbstractGs2RestClient):
     ) -> SkipByUserIdResult:
         async_result = []
         self._skip_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_await_by_user_id(
+        self,
+        request: RestoreAwaitByUserIdRequest,
+        callback: Callable[[AsyncResult[RestoreAwaitByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='exchange',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/exchange/await/restore".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.exchange_await is not None:
+            body["exchangeAwait"] = request.exchange_await.to_dict()
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreAwaitByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_await_by_user_id(
+        self,
+        request: RestoreAwaitByUserIdRequest,
+    ) -> RestoreAwaitByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._restore_await_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_await_by_user_id_async(
+        self,
+        request: RestoreAwaitByUserIdRequest,
+    ) -> RestoreAwaitByUserIdResult:
+        async_result = []
+        self._restore_await_by_user_id(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,
@@ -4027,6 +4290,80 @@ class Gs2ExchangeRestClient(rest.AbstractGs2RestClient):
     ) -> CreateAwaitByStampSheetResult:
         async_result = []
         self._create_await_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_await_by_stamp_sheet(
+        self,
+        request: RestoreAwaitByStampSheetRequest,
+        callback: Callable[[AsyncResult[RestoreAwaitByStampSheetResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='exchange',
+            region=self.session.region,
+        ) + "/stamp/await/restore"
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=RestoreAwaitByStampSheetResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def restore_await_by_stamp_sheet(
+        self,
+        request: RestoreAwaitByStampSheetRequest,
+    ) -> RestoreAwaitByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._restore_await_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_await_by_stamp_sheet_async(
+        self,
+        request: RestoreAwaitByStampSheetRequest,
+    ) -> RestoreAwaitByStampSheetResult:
+        async_result = []
+        self._restore_await_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

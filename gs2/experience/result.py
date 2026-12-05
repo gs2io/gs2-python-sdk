@@ -1397,9 +1397,14 @@ class AddExperienceByUserIdResult(core.Gs2Result):
 
 class SubExperienceResult(core.Gs2Result):
     item: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Status) -> SubExperienceResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubExperienceResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1421,19 +1426,32 @@ class SubExperienceResult(core.Gs2Result):
         if data is None:
             return None
         return SubExperienceResult()\
-            .with_item(Status.from_dict(data.get('item')))
+            .with_item(Status.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class SubExperienceByUserIdResult(core.Gs2Result):
     item: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Status) -> SubExperienceByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubExperienceByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1455,11 +1473,19 @@ class SubExperienceByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return SubExperienceByUserIdResult()\
-            .with_item(Status.from_dict(data.get('item')))
+            .with_item(Status.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -1540,9 +1566,14 @@ class AddRankCapByUserIdResult(core.Gs2Result):
 
 class SubRankCapResult(core.Gs2Result):
     item: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Status) -> SubRankCapResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubRankCapResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1564,19 +1595,32 @@ class SubRankCapResult(core.Gs2Result):
         if data is None:
             return None
         return SubRankCapResult()\
-            .with_item(Status.from_dict(data.get('item')))
+            .with_item(Status.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class SubRankCapByUserIdResult(core.Gs2Result):
     item: Status = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Status) -> SubRankCapByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubRankCapByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1598,11 +1642,19 @@ class SubRankCapByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return SubRankCapByUserIdResult()\
-            .with_item(Status.from_dict(data.get('item')))
+            .with_item(Status.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
@@ -2558,6 +2610,7 @@ class AddLevelSyncCapacityByUserIdResult(core.Gs2Result):
 class SubLevelSyncCapacityResult(core.Gs2Result):
     item: LevelSync = None
     experience_model: ExperienceModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: LevelSync) -> SubLevelSyncCapacityResult:
         self.item = item
@@ -2565,6 +2618,10 @@ class SubLevelSyncCapacityResult(core.Gs2Result):
 
     def with_experience_model(self, experience_model: ExperienceModel) -> SubLevelSyncCapacityResult:
         self.experience_model = experience_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubLevelSyncCapacityResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2587,18 +2644,27 @@ class SubLevelSyncCapacityResult(core.Gs2Result):
             return None
         return SubLevelSyncCapacityResult()\
             .with_item(LevelSync.from_dict(data.get('item')))\
-            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class SubLevelSyncCapacityByUserIdResult(core.Gs2Result):
     item: LevelSync = None
     experience_model: ExperienceModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: LevelSync) -> SubLevelSyncCapacityByUserIdResult:
         self.item = item
@@ -2606,6 +2672,10 @@ class SubLevelSyncCapacityByUserIdResult(core.Gs2Result):
 
     def with_experience_model(self, experience_model: ExperienceModel) -> SubLevelSyncCapacityByUserIdResult:
         self.experience_model = experience_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> SubLevelSyncCapacityByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -2628,12 +2698,20 @@ class SubLevelSyncCapacityByUserIdResult(core.Gs2Result):
             return None
         return SubLevelSyncCapacityByUserIdResult()\
             .with_item(LevelSync.from_dict(data.get('item')))\
-            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))
+            .with_experience_model(ExperienceModel.from_dict(data.get('experienceModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "experienceModel": self.experience_model.to_dict() if self.experience_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

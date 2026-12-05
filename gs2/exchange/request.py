@@ -891,6 +891,8 @@ class CreateRateModelMasterRequest(core.Gs2Request):
     timing_type: str = None
     lock_time: int = None
     acquire_actions: List[AcquireAction] = None
+    cancel_mode: str = None
+    cancel_acquire_actions: List[AcquireAction] = None
     verify_actions: List[VerifyAction] = None
     consume_actions: List[ConsumeAction] = None
 
@@ -920,6 +922,14 @@ class CreateRateModelMasterRequest(core.Gs2Request):
 
     def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> CreateRateModelMasterRequest:
         self.acquire_actions = acquire_actions
+        return self
+
+    def with_cancel_mode(self, cancel_mode: str) -> CreateRateModelMasterRequest:
+        self.cancel_mode = cancel_mode
+        return self
+
+    def with_cancel_acquire_actions(self, cancel_acquire_actions: List[AcquireAction]) -> CreateRateModelMasterRequest:
+        self.cancel_acquire_actions = cancel_acquire_actions
         return self
 
     def with_verify_actions(self, verify_actions: List[VerifyAction]) -> CreateRateModelMasterRequest:
@@ -959,6 +969,11 @@ class CreateRateModelMasterRequest(core.Gs2Request):
                 AcquireAction.from_dict(data.get('acquireActions')[i])
                 for i in range(len(data.get('acquireActions')))
             ])\
+            .with_cancel_mode(data.get('cancelMode'))\
+            .with_cancel_acquire_actions(None if data.get('cancelAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('cancelAcquireActions')[i])
+                for i in range(len(data.get('cancelAcquireActions')))
+            ])\
             .with_verify_actions(None if data.get('verifyActions') is None else [
                 VerifyAction.from_dict(data.get('verifyActions')[i])
                 for i in range(len(data.get('verifyActions')))
@@ -979,6 +994,11 @@ class CreateRateModelMasterRequest(core.Gs2Request):
             "acquireActions": None if self.acquire_actions is None else [
                 self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
                 for i in range(len(self.acquire_actions))
+            ],
+            "cancelMode": self.cancel_mode,
+            "cancelAcquireActions": None if self.cancel_acquire_actions is None else [
+                self.cancel_acquire_actions[i].to_dict() if self.cancel_acquire_actions[i] else None
+                for i in range(len(self.cancel_acquire_actions))
             ],
             "verifyActions": None if self.verify_actions is None else [
                 self.verify_actions[i].to_dict() if self.verify_actions[i] else None
@@ -1044,6 +1064,8 @@ class UpdateRateModelMasterRequest(core.Gs2Request):
     timing_type: str = None
     lock_time: int = None
     acquire_actions: List[AcquireAction] = None
+    cancel_mode: str = None
+    cancel_acquire_actions: List[AcquireAction] = None
     verify_actions: List[VerifyAction] = None
     consume_actions: List[ConsumeAction] = None
 
@@ -1073,6 +1095,14 @@ class UpdateRateModelMasterRequest(core.Gs2Request):
 
     def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> UpdateRateModelMasterRequest:
         self.acquire_actions = acquire_actions
+        return self
+
+    def with_cancel_mode(self, cancel_mode: str) -> UpdateRateModelMasterRequest:
+        self.cancel_mode = cancel_mode
+        return self
+
+    def with_cancel_acquire_actions(self, cancel_acquire_actions: List[AcquireAction]) -> UpdateRateModelMasterRequest:
+        self.cancel_acquire_actions = cancel_acquire_actions
         return self
 
     def with_verify_actions(self, verify_actions: List[VerifyAction]) -> UpdateRateModelMasterRequest:
@@ -1112,6 +1142,11 @@ class UpdateRateModelMasterRequest(core.Gs2Request):
                 AcquireAction.from_dict(data.get('acquireActions')[i])
                 for i in range(len(data.get('acquireActions')))
             ])\
+            .with_cancel_mode(data.get('cancelMode'))\
+            .with_cancel_acquire_actions(None if data.get('cancelAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('cancelAcquireActions')[i])
+                for i in range(len(data.get('cancelAcquireActions')))
+            ])\
             .with_verify_actions(None if data.get('verifyActions') is None else [
                 VerifyAction.from_dict(data.get('verifyActions')[i])
                 for i in range(len(data.get('verifyActions')))
@@ -1132,6 +1167,11 @@ class UpdateRateModelMasterRequest(core.Gs2Request):
             "acquireActions": None if self.acquire_actions is None else [
                 self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
                 for i in range(len(self.acquire_actions))
+            ],
+            "cancelMode": self.cancel_mode,
+            "cancelAcquireActions": None if self.cancel_acquire_actions is None else [
+                self.cancel_acquire_actions[i].to_dict() if self.cancel_acquire_actions[i] else None
+                for i in range(len(self.cancel_acquire_actions))
             ],
             "verifyActions": None if self.verify_actions is None else [
                 self.verify_actions[i].to_dict() if self.verify_actions[i] else None
@@ -2263,6 +2303,7 @@ class CreateAwaitByUserIdRequest(core.Gs2Request):
     rate_name: str = None
     count: int = None
     config: List[Config] = None
+    revert_acquire_actions: List[AcquireAction] = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2284,6 +2325,10 @@ class CreateAwaitByUserIdRequest(core.Gs2Request):
 
     def with_config(self, config: List[Config]) -> CreateAwaitByUserIdRequest:
         self.config = config
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> CreateAwaitByUserIdRequest:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> CreateAwaitByUserIdRequest:
@@ -2321,6 +2366,10 @@ class CreateAwaitByUserIdRequest(core.Gs2Request):
                 Config.from_dict(data.get('config')[i])
                 for i in range(len(data.get('config')))
             ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2332,6 +2381,10 @@ class CreateAwaitByUserIdRequest(core.Gs2Request):
             "config": None if self.config is None else [
                 self.config[i].to_dict() if self.config[i] else None
                 for i in range(len(self.config))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
             "timeOffsetToken": self.time_offset_token,
         }
@@ -2722,6 +2775,149 @@ class AcquireByUserIdRequest(core.Gs2Request):
         }
 
 
+class CancelAwaitRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    await_name: str = None
+    config: List[Config] = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> CancelAwaitRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> CancelAwaitRequest:
+        self.access_token = access_token
+        return self
+
+    def with_await_name(self, await_name: str) -> CancelAwaitRequest:
+        self.await_name = await_name
+        return self
+
+    def with_config(self, config: List[Config]) -> CancelAwaitRequest:
+        self.config = config
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> CancelAwaitRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[CancelAwaitRequest]:
+        if data is None:
+            return None
+        return CancelAwaitRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_await_name(data.get('awaitName'))\
+            .with_config(None if data.get('config') is None else [
+                Config.from_dict(data.get('config')[i])
+                for i in range(len(data.get('config')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "awaitName": self.await_name,
+            "config": None if self.config is None else [
+                self.config[i].to_dict() if self.config[i] else None
+                for i in range(len(self.config))
+            ],
+        }
+
+
+class CancelAwaitByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    await_name: str = None
+    config: List[Config] = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> CancelAwaitByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> CancelAwaitByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_await_name(self, await_name: str) -> CancelAwaitByUserIdRequest:
+        self.await_name = await_name
+        return self
+
+    def with_config(self, config: List[Config]) -> CancelAwaitByUserIdRequest:
+        self.config = config
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> CancelAwaitByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> CancelAwaitByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[CancelAwaitByUserIdRequest]:
+        if data is None:
+            return None
+        return CancelAwaitByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_await_name(data.get('awaitName'))\
+            .with_config(None if data.get('config') is None else [
+                Config.from_dict(data.get('config')[i])
+                for i in range(len(data.get('config')))
+            ])\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "awaitName": self.await_name,
+            "config": None if self.config is None else [
+                self.config[i].to_dict() if self.config[i] else None
+                for i in range(len(self.config))
+            ],
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
 class AcquireForceByUserIdRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -2880,6 +3076,68 @@ class SkipByUserIdRequest(core.Gs2Request):
         }
 
 
+class RestoreAwaitByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    exchange_await: Await = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> RestoreAwaitByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> RestoreAwaitByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_exchange_await(self, exchange_await: Await) -> RestoreAwaitByUserIdRequest:
+        self.exchange_await = exchange_await
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> RestoreAwaitByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> RestoreAwaitByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreAwaitByUserIdRequest]:
+        if data is None:
+            return None
+        return RestoreAwaitByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_exchange_await(Await.from_dict(data.get('exchangeAwait')))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "exchangeAwait": self.exchange_await.to_dict() if self.exchange_await else None,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
 class DeleteAwaitRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -3030,6 +3288,49 @@ class CreateAwaitByStampSheetRequest(core.Gs2Request):
         if data is None:
             return None
         return CreateAwaitByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
+            "keyId": self.key_id,
+        }
+
+
+class RestoreAwaitByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> RestoreAwaitByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> RestoreAwaitByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreAwaitByStampSheetRequest]:
+        if data is None:
+            return None
+        return RestoreAwaitByStampSheetRequest()\
             .with_stamp_sheet(data.get('stampSheet'))\
             .with_key_id(data.get('keyId'))
 

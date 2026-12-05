@@ -1065,6 +1065,7 @@ class CreateQuestModelMasterRequest(core.Gs2Request):
     first_complete_acquire_actions: List[AcquireAction] = None
     verify_actions: List[VerifyAction] = None
     consume_actions: List[ConsumeAction] = None
+    failed_acquire_actions_mode: str = None
     failed_acquire_actions: List[AcquireAction] = None
     premise_quest_names: List[str] = None
 
@@ -1106,6 +1107,10 @@ class CreateQuestModelMasterRequest(core.Gs2Request):
 
     def with_consume_actions(self, consume_actions: List[ConsumeAction]) -> CreateQuestModelMasterRequest:
         self.consume_actions = consume_actions
+        return self
+
+    def with_failed_acquire_actions_mode(self, failed_acquire_actions_mode: str) -> CreateQuestModelMasterRequest:
+        self.failed_acquire_actions_mode = failed_acquire_actions_mode
         return self
 
     def with_failed_acquire_actions(self, failed_acquire_actions: List[AcquireAction]) -> CreateQuestModelMasterRequest:
@@ -1157,6 +1162,7 @@ class CreateQuestModelMasterRequest(core.Gs2Request):
                 ConsumeAction.from_dict(data.get('consumeActions')[i])
                 for i in range(len(data.get('consumeActions')))
             ])\
+            .with_failed_acquire_actions_mode(data.get('failedAcquireActionsMode'))\
             .with_failed_acquire_actions(None if data.get('failedAcquireActions') is None else [
                 AcquireAction.from_dict(data.get('failedAcquireActions')[i])
                 for i in range(len(data.get('failedAcquireActions')))
@@ -1190,6 +1196,7 @@ class CreateQuestModelMasterRequest(core.Gs2Request):
                 self.consume_actions[i].to_dict() if self.consume_actions[i] else None
                 for i in range(len(self.consume_actions))
             ],
+            "failedAcquireActionsMode": self.failed_acquire_actions_mode,
             "failedAcquireActions": None if self.failed_acquire_actions is None else [
                 self.failed_acquire_actions[i].to_dict() if self.failed_acquire_actions[i] else None
                 for i in range(len(self.failed_acquire_actions))
@@ -1264,6 +1271,7 @@ class UpdateQuestModelMasterRequest(core.Gs2Request):
     first_complete_acquire_actions: List[AcquireAction] = None
     verify_actions: List[VerifyAction] = None
     consume_actions: List[ConsumeAction] = None
+    failed_acquire_actions_mode: str = None
     failed_acquire_actions: List[AcquireAction] = None
     premise_quest_names: List[str] = None
 
@@ -1305,6 +1313,10 @@ class UpdateQuestModelMasterRequest(core.Gs2Request):
 
     def with_consume_actions(self, consume_actions: List[ConsumeAction]) -> UpdateQuestModelMasterRequest:
         self.consume_actions = consume_actions
+        return self
+
+    def with_failed_acquire_actions_mode(self, failed_acquire_actions_mode: str) -> UpdateQuestModelMasterRequest:
+        self.failed_acquire_actions_mode = failed_acquire_actions_mode
         return self
 
     def with_failed_acquire_actions(self, failed_acquire_actions: List[AcquireAction]) -> UpdateQuestModelMasterRequest:
@@ -1356,6 +1368,7 @@ class UpdateQuestModelMasterRequest(core.Gs2Request):
                 ConsumeAction.from_dict(data.get('consumeActions')[i])
                 for i in range(len(data.get('consumeActions')))
             ])\
+            .with_failed_acquire_actions_mode(data.get('failedAcquireActionsMode'))\
             .with_failed_acquire_actions(None if data.get('failedAcquireActions') is None else [
                 AcquireAction.from_dict(data.get('failedAcquireActions')[i])
                 for i in range(len(data.get('failedAcquireActions')))
@@ -1389,6 +1402,7 @@ class UpdateQuestModelMasterRequest(core.Gs2Request):
                 self.consume_actions[i].to_dict() if self.consume_actions[i] else None
                 for i in range(len(self.consume_actions))
             ],
+            "failedAcquireActionsMode": self.failed_acquire_actions_mode,
             "failedAcquireActions": None if self.failed_acquire_actions is None else [
                 self.failed_acquire_actions[i].to_dict() if self.failed_acquire_actions[i] else None
                 for i in range(len(self.failed_acquire_actions))
@@ -1730,6 +1744,7 @@ class CreateProgressByUserIdRequest(core.Gs2Request):
     quest_model_id: str = None
     force: bool = None
     config: List[Config] = None
+    revert_acquire_actions: List[AcquireAction] = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1751,6 +1766,10 @@ class CreateProgressByUserIdRequest(core.Gs2Request):
 
     def with_config(self, config: List[Config]) -> CreateProgressByUserIdRequest:
         self.config = config
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> CreateProgressByUserIdRequest:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> CreateProgressByUserIdRequest:
@@ -1788,6 +1807,10 @@ class CreateProgressByUserIdRequest(core.Gs2Request):
                 Config.from_dict(data.get('config')[i])
                 for i in range(len(data.get('config')))
             ])\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1799,6 +1822,10 @@ class CreateProgressByUserIdRequest(core.Gs2Request):
             "config": None if self.config is None else [
                 self.config[i].to_dict() if self.config[i] else None
                 for i in range(len(self.config))
+            ],
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
             ],
             "timeOffsetToken": self.time_offset_token,
         }
@@ -2237,6 +2264,68 @@ class EndByUserIdRequest(core.Gs2Request):
         }
 
 
+class RestoreProgressByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    progress: Progress = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> RestoreProgressByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> RestoreProgressByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_progress(self, progress: Progress) -> RestoreProgressByUserIdRequest:
+        self.progress = progress
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> RestoreProgressByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> RestoreProgressByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreProgressByUserIdRequest]:
+        if data is None:
+            return None
+        return RestoreProgressByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_progress(Progress.from_dict(data.get('progress')))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "progress": self.progress.to_dict() if self.progress else None,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
 class DeleteProgressRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -2373,6 +2462,49 @@ class CreateProgressByStampSheetRequest(core.Gs2Request):
         if data is None:
             return None
         return CreateProgressByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
+            "keyId": self.key_id,
+        }
+
+
+class RestoreProgressByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> RestoreProgressByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> RestoreProgressByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RestoreProgressByStampSheetRequest]:
+        if data is None:
+            return None
+        return RestoreProgressByStampSheetRequest()\
             .with_stamp_sheet(data.get('stampSheet'))\
             .with_key_id(data.get('keyId'))
 

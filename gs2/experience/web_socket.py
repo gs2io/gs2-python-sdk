@@ -2884,6 +2884,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["experienceValue"] = request.experience_value
         if request.truncate_experience_when_rank_up is not None:
             body["truncateExperienceWhenRankUp"] = request.truncate_experience_when_rank_up
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -3050,6 +3052,8 @@ class Gs2ExperienceWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["propertyId"] = request.property_id
         if request.experience_value is not None:
             body["experienceValue"] = request.experience_value
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

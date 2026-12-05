@@ -3677,6 +3677,8 @@ class Gs2StaminaRestClient(rest.AbstractGs2RestClient):
         }
         if request.consume_value is not None:
             body["consumeValue"] = request.consume_value
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -3912,6 +3914,8 @@ class Gs2StaminaRestClient(rest.AbstractGs2RestClient):
         }
         if request.recover_value is not None:
             body["recoverValue"] = request.recover_value
+        if request.ignore_buff is not None:
+            body["ignoreBuff"] = request.ignore_buff
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

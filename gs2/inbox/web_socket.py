@@ -2217,6 +2217,85 @@ class Gs2InboxWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _restore_message_by_user_id(
+        self,
+        request: RestoreMessageByUserIdRequest,
+        callback: Callable[[AsyncResult[RestoreMessageByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="inbox",
+            component='message',
+            function='restoreMessageByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.message is not None:
+            body["message"] = request.message.to_dict()
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=RestoreMessageByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def restore_message_by_user_id(
+        self,
+        request: RestoreMessageByUserIdRequest,
+    ) -> RestoreMessageByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._restore_message_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_message_by_user_id_async(
+        self,
+        request: RestoreMessageByUserIdRequest,
+    ) -> RestoreMessageByUserIdResult:
+        async_result = []
+        self._restore_message_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _delete_message(
         self,
         request: DeleteMessageRequest,
@@ -2435,6 +2514,152 @@ class Gs2InboxWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> SendByStampSheetResult:
         async_result = []
         self._send_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _close_by_stamp_sheet(
+        self,
+        request: CloseByStampSheetRequest,
+        callback: Callable[[AsyncResult[CloseByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="inbox",
+            component='message',
+            function='closeByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=CloseByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def close_by_stamp_sheet(
+        self,
+        request: CloseByStampSheetRequest,
+    ) -> CloseByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._close_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def close_by_stamp_sheet_async(
+        self,
+        request: CloseByStampSheetRequest,
+    ) -> CloseByStampSheetResult:
+        async_result = []
+        self._close_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _restore_by_stamp_sheet(
+        self,
+        request: RestoreByStampSheetRequest,
+        callback: Callable[[AsyncResult[RestoreByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="inbox",
+            component='message',
+            function='restoreByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=RestoreByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def restore_by_stamp_sheet(
+        self,
+        request: RestoreByStampSheetRequest,
+    ) -> RestoreByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._restore_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def restore_by_stamp_sheet_async(
+        self,
+        request: RestoreByStampSheetRequest,
+    ) -> RestoreByStampSheetResult:
+        async_result = []
+        self._restore_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
         )

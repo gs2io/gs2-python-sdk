@@ -1711,9 +1711,14 @@ class DeleteRandomShowcaseMasterResult(core.Gs2Result):
 
 class IncrementPurchaseCountResult(core.Gs2Result):
     item: RandomDisplayItem = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: RandomDisplayItem) -> IncrementPurchaseCountResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> IncrementPurchaseCountResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1735,19 +1740,32 @@ class IncrementPurchaseCountResult(core.Gs2Result):
         if data is None:
             return None
         return IncrementPurchaseCountResult()\
-            .with_item(RandomDisplayItem.from_dict(data.get('item')))
+            .with_item(RandomDisplayItem.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class IncrementPurchaseCountByUserIdResult(core.Gs2Result):
     item: RandomDisplayItem = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: RandomDisplayItem) -> IncrementPurchaseCountByUserIdResult:
         self.item = item
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> IncrementPurchaseCountByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1769,11 +1787,19 @@ class IncrementPurchaseCountByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return IncrementPurchaseCountByUserIdResult()\
-            .with_item(RandomDisplayItem.from_dict(data.get('item')))
+            .with_item(RandomDisplayItem.from_dict(data.get('item')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 

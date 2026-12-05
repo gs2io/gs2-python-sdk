@@ -1818,6 +1818,10 @@ class Gs2ScheduleWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["ttl"] = request.ttl
         if request.event_id is not None:
             body["eventId"] = request.event_id
+        if request.triggered_at is not None:
+            body["triggeredAt"] = request.triggered_at
+        if request.expires_at is not None:
+            body["expiresAt"] = request.expires_at
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

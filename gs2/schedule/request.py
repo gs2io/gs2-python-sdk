@@ -1309,6 +1309,8 @@ class TriggerByUserIdRequest(core.Gs2Request):
     trigger_strategy: str = None
     ttl: int = None
     event_id: str = None
+    triggered_at: int = None
+    expires_at: int = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1334,6 +1336,14 @@ class TriggerByUserIdRequest(core.Gs2Request):
 
     def with_event_id(self, event_id: str) -> TriggerByUserIdRequest:
         self.event_id = event_id
+        return self
+
+    def with_triggered_at(self, triggered_at: int) -> TriggerByUserIdRequest:
+        self.triggered_at = triggered_at
+        return self
+
+    def with_expires_at(self, expires_at: int) -> TriggerByUserIdRequest:
+        self.expires_at = expires_at
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> TriggerByUserIdRequest:
@@ -1369,6 +1379,8 @@ class TriggerByUserIdRequest(core.Gs2Request):
             .with_trigger_strategy(data.get('triggerStrategy'))\
             .with_ttl(data.get('ttl'))\
             .with_event_id(data.get('eventId'))\
+            .with_triggered_at(data.get('triggeredAt'))\
+            .with_expires_at(data.get('expiresAt'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1379,6 +1391,8 @@ class TriggerByUserIdRequest(core.Gs2Request):
             "triggerStrategy": self.trigger_strategy,
             "ttl": self.ttl,
             "eventId": self.event_id,
+            "triggeredAt": self.triggered_at,
+            "expiresAt": self.expires_at,
             "timeOffsetToken": self.time_offset_token,
         }
 

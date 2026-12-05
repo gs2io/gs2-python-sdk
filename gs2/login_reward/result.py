@@ -1541,6 +1541,7 @@ class DeleteReceiveStatusByStampSheetResult(core.Gs2Result):
 class MarkReceivedResult(core.Gs2Result):
     item: ReceiveStatus = None
     bonus_model: BonusModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: ReceiveStatus) -> MarkReceivedResult:
         self.item = item
@@ -1548,6 +1549,10 @@ class MarkReceivedResult(core.Gs2Result):
 
     def with_bonus_model(self, bonus_model: BonusModel) -> MarkReceivedResult:
         self.bonus_model = bonus_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> MarkReceivedResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1570,18 +1575,27 @@ class MarkReceivedResult(core.Gs2Result):
             return None
         return MarkReceivedResult()\
             .with_item(ReceiveStatus.from_dict(data.get('item')))\
-            .with_bonus_model(BonusModel.from_dict(data.get('bonusModel')))
+            .with_bonus_model(BonusModel.from_dict(data.get('bonusModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "bonusModel": self.bonus_model.to_dict() if self.bonus_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
 class MarkReceivedByUserIdResult(core.Gs2Result):
     item: ReceiveStatus = None
     bonus_model: BonusModel = None
+    revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: ReceiveStatus) -> MarkReceivedByUserIdResult:
         self.item = item
@@ -1589,6 +1603,10 @@ class MarkReceivedByUserIdResult(core.Gs2Result):
 
     def with_bonus_model(self, bonus_model: BonusModel) -> MarkReceivedByUserIdResult:
         self.bonus_model = bonus_model
+        return self
+
+    def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> MarkReceivedByUserIdResult:
+        self.revert_acquire_actions = revert_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1611,12 +1629,20 @@ class MarkReceivedByUserIdResult(core.Gs2Result):
             return None
         return MarkReceivedByUserIdResult()\
             .with_item(ReceiveStatus.from_dict(data.get('item')))\
-            .with_bonus_model(BonusModel.from_dict(data.get('bonusModel')))
+            .with_bonus_model(BonusModel.from_dict(data.get('bonusModel')))\
+            .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('revertAcquireActions')[i])
+                for i in range(len(data.get('revertAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
             "bonusModel": self.bonus_model.to_dict() if self.bonus_model else None,
+            "revertAcquireActions": None if self.revert_acquire_actions is None else [
+                self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
+                for i in range(len(self.revert_acquire_actions))
+            ],
         }
 
 
