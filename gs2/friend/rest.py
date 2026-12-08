@@ -2598,6 +2598,155 @@ class Gs2FriendRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _apply_black_list(
+        self,
+        request: ApplyBlackListRequest,
+        callback: Callable[[AsyncResult[ApplyBlackListResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='friend',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/blackList/apply".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ApplyBlackListResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def apply_black_list(
+        self,
+        request: ApplyBlackListRequest,
+    ) -> ApplyBlackListResult:
+        async_result = []
+        with timeout(30):
+            self._apply_black_list(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def apply_black_list_async(
+        self,
+        request: ApplyBlackListRequest,
+    ) -> ApplyBlackListResult:
+        async_result = []
+        self._apply_black_list(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _apply_black_list_by_user_id(
+        self,
+        request: ApplyBlackListByUserIdRequest,
+        callback: Callable[[AsyncResult[ApplyBlackListByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='friend',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/blackList/apply".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ApplyBlackListByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def apply_black_list_by_user_id(
+        self,
+        request: ApplyBlackListByUserIdRequest,
+    ) -> ApplyBlackListByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._apply_black_list_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def apply_black_list_by_user_id_async(
+        self,
+        request: ApplyBlackListByUserIdRequest,
+    ) -> ApplyBlackListByUserIdResult:
+        async_result = []
+        self._apply_black_list_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _register_black_list(
         self,
         request: RegisterBlackListRequest,

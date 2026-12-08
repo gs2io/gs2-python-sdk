@@ -1142,11 +1142,98 @@ class DescribeBlackListByUserIdResult(core.Gs2Result):
         }
 
 
+class ApplyBlackListResult(core.Gs2Result):
+    item: BlackList = None
+    new_context_stack: str = None
+
+    def with_item(self, item: BlackList) -> ApplyBlackListResult:
+        self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> ApplyBlackListResult:
+        self.new_context_stack = new_context_stack
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ApplyBlackListResult]:
+        if data is None:
+            return None
+        return ApplyBlackListResult()\
+            .with_item(BlackList.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
+        }
+
+
+class ApplyBlackListByUserIdResult(core.Gs2Result):
+    item: BlackList = None
+    new_context_stack: str = None
+
+    def with_item(self, item: BlackList) -> ApplyBlackListByUserIdResult:
+        self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> ApplyBlackListByUserIdResult:
+        self.new_context_stack = new_context_stack
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ApplyBlackListByUserIdResult]:
+        if data is None:
+            return None
+        return ApplyBlackListByUserIdResult()\
+            .with_item(BlackList.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
+        }
+
+
 class RegisterBlackListResult(core.Gs2Result):
     item: BlackList = None
+    new_context_stack: str = None
 
     def with_item(self, item: BlackList) -> RegisterBlackListResult:
         self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> RegisterBlackListResult:
+        self.new_context_stack = new_context_stack
         return self
 
     def get(self, key, default=None):
@@ -1168,19 +1255,26 @@ class RegisterBlackListResult(core.Gs2Result):
         if data is None:
             return None
         return RegisterBlackListResult()\
-            .with_item(BlackList.from_dict(data.get('item')))
+            .with_item(BlackList.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
         }
 
 
 class RegisterBlackListByUserIdResult(core.Gs2Result):
     item: BlackList = None
+    new_context_stack: str = None
 
     def with_item(self, item: BlackList) -> RegisterBlackListByUserIdResult:
         self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> RegisterBlackListByUserIdResult:
+        self.new_context_stack = new_context_stack
         return self
 
     def get(self, key, default=None):
@@ -1202,19 +1296,26 @@ class RegisterBlackListByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return RegisterBlackListByUserIdResult()\
-            .with_item(BlackList.from_dict(data.get('item')))
+            .with_item(BlackList.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
         }
 
 
 class UnregisterBlackListResult(core.Gs2Result):
     item: BlackList = None
+    new_context_stack: str = None
 
     def with_item(self, item: BlackList) -> UnregisterBlackListResult:
         self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> UnregisterBlackListResult:
+        self.new_context_stack = new_context_stack
         return self
 
     def get(self, key, default=None):
@@ -1236,19 +1337,26 @@ class UnregisterBlackListResult(core.Gs2Result):
         if data is None:
             return None
         return UnregisterBlackListResult()\
-            .with_item(BlackList.from_dict(data.get('item')))
+            .with_item(BlackList.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
         }
 
 
 class UnregisterBlackListByUserIdResult(core.Gs2Result):
     item: BlackList = None
+    new_context_stack: str = None
 
     def with_item(self, item: BlackList) -> UnregisterBlackListByUserIdResult:
         self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> UnregisterBlackListByUserIdResult:
+        self.new_context_stack = new_context_stack
         return self
 
     def get(self, key, default=None):
@@ -1270,11 +1378,13 @@ class UnregisterBlackListByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return UnregisterBlackListByUserIdResult()\
-            .with_item(BlackList.from_dict(data.get('item')))
+            .with_item(BlackList.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
         }
 
 
