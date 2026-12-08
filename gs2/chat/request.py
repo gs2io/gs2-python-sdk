@@ -76,6 +76,7 @@ class CreateNamespaceRequest(core.Gs2Request):
     transaction_setting_v2: TransactionSettingV2 = None
     allow_create_room: bool = None
     message_life_time_days: int = None
+    enable_backend_post_ban: bool = None
     post_message_script: ScriptSetting = None
     create_room_script: ScriptSetting = None
     delete_room_script: ScriptSetting = None
@@ -106,6 +107,10 @@ class CreateNamespaceRequest(core.Gs2Request):
 
     def with_message_life_time_days(self, message_life_time_days: int) -> CreateNamespaceRequest:
         self.message_life_time_days = message_life_time_days
+        return self
+
+    def with_enable_backend_post_ban(self, enable_backend_post_ban: bool) -> CreateNamespaceRequest:
+        self.enable_backend_post_ban = enable_backend_post_ban
         return self
 
     def with_post_message_script(self, post_message_script: ScriptSetting) -> CreateNamespaceRequest:
@@ -161,6 +166,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
             .with_allow_create_room(data.get('allowCreateRoom'))\
             .with_message_life_time_days(data.get('messageLifeTimeDays'))\
+            .with_enable_backend_post_ban(data.get('enableBackendPostBan'))\
             .with_post_message_script(ScriptSetting.from_dict(data.get('postMessageScript')))\
             .with_create_room_script(ScriptSetting.from_dict(data.get('createRoomScript')))\
             .with_delete_room_script(ScriptSetting.from_dict(data.get('deleteRoomScript')))\
@@ -177,6 +183,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
             "allowCreateRoom": self.allow_create_room,
             "messageLifeTimeDays": self.message_life_time_days,
+            "enableBackendPostBan": self.enable_backend_post_ban,
             "postMessageScript": self.post_message_script.to_dict() if self.post_message_script else None,
             "createRoomScript": self.create_room_script.to_dict() if self.create_room_script else None,
             "deleteRoomScript": self.delete_room_script.to_dict() if self.delete_room_script else None,
@@ -268,6 +275,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
     transaction_setting_v2: TransactionSettingV2 = None
     allow_create_room: bool = None
     message_life_time_days: int = None
+    enable_backend_post_ban: bool = None
     post_message_script: ScriptSetting = None
     create_room_script: ScriptSetting = None
     delete_room_script: ScriptSetting = None
@@ -298,6 +306,10 @@ class UpdateNamespaceRequest(core.Gs2Request):
 
     def with_message_life_time_days(self, message_life_time_days: int) -> UpdateNamespaceRequest:
         self.message_life_time_days = message_life_time_days
+        return self
+
+    def with_enable_backend_post_ban(self, enable_backend_post_ban: bool) -> UpdateNamespaceRequest:
+        self.enable_backend_post_ban = enable_backend_post_ban
         return self
 
     def with_post_message_script(self, post_message_script: ScriptSetting) -> UpdateNamespaceRequest:
@@ -353,6 +365,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
             .with_allow_create_room(data.get('allowCreateRoom'))\
             .with_message_life_time_days(data.get('messageLifeTimeDays'))\
+            .with_enable_backend_post_ban(data.get('enableBackendPostBan'))\
             .with_post_message_script(ScriptSetting.from_dict(data.get('postMessageScript')))\
             .with_create_room_script(ScriptSetting.from_dict(data.get('createRoomScript')))\
             .with_delete_room_script(ScriptSetting.from_dict(data.get('deleteRoomScript')))\
@@ -369,6 +382,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
             "allowCreateRoom": self.allow_create_room,
             "messageLifeTimeDays": self.message_life_time_days,
+            "enableBackendPostBan": self.enable_backend_post_ban,
             "postMessageScript": self.post_message_script.to_dict() if self.post_message_script else None,
             "createRoomScript": self.create_room_script.to_dict() if self.create_room_script else None,
             "deleteRoomScript": self.delete_room_script.to_dict() if self.delete_room_script else None,
@@ -2731,6 +2745,265 @@ class UnsubscribeByUserIdRequest(core.Gs2Request):
             "namespaceName": self.namespace_name,
             "roomName": self.room_name,
             "userId": self.user_id,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DescribePostBansRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    page_token: str = None
+    limit: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribePostBansRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> DescribePostBansRequest:
+        self.access_token = access_token
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribePostBansRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribePostBansRequest:
+        self.limit = limit
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribePostBansRequest]:
+        if data is None:
+            return None
+        return DescribePostBansRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+        }
+
+
+class DescribePostBansByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    page_token: str = None
+    limit: int = None
+    time_offset_token: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribePostBansByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> DescribePostBansByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribePostBansByUserIdRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribePostBansByUserIdRequest:
+        self.limit = limit
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> DescribePostBansByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribePostBansByUserIdRequest]:
+        if data is None:
+            return None
+        return DescribePostBansByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class AddPostBanByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    room_name: str = None
+    reason: str = None
+    release_at: int = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> AddPostBanByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> AddPostBanByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_room_name(self, room_name: str) -> AddPostBanByUserIdRequest:
+        self.room_name = room_name
+        return self
+
+    def with_reason(self, reason: str) -> AddPostBanByUserIdRequest:
+        self.reason = reason
+        return self
+
+    def with_release_at(self, release_at: int) -> AddPostBanByUserIdRequest:
+        self.release_at = release_at
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> AddPostBanByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> AddPostBanByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddPostBanByUserIdRequest]:
+        if data is None:
+            return None
+        return AddPostBanByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_room_name(data.get('roomName'))\
+            .with_reason(data.get('reason'))\
+            .with_release_at(data.get('releaseAt'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "roomName": self.room_name,
+            "reason": self.reason,
+            "releaseAt": self.release_at,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DeletePostBanByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    post_ban_name: str = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DeletePostBanByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> DeletePostBanByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_post_ban_name(self, post_ban_name: str) -> DeletePostBanByUserIdRequest:
+        self.post_ban_name = post_ban_name
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> DeletePostBanByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> DeletePostBanByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeletePostBanByUserIdRequest]:
+        if data is None:
+            return None
+        return DeletePostBanByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_post_ban_name(data.get('postBanName'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "postBanName": self.post_ban_name,
             "timeOffsetToken": self.time_offset_token,
         }
 

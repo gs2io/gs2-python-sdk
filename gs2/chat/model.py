@@ -831,6 +831,156 @@ class CategoryModel(core.Gs2Model):
         }
 
 
+class PostBan(core.Gs2Model):
+    post_ban_id: str = None
+    name: str = None
+    user_id: str = None
+    room_name: str = None
+    reason: str = None
+    release_at: int = None
+    created_at: int = None
+    revision: int = None
+
+    def with_post_ban_id(self, post_ban_id: str) -> PostBan:
+        self.post_ban_id = post_ban_id
+        return self
+
+    def with_name(self, name: str) -> PostBan:
+        self.name = name
+        return self
+
+    def with_user_id(self, user_id: str) -> PostBan:
+        self.user_id = user_id
+        return self
+
+    def with_room_name(self, room_name: str) -> PostBan:
+        self.room_name = room_name
+        return self
+
+    def with_reason(self, reason: str) -> PostBan:
+        self.reason = reason
+        return self
+
+    def with_release_at(self, release_at: int) -> PostBan:
+        self.release_at = release_at
+        return self
+
+    def with_created_at(self, created_at: int) -> PostBan:
+        self.created_at = created_at
+        return self
+
+    def with_revision(self, revision: int) -> PostBan:
+        self.revision = revision
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        user_id,
+        post_ban_name,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:chat:{namespaceName}:user:{userId}:postBan:{postBanName}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            userId=user_id,
+            postBanName=post_ban_name,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):chat:(?P<namespaceName>.+):user:(?P<userId>.+):postBan:(?P<postBanName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):chat:(?P<namespaceName>.+):user:(?P<userId>.+):postBan:(?P<postBanName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):chat:(?P<namespaceName>.+):user:(?P<userId>.+):postBan:(?P<postBanName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_user_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):chat:(?P<namespaceName>.+):user:(?P<userId>.+):postBan:(?P<postBanName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('user_id')
+
+    @classmethod
+    def get_post_ban_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):chat:(?P<namespaceName>.+):user:(?P<userId>.+):postBan:(?P<postBanName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('post_ban_name')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[PostBan]:
+        if data is None:
+            return None
+        return PostBan()\
+            .with_post_ban_id(data.get('postBanId'))\
+            .with_name(data.get('name'))\
+            .with_user_id(data.get('userId'))\
+            .with_room_name(data.get('roomName'))\
+            .with_reason(data.get('reason'))\
+            .with_release_at(data.get('releaseAt'))\
+            .with_created_at(data.get('createdAt'))\
+            .with_revision(data.get('revision'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "postBanId": self.post_ban_id,
+            "name": self.name,
+            "userId": self.user_id,
+            "roomName": self.room_name,
+            "reason": self.reason,
+            "releaseAt": self.release_at,
+            "createdAt": self.created_at,
+            "revision": self.revision,
+        }
+
+
 class Subscribe(core.Gs2Model):
     subscribe_id: str = None
     user_id: str = None
@@ -1295,6 +1445,7 @@ class Namespace(core.Gs2Model):
     transaction_setting_v2: TransactionSettingV2 = None
     allow_create_room: bool = None
     message_life_time_days: int = None
+    enable_backend_post_ban: bool = None
     post_message_script: ScriptSetting = None
     create_room_script: ScriptSetting = None
     delete_room_script: ScriptSetting = None
@@ -1332,6 +1483,10 @@ class Namespace(core.Gs2Model):
 
     def with_message_life_time_days(self, message_life_time_days: int) -> Namespace:
         self.message_life_time_days = message_life_time_days
+        return self
+
+    def with_enable_backend_post_ban(self, enable_backend_post_ban: bool) -> Namespace:
+        self.enable_backend_post_ban = enable_backend_post_ban
         return self
 
     def with_post_message_script(self, post_message_script: ScriptSetting) -> Namespace:
@@ -1443,6 +1598,7 @@ class Namespace(core.Gs2Model):
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
             .with_allow_create_room(data.get('allowCreateRoom'))\
             .with_message_life_time_days(data.get('messageLifeTimeDays'))\
+            .with_enable_backend_post_ban(data.get('enableBackendPostBan'))\
             .with_post_message_script(ScriptSetting.from_dict(data.get('postMessageScript')))\
             .with_create_room_script(ScriptSetting.from_dict(data.get('createRoomScript')))\
             .with_delete_room_script(ScriptSetting.from_dict(data.get('deleteRoomScript')))\
@@ -1463,6 +1619,7 @@ class Namespace(core.Gs2Model):
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
             "allowCreateRoom": self.allow_create_room,
             "messageLifeTimeDays": self.message_life_time_days,
+            "enableBackendPostBan": self.enable_backend_post_ban,
             "postMessageScript": self.post_message_script.to_dict() if self.post_message_script else None,
             "createRoomScript": self.create_room_script.to_dict() if self.create_room_script else None,
             "deleteRoomScript": self.delete_room_script.to_dict() if self.delete_room_script else None,

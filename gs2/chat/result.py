@@ -1528,6 +1528,168 @@ class UnsubscribeByUserIdResult(core.Gs2Result):
         }
 
 
+class DescribePostBansResult(core.Gs2Result):
+    items: List[PostBan] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[PostBan]) -> DescribePostBansResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribePostBansResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribePostBansResult]:
+        if data is None:
+            return None
+        return DescribePostBansResult()\
+            .with_items(None if data.get('items') is None else [
+                PostBan.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class DescribePostBansByUserIdResult(core.Gs2Result):
+    items: List[PostBan] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[PostBan]) -> DescribePostBansByUserIdResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribePostBansByUserIdResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribePostBansByUserIdResult]:
+        if data is None:
+            return None
+        return DescribePostBansByUserIdResult()\
+            .with_items(None if data.get('items') is None else [
+                PostBan.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class AddPostBanByUserIdResult(core.Gs2Result):
+    item: PostBan = None
+
+    def with_item(self, item: PostBan) -> AddPostBanByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddPostBanByUserIdResult]:
+        if data is None:
+            return None
+        return AddPostBanByUserIdResult()\
+            .with_item(PostBan.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class DeletePostBanByUserIdResult(core.Gs2Result):
+    item: PostBan = None
+
+    def with_item(self, item: PostBan) -> DeletePostBanByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeletePostBanByUserIdResult]:
+        if data is None:
+            return None
+        return DeletePostBanByUserIdResult()\
+            .with_item(PostBan.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DescribeCategoryModelsResult(core.Gs2Result):
     items: List[CategoryModel] = None
 

@@ -125,6 +125,8 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
             body["allowCreateRoom"] = request.allow_create_room
         if request.message_life_time_days is not None:
             body["messageLifeTimeDays"] = request.message_life_time_days
+        if request.enable_backend_post_ban is not None:
+            body["enableBackendPostBan"] = request.enable_backend_post_ban
         if request.post_message_script is not None:
             body["postMessageScript"] = request.post_message_script.to_dict()
         if request.create_room_script is not None:
@@ -365,6 +367,8 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
             body["allowCreateRoom"] = request.allow_create_room
         if request.message_life_time_days is not None:
             body["messageLifeTimeDays"] = request.message_life_time_days
+        if request.enable_backend_post_ban is not None:
+            body["enableBackendPostBan"] = request.enable_backend_post_ban
         if request.post_message_script is not None:
             body["postMessageScript"] = request.post_message_script.to_dict()
         if request.create_room_script is not None:
@@ -3364,6 +3368,324 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
     ) -> UnsubscribeByUserIdResult:
         async_result = []
         self._unsubscribe_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_post_bans(
+        self,
+        request: DescribePostBansRequest,
+        callback: Callable[[AsyncResult[DescribePostBansResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='chat',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/postBan".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribePostBansResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_post_bans(
+        self,
+        request: DescribePostBansRequest,
+    ) -> DescribePostBansResult:
+        async_result = []
+        with timeout(30):
+            self._describe_post_bans(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_post_bans_async(
+        self,
+        request: DescribePostBansRequest,
+    ) -> DescribePostBansResult:
+        async_result = []
+        self._describe_post_bans(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_post_bans_by_user_id(
+        self,
+        request: DescribePostBansByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribePostBansByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='chat',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/postBan".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribePostBansByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_post_bans_by_user_id(
+        self,
+        request: DescribePostBansByUserIdRequest,
+    ) -> DescribePostBansByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_post_bans_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_post_bans_by_user_id_async(
+        self,
+        request: DescribePostBansByUserIdRequest,
+    ) -> DescribePostBansByUserIdResult:
+        async_result = []
+        self._describe_post_bans_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _add_post_ban_by_user_id(
+        self,
+        request: AddPostBanByUserIdRequest,
+        callback: Callable[[AsyncResult[AddPostBanByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='chat',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/postBan".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.room_name is not None:
+            body["roomName"] = request.room_name
+        if request.reason is not None:
+            body["reason"] = request.reason
+        if request.release_at is not None:
+            body["releaseAt"] = request.release_at
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=AddPostBanByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def add_post_ban_by_user_id(
+        self,
+        request: AddPostBanByUserIdRequest,
+    ) -> AddPostBanByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._add_post_ban_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def add_post_ban_by_user_id_async(
+        self,
+        request: AddPostBanByUserIdRequest,
+    ) -> AddPostBanByUserIdResult:
+        async_result = []
+        self._add_post_ban_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_post_ban_by_user_id(
+        self,
+        request: DeletePostBanByUserIdRequest,
+        callback: Callable[[AsyncResult[DeletePostBanByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='chat',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/postBan/{postBanName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            postBanName=request.post_ban_name if request.post_ban_name is not None and request.post_ban_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='DELETE',
+            result_type=DeletePostBanByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def delete_post_ban_by_user_id(
+        self,
+        request: DeletePostBanByUserIdRequest,
+    ) -> DeletePostBanByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._delete_post_ban_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_post_ban_by_user_id_async(
+        self,
+        request: DeletePostBanByUserIdRequest,
+    ) -> DeletePostBanByUserIdResult:
+        async_result = []
+        self._delete_post_ban_by_user_id(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

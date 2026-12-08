@@ -541,6 +541,47 @@ class TargetCounterModel(core.Gs2Model):
         }
 
 
+class CompletedMissionTask(core.Gs2Model):
+    mission_group_name: str = None
+    mission_task_name: str = None
+
+    def with_mission_group_name(self, mission_group_name: str) -> CompletedMissionTask:
+        self.mission_group_name = mission_group_name
+        return self
+
+    def with_mission_task_name(self, mission_task_name: str) -> CompletedMissionTask:
+        self.mission_task_name = mission_task_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[CompletedMissionTask]:
+        if data is None:
+            return None
+        return CompletedMissionTask()\
+            .with_mission_group_name(data.get('missionGroupName'))\
+            .with_mission_task_name(data.get('missionTaskName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "missionGroupName": self.mission_group_name,
+            "missionTaskName": self.mission_task_name,
+        }
+
+
 class ScopedValue(core.Gs2Model):
     scope_type: str = None
     reset_type: str = None

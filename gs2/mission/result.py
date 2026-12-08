@@ -648,9 +648,14 @@ class GetCompleteByUserIdResult(core.Gs2Result):
 
 class EvaluateCompleteResult(core.Gs2Result):
     item: Complete = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
 
     def with_item(self, item: Complete) -> EvaluateCompleteResult:
         self.item = item
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> EvaluateCompleteResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def get(self, key, default=None):
@@ -672,19 +677,32 @@ class EvaluateCompleteResult(core.Gs2Result):
         if data is None:
             return None
         return EvaluateCompleteResult()\
-            .with_item(Complete.from_dict(data.get('item')))
+            .with_item(Complete.from_dict(data.get('item')))\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
         }
 
 
 class EvaluateCompleteByUserIdResult(core.Gs2Result):
     item: Complete = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
 
     def with_item(self, item: Complete) -> EvaluateCompleteByUserIdResult:
         self.item = item
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> EvaluateCompleteByUserIdResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def get(self, key, default=None):
@@ -706,11 +724,19 @@ class EvaluateCompleteByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return EvaluateCompleteByUserIdResult()\
-            .with_item(Complete.from_dict(data.get('item')))
+            .with_item(Complete.from_dict(data.get('item')))\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "item": self.item.to_dict() if self.item else None,
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
         }
 
 
@@ -1938,6 +1964,7 @@ class DescribeCountersByUserIdResult(core.Gs2Result):
 class IncreaseCounterByUserIdResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
 
     def with_item(self, item: Counter) -> IncreaseCounterByUserIdResult:
         self.item = item
@@ -1945,6 +1972,10 @@ class IncreaseCounterByUserIdResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> IncreaseCounterByUserIdResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> IncreaseCounterByUserIdResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def get(self, key, default=None):
@@ -1970,6 +2001,10 @@ class IncreaseCounterByUserIdResult(core.Gs2Result):
             .with_changed_completes(None if data.get('changedCompletes') is None else [
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
+            ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1979,6 +2014,10 @@ class IncreaseCounterByUserIdResult(core.Gs2Result):
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
             ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
         }
 
 
@@ -1986,6 +2025,7 @@ class SetCounterByUserIdResult(core.Gs2Result):
     item: Counter = None
     old: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
 
     def with_item(self, item: Counter) -> SetCounterByUserIdResult:
         self.item = item
@@ -1997,6 +2037,10 @@ class SetCounterByUserIdResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> SetCounterByUserIdResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> SetCounterByUserIdResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def get(self, key, default=None):
@@ -2023,6 +2067,10 @@ class SetCounterByUserIdResult(core.Gs2Result):
             .with_changed_completes(None if data.get('changedCompletes') is None else [
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
+            ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2033,12 +2081,17 @@ class SetCounterByUserIdResult(core.Gs2Result):
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
             ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
         }
 
 
 class DecreaseCounterResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
     revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Counter) -> DecreaseCounterResult:
@@ -2047,6 +2100,10 @@ class DecreaseCounterResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> DecreaseCounterResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> DecreaseCounterResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DecreaseCounterResult:
@@ -2077,6 +2134,10 @@ class DecreaseCounterResult(core.Gs2Result):
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
             ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
+            ])\
             .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
                 AcquireAction.from_dict(data.get('revertAcquireActions')[i])
                 for i in range(len(data.get('revertAcquireActions')))
@@ -2089,6 +2150,10 @@ class DecreaseCounterResult(core.Gs2Result):
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
             ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
             "revertAcquireActions": None if self.revert_acquire_actions is None else [
                 self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
                 for i in range(len(self.revert_acquire_actions))
@@ -2099,6 +2164,7 @@ class DecreaseCounterResult(core.Gs2Result):
 class DecreaseCounterByUserIdResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
     revert_acquire_actions: List[AcquireAction] = None
 
     def with_item(self, item: Counter) -> DecreaseCounterByUserIdResult:
@@ -2107,6 +2173,10 @@ class DecreaseCounterByUserIdResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> DecreaseCounterByUserIdResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> DecreaseCounterByUserIdResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def with_revert_acquire_actions(self, revert_acquire_actions: List[AcquireAction]) -> DecreaseCounterByUserIdResult:
@@ -2137,6 +2207,10 @@ class DecreaseCounterByUserIdResult(core.Gs2Result):
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
             ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
+            ])\
             .with_revert_acquire_actions(None if data.get('revertAcquireActions') is None else [
                 AcquireAction.from_dict(data.get('revertAcquireActions')[i])
                 for i in range(len(data.get('revertAcquireActions')))
@@ -2148,6 +2222,10 @@ class DecreaseCounterByUserIdResult(core.Gs2Result):
             "changedCompletes": None if self.changed_completes is None else [
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
+            ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
             ],
             "revertAcquireActions": None if self.revert_acquire_actions is None else [
                 self.revert_acquire_actions[i].to_dict() if self.revert_acquire_actions[i] else None
@@ -2457,6 +2535,7 @@ class DeleteCounterByUserIdResult(core.Gs2Result):
 class IncreaseByStampSheetResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
 
     def with_item(self, item: Counter) -> IncreaseByStampSheetResult:
         self.item = item
@@ -2464,6 +2543,10 @@ class IncreaseByStampSheetResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> IncreaseByStampSheetResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> IncreaseByStampSheetResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def get(self, key, default=None):
@@ -2489,6 +2572,10 @@ class IncreaseByStampSheetResult(core.Gs2Result):
             .with_changed_completes(None if data.get('changedCompletes') is None else [
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
+            ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2498,6 +2585,10 @@ class IncreaseByStampSheetResult(core.Gs2Result):
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
             ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
         }
 
 
@@ -2505,6 +2596,7 @@ class SetByStampSheetResult(core.Gs2Result):
     item: Counter = None
     old: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
 
     def with_item(self, item: Counter) -> SetByStampSheetResult:
         self.item = item
@@ -2516,6 +2608,10 @@ class SetByStampSheetResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> SetByStampSheetResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> SetByStampSheetResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def get(self, key, default=None):
@@ -2542,6 +2638,10 @@ class SetByStampSheetResult(core.Gs2Result):
             .with_changed_completes(None if data.get('changedCompletes') is None else [
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
+            ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
             ])
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2552,12 +2652,17 @@ class SetByStampSheetResult(core.Gs2Result):
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
             ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
+            ],
         }
 
 
 class DecreaseByStampTaskResult(core.Gs2Result):
     item: Counter = None
     changed_completes: List[Complete] = None
+    newly_completed_mission_tasks: List[CompletedMissionTask] = None
     new_context_stack: str = None
 
     def with_item(self, item: Counter) -> DecreaseByStampTaskResult:
@@ -2566,6 +2671,10 @@ class DecreaseByStampTaskResult(core.Gs2Result):
 
     def with_changed_completes(self, changed_completes: List[Complete]) -> DecreaseByStampTaskResult:
         self.changed_completes = changed_completes
+        return self
+
+    def with_newly_completed_mission_tasks(self, newly_completed_mission_tasks: List[CompletedMissionTask]) -> DecreaseByStampTaskResult:
+        self.newly_completed_mission_tasks = newly_completed_mission_tasks
         return self
 
     def with_new_context_stack(self, new_context_stack: str) -> DecreaseByStampTaskResult:
@@ -2596,6 +2705,10 @@ class DecreaseByStampTaskResult(core.Gs2Result):
                 Complete.from_dict(data.get('changedCompletes')[i])
                 for i in range(len(data.get('changedCompletes')))
             ])\
+            .with_newly_completed_mission_tasks(None if data.get('newlyCompletedMissionTasks') is None else [
+                CompletedMissionTask.from_dict(data.get('newlyCompletedMissionTasks')[i])
+                for i in range(len(data.get('newlyCompletedMissionTasks')))
+            ])\
             .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2604,6 +2717,10 @@ class DecreaseByStampTaskResult(core.Gs2Result):
             "changedCompletes": None if self.changed_completes is None else [
                 self.changed_completes[i].to_dict() if self.changed_completes[i] else None
                 for i in range(len(self.changed_completes))
+            ],
+            "newlyCompletedMissionTasks": None if self.newly_completed_mission_tasks is None else [
+                self.newly_completed_mission_tasks[i].to_dict() if self.newly_completed_mission_tasks[i] else None
+                for i in range(len(self.newly_completed_mission_tasks))
             ],
             "newContextStack": self.new_context_stack,
         }
