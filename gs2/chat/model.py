@@ -472,6 +472,54 @@ class ScriptSetting(core.Gs2Model):
         }
 
 
+class TimeSpan(core.Gs2Model):
+    days: int = None
+    hours: int = None
+    minutes: int = None
+
+    def with_days(self, days: int) -> TimeSpan:
+        self.days = days
+        return self
+
+    def with_hours(self, hours: int) -> TimeSpan:
+        self.hours = hours
+        return self
+
+    def with_minutes(self, minutes: int) -> TimeSpan:
+        self.minutes = minutes
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[TimeSpan]:
+        if data is None:
+            return None
+        return TimeSpan()\
+            .with_days(data.get('days'))\
+            .with_hours(data.get('hours'))\
+            .with_minutes(data.get('minutes'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "days": self.days,
+            "hours": self.hours,
+            "minutes": self.minutes,
+        }
+
+
 class NotificationType(core.Gs2Model):
     category: int = None
     enable_transfer_mobile_push_notification: bool = None
@@ -987,6 +1035,7 @@ class Subscribe(core.Gs2Model):
     room_name: str = None
     notification_types: List[NotificationType] = None
     created_at: int = None
+    expires_at: int = None
     revision: int = None
 
     def with_subscribe_id(self, subscribe_id: str) -> Subscribe:
@@ -1007,6 +1056,10 @@ class Subscribe(core.Gs2Model):
 
     def with_created_at(self, created_at: int) -> Subscribe:
         self.created_at = created_at
+        return self
+
+    def with_expires_at(self, expires_at: int) -> Subscribe:
+        self.expires_at = expires_at
         return self
 
     def with_revision(self, revision: int) -> Subscribe:
@@ -1107,6 +1160,7 @@ class Subscribe(core.Gs2Model):
                 for i in range(len(data.get('notificationTypes')))
             ])\
             .with_created_at(data.get('createdAt'))\
+            .with_expires_at(data.get('expiresAt'))\
             .with_revision(data.get('revision'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1119,6 +1173,7 @@ class Subscribe(core.Gs2Model):
                 for i in range(len(self.notification_types))
             ],
             "createdAt": self.created_at,
+            "expiresAt": self.expires_at,
             "revision": self.revision,
         }
 

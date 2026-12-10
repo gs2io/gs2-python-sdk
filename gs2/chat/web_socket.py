@@ -2780,6 +2780,8 @@ class Gs2ChatWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.notification_types
             ]
+        if request.ttl is not None:
+            body["ttl"] = request.ttl.to_dict()
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -2866,6 +2868,8 @@ class Gs2ChatWebSocketClient(web_socket.AbstractGs2WebSocketClient):
                 item.to_dict()
                 for item in request.notification_types
             ]
+        if request.ttl is not None:
+            body["ttl"] = request.ttl.to_dict()
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

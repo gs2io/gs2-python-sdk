@@ -2247,6 +2247,7 @@ class SubscribeRequest(core.Gs2Request):
     password: str = None
     access_token: str = None
     notification_types: List[NotificationType] = None
+    ttl: TimeSpan = None
     duplication_avoider: str = None
 
     def with_namespace_name(self, namespace_name: str) -> SubscribeRequest:
@@ -2267,6 +2268,10 @@ class SubscribeRequest(core.Gs2Request):
 
     def with_notification_types(self, notification_types: List[NotificationType]) -> SubscribeRequest:
         self.notification_types = notification_types
+        return self
+
+    def with_ttl(self, ttl: TimeSpan) -> SubscribeRequest:
+        self.ttl = ttl
         return self
 
     def with_duplication_avoider(self, duplication_avoider: str) -> SubscribeRequest:
@@ -2299,7 +2304,8 @@ class SubscribeRequest(core.Gs2Request):
             .with_notification_types(None if data.get('notificationTypes') is None else [
                 NotificationType.from_dict(data.get('notificationTypes')[i])
                 for i in range(len(data.get('notificationTypes')))
-            ])
+            ])\
+            .with_ttl(TimeSpan.from_dict(data.get('ttl')))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -2311,6 +2317,7 @@ class SubscribeRequest(core.Gs2Request):
                 self.notification_types[i].to_dict() if self.notification_types[i] else None
                 for i in range(len(self.notification_types))
             ],
+            "ttl": self.ttl.to_dict() if self.ttl else None,
         }
 
 
@@ -2322,6 +2329,7 @@ class SubscribeByUserIdRequest(core.Gs2Request):
     password: str = None
     user_id: str = None
     notification_types: List[NotificationType] = None
+    ttl: TimeSpan = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2343,6 +2351,10 @@ class SubscribeByUserIdRequest(core.Gs2Request):
 
     def with_notification_types(self, notification_types: List[NotificationType]) -> SubscribeByUserIdRequest:
         self.notification_types = notification_types
+        return self
+
+    def with_ttl(self, ttl: TimeSpan) -> SubscribeByUserIdRequest:
+        self.ttl = ttl
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> SubscribeByUserIdRequest:
@@ -2380,6 +2392,7 @@ class SubscribeByUserIdRequest(core.Gs2Request):
                 NotificationType.from_dict(data.get('notificationTypes')[i])
                 for i in range(len(data.get('notificationTypes')))
             ])\
+            .with_ttl(TimeSpan.from_dict(data.get('ttl')))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2392,6 +2405,7 @@ class SubscribeByUserIdRequest(core.Gs2Request):
                 self.notification_types[i].to_dict() if self.notification_types[i] else None
                 for i in range(len(self.notification_types))
             ],
+            "ttl": self.ttl.to_dict() if self.ttl else None,
             "timeOffsetToken": self.time_offset_token,
         }
 

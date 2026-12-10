@@ -2772,6 +2772,8 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.notification_types
             ]
+        if request.ttl is not None:
+            body["ttl"] = request.ttl.to_dict()
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -2857,6 +2859,8 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
                 item.to_dict()
                 for item in request.notification_types
             ]
+        if request.ttl is not None:
+            body["ttl"] = request.ttl.to_dict()
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
