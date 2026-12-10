@@ -2244,6 +2244,7 @@ class SubscribeRequest(core.Gs2Request):
     context_stack: str = None
     namespace_name: str = None
     room_name: str = None
+    password: str = None
     access_token: str = None
     notification_types: List[NotificationType] = None
     duplication_avoider: str = None
@@ -2254,6 +2255,10 @@ class SubscribeRequest(core.Gs2Request):
 
     def with_room_name(self, room_name: str) -> SubscribeRequest:
         self.room_name = room_name
+        return self
+
+    def with_password(self, password: str) -> SubscribeRequest:
+        self.password = password
         return self
 
     def with_access_token(self, access_token: str) -> SubscribeRequest:
@@ -2289,6 +2294,7 @@ class SubscribeRequest(core.Gs2Request):
         return SubscribeRequest()\
             .with_namespace_name(data.get('namespaceName'))\
             .with_room_name(data.get('roomName'))\
+            .with_password(data.get('password'))\
             .with_access_token(data.get('accessToken'))\
             .with_notification_types(None if data.get('notificationTypes') is None else [
                 NotificationType.from_dict(data.get('notificationTypes')[i])
@@ -2299,6 +2305,7 @@ class SubscribeRequest(core.Gs2Request):
         return {
             "namespaceName": self.namespace_name,
             "roomName": self.room_name,
+            "password": self.password,
             "accessToken": self.access_token,
             "notificationTypes": None if self.notification_types is None else [
                 self.notification_types[i].to_dict() if self.notification_types[i] else None
@@ -2312,6 +2319,7 @@ class SubscribeByUserIdRequest(core.Gs2Request):
     context_stack: str = None
     namespace_name: str = None
     room_name: str = None
+    password: str = None
     user_id: str = None
     notification_types: List[NotificationType] = None
     time_offset_token: str = None
@@ -2323,6 +2331,10 @@ class SubscribeByUserIdRequest(core.Gs2Request):
 
     def with_room_name(self, room_name: str) -> SubscribeByUserIdRequest:
         self.room_name = room_name
+        return self
+
+    def with_password(self, password: str) -> SubscribeByUserIdRequest:
+        self.password = password
         return self
 
     def with_user_id(self, user_id: str) -> SubscribeByUserIdRequest:
@@ -2362,6 +2374,7 @@ class SubscribeByUserIdRequest(core.Gs2Request):
         return SubscribeByUserIdRequest()\
             .with_namespace_name(data.get('namespaceName'))\
             .with_room_name(data.get('roomName'))\
+            .with_password(data.get('password'))\
             .with_user_id(data.get('userId'))\
             .with_notification_types(None if data.get('notificationTypes') is None else [
                 NotificationType.from_dict(data.get('notificationTypes')[i])
@@ -2373,6 +2386,7 @@ class SubscribeByUserIdRequest(core.Gs2Request):
         return {
             "namespaceName": self.namespace_name,
             "roomName": self.room_name,
+            "password": self.password,
             "userId": self.user_id,
             "notificationTypes": None if self.notification_types is None else [
                 self.notification_types[i].to_dict() if self.notification_types[i] else None

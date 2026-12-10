@@ -1472,6 +1472,7 @@ class Namespace(core.Gs2Model):
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    enable_black_list_restriction: bool = None
     follow_script: ScriptSetting = None
     unfollow_script: ScriptSetting = None
     send_request_script: ScriptSetting = None
@@ -1509,6 +1510,10 @@ class Namespace(core.Gs2Model):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> Namespace:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_enable_black_list_restriction(self, enable_black_list_restriction: bool) -> Namespace:
+        self.enable_black_list_restriction = enable_black_list_restriction
         return self
 
     def with_follow_script(self, follow_script: ScriptSetting) -> Namespace:
@@ -1650,6 +1655,7 @@ class Namespace(core.Gs2Model):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_enable_black_list_restriction(data.get('enableBlackListRestriction'))\
             .with_follow_script(ScriptSetting.from_dict(data.get('followScript')))\
             .with_unfollow_script(ScriptSetting.from_dict(data.get('unfollowScript')))\
             .with_send_request_script(ScriptSetting.from_dict(data.get('sendRequestScript')))\
@@ -1676,6 +1682,7 @@ class Namespace(core.Gs2Model):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "enableBlackListRestriction": self.enable_black_list_restriction,
             "followScript": self.follow_script.to_dict() if self.follow_script else None,
             "unfollowScript": self.unfollow_script.to_dict() if self.unfollow_script else None,
             "sendRequestScript": self.send_request_script.to_dict() if self.send_request_script else None,

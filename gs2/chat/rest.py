@@ -2765,6 +2765,8 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
         body = {
             'contextStack': request.context_stack,
         }
+        if request.password is not None:
+            body["password"] = request.password
         if request.notification_types is not None:
             body["notificationTypes"] = [
                 item.to_dict()
@@ -2848,6 +2850,8 @@ class Gs2ChatRestClient(rest.AbstractGs2RestClient):
         body = {
             'contextStack': request.context_stack,
         }
+        if request.password is not None:
+            body["password"] = request.password
         if request.notification_types is not None:
             body["notificationTypes"] = [
                 item.to_dict()

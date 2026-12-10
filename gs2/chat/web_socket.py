@@ -2771,6 +2771,8 @@ class Gs2ChatWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["namespaceName"] = request.namespace_name
         if request.room_name is not None:
             body["roomName"] = request.room_name
+        if request.password is not None:
+            body["password"] = request.password
         if request.access_token is not None:
             body["accessToken"] = request.access_token
         if request.notification_types is not None:
@@ -2855,6 +2857,8 @@ class Gs2ChatWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["namespaceName"] = request.namespace_name
         if request.room_name is not None:
             body["roomName"] = request.room_name
+        if request.password is not None:
+            body["password"] = request.password
         if request.user_id is not None:
             body["userId"] = request.user_id
         if request.notification_types is not None:

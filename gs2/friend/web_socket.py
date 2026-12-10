@@ -122,6 +122,8 @@ class Gs2FriendWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.enable_black_list_restriction is not None:
+            body["enableBlackListRestriction"] = request.enable_black_list_restriction
         if request.follow_script is not None:
             body["followScript"] = request.follow_script.to_dict()
         if request.unfollow_script is not None:
@@ -371,6 +373,8 @@ class Gs2FriendWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.enable_black_list_restriction is not None:
+            body["enableBlackListRestriction"] = request.enable_black_list_restriction
         if request.follow_script is not None:
             body["followScript"] = request.follow_script.to_dict()
         if request.unfollow_script is not None:
