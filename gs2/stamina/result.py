@@ -1924,6 +1924,61 @@ class RecoverStaminaByUserIdResult(core.Gs2Result):
         }
 
 
+class RecoverStaminaByRateByUserIdResult(core.Gs2Result):
+    item: Stamina = None
+    stamina_model: StaminaModel = None
+    recover_value: int = None
+    overflow_value: int = None
+
+    def with_item(self, item: Stamina) -> RecoverStaminaByRateByUserIdResult:
+        self.item = item
+        return self
+
+    def with_stamina_model(self, stamina_model: StaminaModel) -> RecoverStaminaByRateByUserIdResult:
+        self.stamina_model = stamina_model
+        return self
+
+    def with_recover_value(self, recover_value: int) -> RecoverStaminaByRateByUserIdResult:
+        self.recover_value = recover_value
+        return self
+
+    def with_overflow_value(self, overflow_value: int) -> RecoverStaminaByRateByUserIdResult:
+        self.overflow_value = overflow_value
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RecoverStaminaByRateByUserIdResult]:
+        if data is None:
+            return None
+        return RecoverStaminaByRateByUserIdResult()\
+            .with_item(Stamina.from_dict(data.get('item')))\
+            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))\
+            .with_recover_value(data.get('recoverValue'))\
+            .with_overflow_value(data.get('overflowValue'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "recoverValue": self.recover_value,
+            "overflowValue": self.overflow_value,
+        }
+
+
 class RaiseMaxValueByUserIdResult(core.Gs2Result):
     item: Stamina = None
     stamina_model: StaminaModel = None
@@ -2779,6 +2834,61 @@ class RecoverStaminaByStampSheetResult(core.Gs2Result):
         return {
             "item": self.item.to_dict() if self.item else None,
             "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "overflowValue": self.overflow_value,
+        }
+
+
+class RecoverStaminaByRateByStampSheetResult(core.Gs2Result):
+    item: Stamina = None
+    stamina_model: StaminaModel = None
+    recover_value: int = None
+    overflow_value: int = None
+
+    def with_item(self, item: Stamina) -> RecoverStaminaByRateByStampSheetResult:
+        self.item = item
+        return self
+
+    def with_stamina_model(self, stamina_model: StaminaModel) -> RecoverStaminaByRateByStampSheetResult:
+        self.stamina_model = stamina_model
+        return self
+
+    def with_recover_value(self, recover_value: int) -> RecoverStaminaByRateByStampSheetResult:
+        self.recover_value = recover_value
+        return self
+
+    def with_overflow_value(self, overflow_value: int) -> RecoverStaminaByRateByStampSheetResult:
+        self.overflow_value = overflow_value
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RecoverStaminaByRateByStampSheetResult]:
+        if data is None:
+            return None
+        return RecoverStaminaByRateByStampSheetResult()\
+            .with_item(Stamina.from_dict(data.get('item')))\
+            .with_stamina_model(StaminaModel.from_dict(data.get('staminaModel')))\
+            .with_recover_value(data.get('recoverValue'))\
+            .with_overflow_value(data.get('overflowValue'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "staminaModel": self.stamina_model.to_dict() if self.stamina_model else None,
+            "recoverValue": self.recover_value,
             "overflowValue": self.overflow_value,
         }
 

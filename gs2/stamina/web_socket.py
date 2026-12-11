@@ -3947,6 +3947,87 @@ class Gs2StaminaWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _recover_stamina_by_rate_by_user_id(
+        self,
+        request: RecoverStaminaByRateByUserIdRequest,
+        callback: Callable[[AsyncResult[RecoverStaminaByRateByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="stamina",
+            component='stamina',
+            function='recoverStaminaByRateByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.stamina_name is not None:
+            body["staminaName"] = request.stamina_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.recover_rate is not None:
+            body["recoverRate"] = request.recover_rate
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=RecoverStaminaByRateByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def recover_stamina_by_rate_by_user_id(
+        self,
+        request: RecoverStaminaByRateByUserIdRequest,
+    ) -> RecoverStaminaByRateByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._recover_stamina_by_rate_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def recover_stamina_by_rate_by_user_id_async(
+        self,
+        request: RecoverStaminaByRateByUserIdRequest,
+    ) -> RecoverStaminaByRateByUserIdResult:
+        async_result = []
+        self._recover_stamina_by_rate_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _raise_max_value_by_user_id(
         self,
         request: RaiseMaxValueByUserIdRequest,
@@ -5677,6 +5758,79 @@ class Gs2StaminaWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> RecoverStaminaByStampSheetResult:
         async_result = []
         self._recover_stamina_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _recover_stamina_by_rate_by_stamp_sheet(
+        self,
+        request: RecoverStaminaByRateByStampSheetRequest,
+        callback: Callable[[AsyncResult[RecoverStaminaByRateByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="stamina",
+            component='stamina',
+            function='recoverStaminaByRateByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=RecoverStaminaByRateByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def recover_stamina_by_rate_by_stamp_sheet(
+        self,
+        request: RecoverStaminaByRateByStampSheetRequest,
+    ) -> RecoverStaminaByRateByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._recover_stamina_by_rate_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def recover_stamina_by_rate_by_stamp_sheet_async(
+        self,
+        request: RecoverStaminaByRateByStampSheetRequest,
+    ) -> RecoverStaminaByRateByStampSheetResult:
+        async_result = []
+        self._recover_stamina_by_rate_by_stamp_sheet(
             request,
             lambda result: async_result.append(result),
         )
