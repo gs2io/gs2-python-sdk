@@ -601,6 +601,40 @@ class IssueResult(core.Gs2Result):
         }
 
 
+class InvalidateIssueJobResult(core.Gs2Result):
+    item: IssueJob = None
+
+    def with_item(self, item: IssueJob) -> InvalidateIssueJobResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[InvalidateIssueJobResult]:
+        if data is None:
+            return None
+        return InvalidateIssueJobResult()\
+            .with_item(IssueJob.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DescribeSerialKeysResult(core.Gs2Result):
     items: List[SerialKey] = None
     next_page_token: str = None
@@ -985,6 +1019,74 @@ class RevertUseByUserIdResult(core.Gs2Result):
         return {
             "item": self.item.to_dict() if self.item else None,
             "campaignModel": self.campaign_model.to_dict() if self.campaign_model else None,
+        }
+
+
+class InvalidateSerialKeyResult(core.Gs2Result):
+    item: SerialKey = None
+
+    def with_item(self, item: SerialKey) -> InvalidateSerialKeyResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[InvalidateSerialKeyResult]:
+        if data is None:
+            return None
+        return InvalidateSerialKeyResult()\
+            .with_item(SerialKey.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class ActivateSerialKeyResult(core.Gs2Result):
+    item: SerialKey = None
+
+    def with_item(self, item: SerialKey) -> ActivateSerialKeyResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ActivateSerialKeyResult]:
+        if data is None:
+            return None
+        return ActivateSerialKeyResult()\
+            .with_item(SerialKey.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
         }
 
 

@@ -1292,6 +1292,80 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _invalidate_issue_job(
+        self,
+        request: InvalidateIssueJobRequest,
+        callback: Callable[[AsyncResult[InvalidateIssueJobResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='serial-key',
+            region=self.session.region,
+        ) + "/{namespaceName}/campaign/{campaignModelName}/issue/{issueJobName}/invalidate".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            campaignModelName=request.campaign_model_name if request.campaign_model_name is not None and request.campaign_model_name != '' else 'null',
+            issueJobName=request.issue_job_name if request.issue_job_name is not None and request.issue_job_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=InvalidateIssueJobResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def invalidate_issue_job(
+        self,
+        request: InvalidateIssueJobRequest,
+    ) -> InvalidateIssueJobResult:
+        async_result = []
+        with timeout(30):
+            self._invalidate_issue_job(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def invalidate_issue_job_async(
+        self,
+        request: InvalidateIssueJobRequest,
+    ) -> InvalidateIssueJobResult:
+        async_result = []
+        self._invalidate_issue_job(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_serial_keys(
         self,
         request: DescribeSerialKeysRequest,
@@ -1979,6 +2053,152 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
     ) -> RevertUseByUserIdResult:
         async_result = []
         self._revert_use_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _invalidate_serial_key(
+        self,
+        request: InvalidateSerialKeyRequest,
+        callback: Callable[[AsyncResult[InvalidateSerialKeyResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='serial-key',
+            region=self.session.region,
+        ) + "/{namespaceName}/serialKey/{code}/invalidate".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            code=request.code if request.code is not None and request.code != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=InvalidateSerialKeyResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def invalidate_serial_key(
+        self,
+        request: InvalidateSerialKeyRequest,
+    ) -> InvalidateSerialKeyResult:
+        async_result = []
+        with timeout(30):
+            self._invalidate_serial_key(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def invalidate_serial_key_async(
+        self,
+        request: InvalidateSerialKeyRequest,
+    ) -> InvalidateSerialKeyResult:
+        async_result = []
+        self._invalidate_serial_key(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _activate_serial_key(
+        self,
+        request: ActivateSerialKeyRequest,
+        callback: Callable[[AsyncResult[ActivateSerialKeyResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='serial-key',
+            region=self.session.region,
+        ) + "/{namespaceName}/serialKey/{code}/activate".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            code=request.code if request.code is not None and request.code != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ActivateSerialKeyResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def activate_serial_key(
+        self,
+        request: ActivateSerialKeyRequest,
+    ) -> ActivateSerialKeyResult:
+        async_result = []
+        with timeout(30):
+            self._activate_serial_key(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def activate_serial_key_async(
+        self,
+        request: ActivateSerialKeyRequest,
+    ) -> ActivateSerialKeyResult:
+        async_result = []
+        self._activate_serial_key(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

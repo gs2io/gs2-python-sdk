@@ -1281,6 +1281,81 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _invalidate_issue_job(
+        self,
+        request: InvalidateIssueJobRequest,
+        callback: Callable[[AsyncResult[InvalidateIssueJobResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="serialKey",
+            component='issueJob',
+            function='invalidateIssueJob',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.campaign_model_name is not None:
+            body["campaignModelName"] = request.campaign_model_name
+        if request.issue_job_name is not None:
+            body["issueJobName"] = request.issue_job_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=InvalidateIssueJobResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def invalidate_issue_job(
+        self,
+        request: InvalidateIssueJobRequest,
+    ) -> InvalidateIssueJobResult:
+        async_result = []
+        with timeout(30):
+            self._invalidate_issue_job(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def invalidate_issue_job_async(
+        self,
+        request: InvalidateIssueJobRequest,
+    ) -> InvalidateIssueJobResult:
+        async_result = []
+        self._invalidate_issue_job(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_serial_keys(
         self,
         request: DescribeSerialKeysRequest,
@@ -1973,6 +2048,152 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> RevertUseByUserIdResult:
         async_result = []
         self._revert_use_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _invalidate_serial_key(
+        self,
+        request: InvalidateSerialKeyRequest,
+        callback: Callable[[AsyncResult[InvalidateSerialKeyResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="serialKey",
+            component='serialKey',
+            function='invalidateSerialKey',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.code is not None:
+            body["code"] = request.code
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=InvalidateSerialKeyResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def invalidate_serial_key(
+        self,
+        request: InvalidateSerialKeyRequest,
+    ) -> InvalidateSerialKeyResult:
+        async_result = []
+        with timeout(30):
+            self._invalidate_serial_key(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def invalidate_serial_key_async(
+        self,
+        request: InvalidateSerialKeyRequest,
+    ) -> InvalidateSerialKeyResult:
+        async_result = []
+        self._invalidate_serial_key(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _activate_serial_key(
+        self,
+        request: ActivateSerialKeyRequest,
+        callback: Callable[[AsyncResult[ActivateSerialKeyResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="serialKey",
+            component='serialKey',
+            function='activateSerialKey',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.code is not None:
+            body["code"] = request.code
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=ActivateSerialKeyResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def activate_serial_key(
+        self,
+        request: ActivateSerialKeyRequest,
+    ) -> ActivateSerialKeyResult:
+        async_result = []
+        with timeout(30):
+            self._activate_serial_key(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def activate_serial_key_async(
+        self,
+        request: ActivateSerialKeyRequest,
+    ) -> ActivateSerialKeyResult:
+        async_result = []
+        self._activate_serial_key(
             request,
             lambda result: async_result.append(result),
         )

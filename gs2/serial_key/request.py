@@ -811,6 +811,56 @@ class IssueRequest(core.Gs2Request):
         }
 
 
+class InvalidateIssueJobRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    campaign_model_name: str = None
+    issue_job_name: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> InvalidateIssueJobRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_campaign_model_name(self, campaign_model_name: str) -> InvalidateIssueJobRequest:
+        self.campaign_model_name = campaign_model_name
+        return self
+
+    def with_issue_job_name(self, issue_job_name: str) -> InvalidateIssueJobRequest:
+        self.issue_job_name = issue_job_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[InvalidateIssueJobRequest]:
+        if data is None:
+            return None
+        return InvalidateIssueJobRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_campaign_model_name(data.get('campaignModelName'))\
+            .with_issue_job_name(data.get('issueJobName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "campaignModelName": self.campaign_model_name,
+            "issueJobName": self.issue_job_name,
+        }
+
+
 class DescribeSerialKeysRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -1339,6 +1389,92 @@ class RevertUseByUserIdRequest(core.Gs2Request):
             "userId": self.user_id,
             "code": self.code,
             "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class InvalidateSerialKeyRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    code: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> InvalidateSerialKeyRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_code(self, code: str) -> InvalidateSerialKeyRequest:
+        self.code = code
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[InvalidateSerialKeyRequest]:
+        if data is None:
+            return None
+        return InvalidateSerialKeyRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_code(data.get('code'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "code": self.code,
+        }
+
+
+class ActivateSerialKeyRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    code: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> ActivateSerialKeyRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_code(self, code: str) -> ActivateSerialKeyRequest:
+        self.code = code
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ActivateSerialKeyRequest]:
+        if data is None:
+            return None
+        return ActivateSerialKeyRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_code(data.get('code'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "code": self.code,
         }
 
 
