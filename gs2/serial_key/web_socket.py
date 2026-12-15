@@ -118,6 +118,8 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["name"] = request.name
         if request.description is not None:
             body["description"] = request.description
+        if request.lockout_setting is not None:
+            body["lockoutSetting"] = request.lockout_setting.to_dict()
         if request.transaction_setting is not None:
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
@@ -339,6 +341,8 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["namespaceName"] = request.namespace_name
         if request.description is not None:
             body["description"] = request.description
+        if request.lockout_setting is not None:
+            body["lockoutSetting"] = request.lockout_setting.to_dict()
         if request.transaction_setting is not None:
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:

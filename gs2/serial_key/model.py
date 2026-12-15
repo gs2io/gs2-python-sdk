@@ -260,6 +260,54 @@ class LogSetting(core.Gs2Model):
         }
 
 
+class LockoutSetting(core.Gs2Model):
+    max_failed_attempts: int = None
+    counting_period_minutes: int = None
+    lockout_minutes: int = None
+
+    def with_max_failed_attempts(self, max_failed_attempts: int) -> LockoutSetting:
+        self.max_failed_attempts = max_failed_attempts
+        return self
+
+    def with_counting_period_minutes(self, counting_period_minutes: int) -> LockoutSetting:
+        self.counting_period_minutes = counting_period_minutes
+        return self
+
+    def with_lockout_minutes(self, lockout_minutes: int) -> LockoutSetting:
+        self.lockout_minutes = lockout_minutes
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[LockoutSetting]:
+        if data is None:
+            return None
+        return LockoutSetting()\
+            .with_max_failed_attempts(data.get('maxFailedAttempts'))\
+            .with_counting_period_minutes(data.get('countingPeriodMinutes'))\
+            .with_lockout_minutes(data.get('lockoutMinutes'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "maxFailedAttempts": self.max_failed_attempts,
+            "countingPeriodMinutes": self.counting_period_minutes,
+            "lockoutMinutes": self.lockout_minutes,
+        }
+
+
 class CurrentCampaignMaster(core.Gs2Model):
     namespace_id: str = None
     settings: str = None
@@ -939,6 +987,7 @@ class Namespace(core.Gs2Model):
     namespace_id: str = None
     name: str = None
     description: str = None
+    lockout_setting: LockoutSetting = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
     log_setting: LogSetting = None
@@ -956,6 +1005,10 @@ class Namespace(core.Gs2Model):
 
     def with_description(self, description: str) -> Namespace:
         self.description = description
+        return self
+
+    def with_lockout_setting(self, lockout_setting: LockoutSetting) -> Namespace:
+        self.lockout_setting = lockout_setting
         return self
 
     def with_transaction_setting(self, transaction_setting: TransactionSetting) -> Namespace:
@@ -1047,6 +1100,7 @@ class Namespace(core.Gs2Model):
             .with_namespace_id(data.get('namespaceId'))\
             .with_name(data.get('name'))\
             .with_description(data.get('description'))\
+            .with_lockout_setting(LockoutSetting.from_dict(data.get('lockoutSetting')))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
@@ -1059,6 +1113,7 @@ class Namespace(core.Gs2Model):
             "namespaceId": self.namespace_id,
             "name": self.name,
             "description": self.description,
+            "lockoutSetting": self.lockout_setting.to_dict() if self.lockout_setting else None,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,

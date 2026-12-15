@@ -117,6 +117,8 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
             body["name"] = request.name
         if request.description is not None:
             body["description"] = request.description
+        if request.lockout_setting is not None:
+            body["lockoutSetting"] = request.lockout_setting.to_dict()
         if request.transaction_setting is not None:
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
@@ -341,6 +343,8 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
         }
         if request.description is not None:
             body["description"] = request.description
+        if request.lockout_setting is not None:
+            body["lockoutSetting"] = request.lockout_setting.to_dict()
         if request.transaction_setting is not None:
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
