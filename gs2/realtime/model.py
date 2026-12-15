@@ -420,6 +420,7 @@ class Room(core.Gs2Model):
     room_id: str = None
     name: str = None
     ip_address: str = None
+    host_name: str = None
     port: int = None
     encryption_key: str = None
     notification_user_ids: List[str] = None
@@ -437,6 +438,10 @@ class Room(core.Gs2Model):
 
     def with_ip_address(self, ip_address: str) -> Room:
         self.ip_address = ip_address
+        return self
+
+    def with_host_name(self, host_name: str) -> Room:
+        self.host_name = host_name
         return self
 
     def with_port(self, port: int) -> Room:
@@ -540,6 +545,7 @@ class Room(core.Gs2Model):
             .with_room_id(data.get('roomId'))\
             .with_name(data.get('name'))\
             .with_ip_address(data.get('ipAddress'))\
+            .with_host_name(data.get('hostName'))\
             .with_port(data.get('port'))\
             .with_encryption_key(data.get('encryptionKey'))\
             .with_notification_user_ids(None if data.get('notificationUserIds') is None else [
@@ -555,6 +561,7 @@ class Room(core.Gs2Model):
             "roomId": self.room_id,
             "name": self.name,
             "ipAddress": self.ip_address,
+            "hostName": self.host_name,
             "port": self.port,
             "encryptionKey": self.encryption_key,
             "notificationUserIds": None if self.notification_user_ids is None else [
