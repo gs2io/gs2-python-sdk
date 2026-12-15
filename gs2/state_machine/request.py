@@ -79,6 +79,7 @@ class CreateNamespaceRequest(core.Gs2Request):
     pass_script: ScriptSetting = None
     error_script: ScriptSetting = None
     lowest_state_machine_version: int = None
+    allow_delete_status: bool = None
     log_setting: LogSetting = None
 
     def with_name(self, name: str) -> CreateNamespaceRequest:
@@ -117,6 +118,10 @@ class CreateNamespaceRequest(core.Gs2Request):
         self.lowest_state_machine_version = lowest_state_machine_version
         return self
 
+    def with_allow_delete_status(self, allow_delete_status: bool) -> CreateNamespaceRequest:
+        self.allow_delete_status = allow_delete_status
+        return self
+
     def with_log_setting(self, log_setting: LogSetting) -> CreateNamespaceRequest:
         self.log_setting = log_setting
         return self
@@ -149,6 +154,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             .with_pass_script(ScriptSetting.from_dict(data.get('passScript')))\
             .with_error_script(ScriptSetting.from_dict(data.get('errorScript')))\
             .with_lowest_state_machine_version(data.get('lowestStateMachineVersion'))\
+            .with_allow_delete_status(data.get('allowDeleteStatus'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -162,6 +168,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             "passScript": self.pass_script.to_dict() if self.pass_script else None,
             "errorScript": self.error_script.to_dict() if self.error_script else None,
             "lowestStateMachineVersion": self.lowest_state_machine_version,
+            "allowDeleteStatus": self.allow_delete_status,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -250,6 +257,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
     pass_script: ScriptSetting = None
     error_script: ScriptSetting = None
     lowest_state_machine_version: int = None
+    allow_delete_status: bool = None
     log_setting: LogSetting = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateNamespaceRequest:
@@ -288,6 +296,10 @@ class UpdateNamespaceRequest(core.Gs2Request):
         self.lowest_state_machine_version = lowest_state_machine_version
         return self
 
+    def with_allow_delete_status(self, allow_delete_status: bool) -> UpdateNamespaceRequest:
+        self.allow_delete_status = allow_delete_status
+        return self
+
     def with_log_setting(self, log_setting: LogSetting) -> UpdateNamespaceRequest:
         self.log_setting = log_setting
         return self
@@ -320,6 +332,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             .with_pass_script(ScriptSetting.from_dict(data.get('passScript')))\
             .with_error_script(ScriptSetting.from_dict(data.get('errorScript')))\
             .with_lowest_state_machine_version(data.get('lowestStateMachineVersion'))\
+            .with_allow_delete_status(data.get('allowDeleteStatus'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -333,6 +346,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             "passScript": self.pass_script.to_dict() if self.pass_script else None,
             "errorScript": self.error_script.to_dict() if self.error_script else None,
             "lowestStateMachineVersion": self.lowest_state_machine_version,
+            "allowDeleteStatus": self.allow_delete_status,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -1542,6 +1556,61 @@ class ReportByUserIdRequest(core.Gs2Request):
                 for i in range(len(self.events))
             ],
             "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DeleteStatusRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    status_name: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DeleteStatusRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> DeleteStatusRequest:
+        self.access_token = access_token
+        return self
+
+    def with_status_name(self, status_name: str) -> DeleteStatusRequest:
+        self.status_name = status_name
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> DeleteStatusRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteStatusRequest]:
+        if data is None:
+            return None
+        return DeleteStatusRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_status_name(data.get('statusName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "statusName": self.status_name,
         }
 
 

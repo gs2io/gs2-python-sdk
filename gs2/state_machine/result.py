@@ -1001,6 +1001,40 @@ class ReportByUserIdResult(core.Gs2Result):
         }
 
 
+class DeleteStatusResult(core.Gs2Result):
+    item: Status = None
+
+    def with_item(self, item: Status) -> DeleteStatusResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteStatusResult]:
+        if data is None:
+            return None
+        return DeleteStatusResult()\
+            .with_item(Status.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DeleteStatusByUserIdResult(core.Gs2Result):
     item: Status = None
 

@@ -899,6 +899,7 @@ class Namespace(core.Gs2Model):
     pass_script: ScriptSetting = None
     error_script: ScriptSetting = None
     lowest_state_machine_version: int = None
+    allow_delete_status: bool = None
     log_setting: LogSetting = None
     created_at: int = None
     updated_at: int = None
@@ -942,6 +943,10 @@ class Namespace(core.Gs2Model):
 
     def with_lowest_state_machine_version(self, lowest_state_machine_version: int) -> Namespace:
         self.lowest_state_machine_version = lowest_state_machine_version
+        return self
+
+    def with_allow_delete_status(self, allow_delete_status: bool) -> Namespace:
+        self.allow_delete_status = allow_delete_status
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> Namespace:
@@ -1032,6 +1037,7 @@ class Namespace(core.Gs2Model):
             .with_pass_script(ScriptSetting.from_dict(data.get('passScript')))\
             .with_error_script(ScriptSetting.from_dict(data.get('errorScript')))\
             .with_lowest_state_machine_version(data.get('lowestStateMachineVersion'))\
+            .with_allow_delete_status(data.get('allowDeleteStatus'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -1049,6 +1055,7 @@ class Namespace(core.Gs2Model):
             "passScript": self.pass_script.to_dict() if self.pass_script else None,
             "errorScript": self.error_script.to_dict() if self.error_script else None,
             "lowestStateMachineVersion": self.lowest_state_machine_version,
+            "allowDeleteStatus": self.allow_delete_status,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,

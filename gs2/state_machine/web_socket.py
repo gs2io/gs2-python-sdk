@@ -132,6 +132,8 @@ class Gs2StateMachineWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["errorScript"] = request.error_script.to_dict()
         if request.lowest_state_machine_version is not None:
             body["lowestStateMachineVersion"] = request.lowest_state_machine_version
+        if request.allow_delete_status is not None:
+            body["allowDeleteStatus"] = request.allow_delete_status
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -363,6 +365,8 @@ class Gs2StateMachineWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["errorScript"] = request.error_script.to_dict()
         if request.lowest_state_machine_version is not None:
             body["lowestStateMachineVersion"] = request.lowest_state_machine_version
+        if request.allow_delete_status is not None:
+            body["allowDeleteStatus"] = request.allow_delete_status
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -2159,6 +2163,85 @@ class Gs2StateMachineWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> ReportByUserIdResult:
         async_result = []
         self._report_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_status(
+        self,
+        request: DeleteStatusRequest,
+        callback: Callable[[AsyncResult[DeleteStatusResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="stateMachine",
+            component='status',
+            function='deleteStatus',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.status_name is not None:
+            body["statusName"] = request.status_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DeleteStatusResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def delete_status(
+        self,
+        request: DeleteStatusRequest,
+    ) -> DeleteStatusResult:
+        async_result = []
+        with timeout(30):
+            self._delete_status(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_status_async(
+        self,
+        request: DeleteStatusRequest,
+    ) -> DeleteStatusResult:
+        async_result = []
+        self._delete_status(
             request,
             lambda result: async_result.append(result),
         )
