@@ -2094,6 +2094,47 @@ class SetRankCapByStampSheetResult(core.Gs2Result):
         }
 
 
+class DeleteStatusByStampTaskResult(core.Gs2Result):
+    item: Status = None
+    new_context_stack: str = None
+
+    def with_item(self, item: Status) -> DeleteStatusByStampTaskResult:
+        self.item = item
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> DeleteStatusByStampTaskResult:
+        self.new_context_stack = new_context_stack
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteStatusByStampTaskResult]:
+        if data is None:
+            return None
+        return DeleteStatusByStampTaskResult()\
+            .with_item(Status.from_dict(data.get('item')))\
+            .with_new_context_stack(data.get('newContextStack'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+            "newContextStack": self.new_context_stack,
+        }
+
+
 class MultiplyAcquireActionsByUserIdResult(core.Gs2Result):
     items: List[AcquireAction] = None
     transaction_id: str = None
