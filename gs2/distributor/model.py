@@ -921,6 +921,102 @@ class AcquireAction(core.Gs2Model):
         }
 
 
+class MasterDataTarget(core.Gs2Model):
+    service: str = None
+    namespace_name: str = None
+
+    def with_service(self, service: str) -> MasterDataTarget:
+        self.service = service
+        return self
+
+    def with_namespace_name(self, namespace_name: str) -> MasterDataTarget:
+        self.namespace_name = namespace_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MasterDataTarget]:
+        if data is None:
+            return None
+        return MasterDataTarget()\
+            .with_service(data.get('service'))\
+            .with_namespace_name(data.get('namespaceName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "service": self.service,
+            "namespaceName": self.namespace_name,
+        }
+
+
+class MasterDataEntry(core.Gs2Model):
+    service: str = None
+    namespace_name: str = None
+    kind: str = None
+    payload: str = None
+
+    def with_service(self, service: str) -> MasterDataEntry:
+        self.service = service
+        return self
+
+    def with_namespace_name(self, namespace_name: str) -> MasterDataEntry:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_kind(self, kind: str) -> MasterDataEntry:
+        self.kind = kind
+        return self
+
+    def with_payload(self, payload: str) -> MasterDataEntry:
+        self.payload = payload
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MasterDataEntry]:
+        if data is None:
+            return None
+        return MasterDataEntry()\
+            .with_service(data.get('service'))\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_kind(data.get('kind'))\
+            .with_payload(data.get('payload'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "service": self.service,
+            "namespaceName": self.namespace_name,
+            "kind": self.kind,
+            "payload": self.payload,
+        }
+
+
 class UserDataEntry(core.Gs2Model):
     service: str = None
     namespace_name: str = None

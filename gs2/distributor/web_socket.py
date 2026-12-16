@@ -3596,6 +3596,82 @@ class Gs2DistributorWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _describe_master_data(
+        self,
+        request: DescribeMasterDataRequest,
+        callback: Callable[[AsyncResult[DescribeMasterDataResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="distributor",
+            component='masterDataEntry',
+            function='describeMasterData',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.targets is not None:
+            body["targets"] = [
+                item.to_dict()
+                for item in request.targets
+            ]
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeMasterDataResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_master_data(
+        self,
+        request: DescribeMasterDataRequest,
+    ) -> DescribeMasterDataResult:
+        async_result = []
+        with timeout(30):
+            self._describe_master_data(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_master_data_async(
+        self,
+        request: DescribeMasterDataRequest,
+    ) -> DescribeMasterDataResult:
+        async_result = []
+        self._describe_master_data(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _run_transaction(
         self,
         request: RunTransactionRequest,

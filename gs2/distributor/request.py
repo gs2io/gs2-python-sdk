@@ -2442,6 +2442,55 @@ class DescribeUserDataByUserIdRequest(core.Gs2Request):
         }
 
 
+class DescribeMasterDataRequest(core.Gs2Request):
+
+    context_stack: str = None
+    targets: List[MasterDataTarget] = None
+    page_token: str = None
+
+    def with_targets(self, targets: List[MasterDataTarget]) -> DescribeMasterDataRequest:
+        self.targets = targets
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribeMasterDataRequest:
+        self.page_token = page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeMasterDataRequest]:
+        if data is None:
+            return None
+        return DescribeMasterDataRequest()\
+            .with_targets(None if data.get('targets') is None else [
+                MasterDataTarget.from_dict(data.get('targets')[i])
+                for i in range(len(data.get('targets')))
+            ])\
+            .with_page_token(data.get('pageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "targets": None if self.targets is None else [
+                self.targets[i].to_dict() if self.targets[i] else None
+                for i in range(len(self.targets))
+            ],
+            "pageToken": self.page_token,
+        }
+
+
 class RunTransactionRequest(core.Gs2Request):
 
     context_stack: str = None
