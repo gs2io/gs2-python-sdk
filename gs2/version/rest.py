@@ -123,6 +123,10 @@ class Gs2VersionRestClient(rest.AbstractGs2RestClient):
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
         if request.assume_user_id is not None:
             body["assumeUserId"] = request.assume_user_id
+        if request.enforce_on_all_requests is not None:
+            body["enforceOnAllRequests"] = request.enforce_on_all_requests
+        if request.enforcement_exempt_security_policy_id is not None:
+            body["enforcementExemptSecurityPolicyId"] = request.enforcement_exempt_security_policy_id
         if request.accept_version_script is not None:
             body["acceptVersionScript"] = request.accept_version_script.to_dict()
         if request.check_version_trigger_script_id is not None:
@@ -353,6 +357,10 @@ class Gs2VersionRestClient(rest.AbstractGs2RestClient):
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
         if request.assume_user_id is not None:
             body["assumeUserId"] = request.assume_user_id
+        if request.enforce_on_all_requests is not None:
+            body["enforceOnAllRequests"] = request.enforce_on_all_requests
+        if request.enforcement_exempt_security_policy_id is not None:
+            body["enforcementExemptSecurityPolicyId"] = request.enforcement_exempt_security_policy_id
         if request.accept_version_script is not None:
             body["acceptVersionScript"] = request.accept_version_script.to_dict()
         if request.check_version_trigger_script_id is not None:

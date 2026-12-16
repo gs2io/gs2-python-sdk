@@ -1182,6 +1182,8 @@ class Namespace(core.Gs2Model):
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
     assume_user_id: str = None
+    enforce_on_all_requests: bool = None
+    enforcement_exempt_security_policy_id: str = None
     accept_version_script: ScriptSetting = None
     check_version_trigger_script_id: str = None
     log_setting: LogSetting = None
@@ -1211,6 +1213,14 @@ class Namespace(core.Gs2Model):
 
     def with_assume_user_id(self, assume_user_id: str) -> Namespace:
         self.assume_user_id = assume_user_id
+        return self
+
+    def with_enforce_on_all_requests(self, enforce_on_all_requests: bool) -> Namespace:
+        self.enforce_on_all_requests = enforce_on_all_requests
+        return self
+
+    def with_enforcement_exempt_security_policy_id(self, enforcement_exempt_security_policy_id: str) -> Namespace:
+        self.enforcement_exempt_security_policy_id = enforcement_exempt_security_policy_id
         return self
 
     def with_accept_version_script(self, accept_version_script: ScriptSetting) -> Namespace:
@@ -1305,6 +1315,8 @@ class Namespace(core.Gs2Model):
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
             .with_assume_user_id(data.get('assumeUserId'))\
+            .with_enforce_on_all_requests(data.get('enforceOnAllRequests'))\
+            .with_enforcement_exempt_security_policy_id(data.get('enforcementExemptSecurityPolicyId'))\
             .with_accept_version_script(ScriptSetting.from_dict(data.get('acceptVersionScript')))\
             .with_check_version_trigger_script_id(data.get('checkVersionTriggerScriptId'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
@@ -1320,6 +1332,8 @@ class Namespace(core.Gs2Model):
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
             "assumeUserId": self.assume_user_id,
+            "enforceOnAllRequests": self.enforce_on_all_requests,
+            "enforcementExemptSecurityPolicyId": self.enforcement_exempt_security_policy_id,
             "acceptVersionScript": self.accept_version_script.to_dict() if self.accept_version_script else None,
             "checkVersionTriggerScriptId": self.check_version_trigger_script_id,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,

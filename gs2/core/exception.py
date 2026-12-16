@@ -96,6 +96,17 @@ class ConflictException(Gs2Exception):
         super(ConflictException, self).__init__(message)
 
 
+class UpgradeRequiredException(Gs2Exception):
+    """
+    The client version is too old (status 426), when the project enforces GS2-Version's version check on all APIs.
+    The reason in the error details: "required" means the version check must be run again; "outdated" means the
+    app must be updated.
+    """
+
+    def __init__(self, message):
+        super(UpgradeRequiredException, self).__init__(message)
+
+
 class InternalServerErrorException(Gs2Exception):
 
     def __init__(self, message):

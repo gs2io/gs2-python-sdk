@@ -1113,6 +1113,7 @@ class CheckVersionResult(core.Gs2Result):
     project_token: str = None
     warnings: List[Status] = None
     errors: List[Status] = None
+    new_context_stack: str = None
 
     def with_project_token(self, project_token: str) -> CheckVersionResult:
         self.project_token = project_token
@@ -1124,6 +1125,10 @@ class CheckVersionResult(core.Gs2Result):
 
     def with_errors(self, errors: List[Status]) -> CheckVersionResult:
         self.errors = errors
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> CheckVersionResult:
+        self.new_context_stack = new_context_stack
         return self
 
     def get(self, key, default=None):
@@ -1153,7 +1158,8 @@ class CheckVersionResult(core.Gs2Result):
             .with_errors(None if data.get('errors') is None else [
                 Status.from_dict(data.get('errors')[i])
                 for i in range(len(data.get('errors')))
-            ])
+            ])\
+            .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1166,6 +1172,7 @@ class CheckVersionResult(core.Gs2Result):
                 self.errors[i].to_dict() if self.errors[i] else None
                 for i in range(len(self.errors))
             ],
+            "newContextStack": self.new_context_stack,
         }
 
 
@@ -1173,6 +1180,7 @@ class CheckVersionByUserIdResult(core.Gs2Result):
     project_token: str = None
     warnings: List[Status] = None
     errors: List[Status] = None
+    new_context_stack: str = None
 
     def with_project_token(self, project_token: str) -> CheckVersionByUserIdResult:
         self.project_token = project_token
@@ -1184,6 +1192,10 @@ class CheckVersionByUserIdResult(core.Gs2Result):
 
     def with_errors(self, errors: List[Status]) -> CheckVersionByUserIdResult:
         self.errors = errors
+        return self
+
+    def with_new_context_stack(self, new_context_stack: str) -> CheckVersionByUserIdResult:
+        self.new_context_stack = new_context_stack
         return self
 
     def get(self, key, default=None):
@@ -1213,7 +1225,8 @@ class CheckVersionByUserIdResult(core.Gs2Result):
             .with_errors(None if data.get('errors') is None else [
                 Status.from_dict(data.get('errors')[i])
                 for i in range(len(data.get('errors')))
-            ])
+            ])\
+            .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1226,6 +1239,7 @@ class CheckVersionByUserIdResult(core.Gs2Result):
                 self.errors[i].to_dict() if self.errors[i] else None
                 for i in range(len(self.errors))
             ],
+            "newContextStack": self.new_context_stack,
         }
 
 
