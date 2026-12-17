@@ -612,6 +612,61 @@ class TargetVersion(core.Gs2Model):
         }
 
 
+class Maintenance(core.Gs2Model):
+    name: str = None
+    metadata: str = None
+    stops_all_apis: bool = None
+    end_at: int = None
+
+    def with_name(self, name: str) -> Maintenance:
+        self.name = name
+        return self
+
+    def with_metadata(self, metadata: str) -> Maintenance:
+        self.metadata = metadata
+        return self
+
+    def with_stops_all_apis(self, stops_all_apis: bool) -> Maintenance:
+        self.stops_all_apis = stops_all_apis
+        return self
+
+    def with_end_at(self, end_at: int) -> Maintenance:
+        self.end_at = end_at
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[Maintenance]:
+        if data is None:
+            return None
+        return Maintenance()\
+            .with_name(data.get('name'))\
+            .with_metadata(data.get('metadata'))\
+            .with_stops_all_apis(data.get('stopsAllApis'))\
+            .with_end_at(data.get('endAt'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "metadata": self.metadata,
+            "stopsAllApis": self.stops_all_apis,
+            "endAt": self.end_at,
+        }
+
+
 class Status(core.Gs2Model):
     version_model: VersionModel = None
     current_version: Version = None
@@ -797,6 +852,294 @@ class AcceptVersion(core.Gs2Model):
             "userId": self.user_id,
             "version": self.version.to_dict() if self.version else None,
             "status": self.status,
+            "createdAt": self.created_at,
+            "updatedAt": self.updated_at,
+            "revision": self.revision,
+        }
+
+
+class MaintenanceModel(core.Gs2Model):
+    maintenance_model_id: str = None
+    name: str = None
+    metadata: str = None
+    schedule_event_id: str = None
+    deny_security_policy_id: str = None
+    allow_user_ids: List[str] = None
+
+    def with_maintenance_model_id(self, maintenance_model_id: str) -> MaintenanceModel:
+        self.maintenance_model_id = maintenance_model_id
+        return self
+
+    def with_name(self, name: str) -> MaintenanceModel:
+        self.name = name
+        return self
+
+    def with_metadata(self, metadata: str) -> MaintenanceModel:
+        self.metadata = metadata
+        return self
+
+    def with_schedule_event_id(self, schedule_event_id: str) -> MaintenanceModel:
+        self.schedule_event_id = schedule_event_id
+        return self
+
+    def with_deny_security_policy_id(self, deny_security_policy_id: str) -> MaintenanceModel:
+        self.deny_security_policy_id = deny_security_policy_id
+        return self
+
+    def with_allow_user_ids(self, allow_user_ids: List[str]) -> MaintenanceModel:
+        self.allow_user_ids = allow_user_ids
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        maintenance_name,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:version:{namespaceName}:model:maintenance:{maintenanceName}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            maintenanceName=maintenance_name,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_maintenance_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('maintenance_name')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MaintenanceModel]:
+        if data is None:
+            return None
+        return MaintenanceModel()\
+            .with_maintenance_model_id(data.get('maintenanceModelId'))\
+            .with_name(data.get('name'))\
+            .with_metadata(data.get('metadata'))\
+            .with_schedule_event_id(data.get('scheduleEventId'))\
+            .with_deny_security_policy_id(data.get('denySecurityPolicyId'))\
+            .with_allow_user_ids(None if data.get('allowUserIds') is None else [
+                data.get('allowUserIds')[i]
+                for i in range(len(data.get('allowUserIds')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "maintenanceModelId": self.maintenance_model_id,
+            "name": self.name,
+            "metadata": self.metadata,
+            "scheduleEventId": self.schedule_event_id,
+            "denySecurityPolicyId": self.deny_security_policy_id,
+            "allowUserIds": None if self.allow_user_ids is None else [
+                self.allow_user_ids[i]
+                for i in range(len(self.allow_user_ids))
+            ],
+        }
+
+
+class MaintenanceModelMaster(core.Gs2Model):
+    maintenance_model_id: str = None
+    name: str = None
+    description: str = None
+    metadata: str = None
+    schedule_event_id: str = None
+    deny_security_policy_id: str = None
+    allow_user_ids: List[str] = None
+    created_at: int = None
+    updated_at: int = None
+    revision: int = None
+
+    def with_maintenance_model_id(self, maintenance_model_id: str) -> MaintenanceModelMaster:
+        self.maintenance_model_id = maintenance_model_id
+        return self
+
+    def with_name(self, name: str) -> MaintenanceModelMaster:
+        self.name = name
+        return self
+
+    def with_description(self, description: str) -> MaintenanceModelMaster:
+        self.description = description
+        return self
+
+    def with_metadata(self, metadata: str) -> MaintenanceModelMaster:
+        self.metadata = metadata
+        return self
+
+    def with_schedule_event_id(self, schedule_event_id: str) -> MaintenanceModelMaster:
+        self.schedule_event_id = schedule_event_id
+        return self
+
+    def with_deny_security_policy_id(self, deny_security_policy_id: str) -> MaintenanceModelMaster:
+        self.deny_security_policy_id = deny_security_policy_id
+        return self
+
+    def with_allow_user_ids(self, allow_user_ids: List[str]) -> MaintenanceModelMaster:
+        self.allow_user_ids = allow_user_ids
+        return self
+
+    def with_created_at(self, created_at: int) -> MaintenanceModelMaster:
+        self.created_at = created_at
+        return self
+
+    def with_updated_at(self, updated_at: int) -> MaintenanceModelMaster:
+        self.updated_at = updated_at
+        return self
+
+    def with_revision(self, revision: int) -> MaintenanceModelMaster:
+        self.revision = revision
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        maintenance_name,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:version:{namespaceName}:model:maintenance:{maintenanceName}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            maintenanceName=maintenance_name,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_maintenance_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):version:(?P<namespaceName>.+):model:maintenance:(?P<maintenanceName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('maintenance_name')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MaintenanceModelMaster]:
+        if data is None:
+            return None
+        return MaintenanceModelMaster()\
+            .with_maintenance_model_id(data.get('maintenanceModelId'))\
+            .with_name(data.get('name'))\
+            .with_description(data.get('description'))\
+            .with_metadata(data.get('metadata'))\
+            .with_schedule_event_id(data.get('scheduleEventId'))\
+            .with_deny_security_policy_id(data.get('denySecurityPolicyId'))\
+            .with_allow_user_ids(None if data.get('allowUserIds') is None else [
+                data.get('allowUserIds')[i]
+                for i in range(len(data.get('allowUserIds')))
+            ])\
+            .with_created_at(data.get('createdAt'))\
+            .with_updated_at(data.get('updatedAt'))\
+            .with_revision(data.get('revision'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "maintenanceModelId": self.maintenance_model_id,
+            "name": self.name,
+            "description": self.description,
+            "metadata": self.metadata,
+            "scheduleEventId": self.schedule_event_id,
+            "denySecurityPolicyId": self.deny_security_policy_id,
+            "allowUserIds": None if self.allow_user_ids is None else [
+                self.allow_user_ids[i]
+                for i in range(len(self.allow_user_ids))
+            ],
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,

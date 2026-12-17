@@ -1635,6 +1635,545 @@ class Gs2VersionWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _describe_maintenance_model_masters(
+        self,
+        request: DescribeMaintenanceModelMastersRequest,
+        callback: Callable[[AsyncResult[DescribeMaintenanceModelMastersResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModelMaster',
+            function='describeMaintenanceModelMasters',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.name_prefix is not None:
+            body["namePrefix"] = request.name_prefix
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeMaintenanceModelMastersResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_maintenance_model_masters(
+        self,
+        request: DescribeMaintenanceModelMastersRequest,
+    ) -> DescribeMaintenanceModelMastersResult:
+        async_result = []
+        with timeout(30):
+            self._describe_maintenance_model_masters(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_maintenance_model_masters_async(
+        self,
+        request: DescribeMaintenanceModelMastersRequest,
+    ) -> DescribeMaintenanceModelMastersResult:
+        async_result = []
+        self._describe_maintenance_model_masters(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _create_maintenance_model_master(
+        self,
+        request: CreateMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[CreateMaintenanceModelMasterResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModelMaster',
+            function='createMaintenanceModelMaster',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.name is not None:
+            body["name"] = request.name
+        if request.description is not None:
+            body["description"] = request.description
+        if request.metadata is not None:
+            body["metadata"] = request.metadata
+        if request.schedule_event_id is not None:
+            body["scheduleEventId"] = request.schedule_event_id
+        if request.deny_security_policy_id is not None:
+            body["denySecurityPolicyId"] = request.deny_security_policy_id
+        if request.allow_user_ids is not None:
+            body["allowUserIds"] = [
+                item
+                for item in request.allow_user_ids
+            ]
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=CreateMaintenanceModelMasterResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def create_maintenance_model_master(
+        self,
+        request: CreateMaintenanceModelMasterRequest,
+    ) -> CreateMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._create_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def create_maintenance_model_master_async(
+        self,
+        request: CreateMaintenanceModelMasterRequest,
+    ) -> CreateMaintenanceModelMasterResult:
+        async_result = []
+        self._create_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_maintenance_model_master(
+        self,
+        request: GetMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[GetMaintenanceModelMasterResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModelMaster',
+            function='getMaintenanceModelMaster',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.maintenance_name is not None:
+            body["maintenanceName"] = request.maintenance_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetMaintenanceModelMasterResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_maintenance_model_master(
+        self,
+        request: GetMaintenanceModelMasterRequest,
+    ) -> GetMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._get_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_maintenance_model_master_async(
+        self,
+        request: GetMaintenanceModelMasterRequest,
+    ) -> GetMaintenanceModelMasterResult:
+        async_result = []
+        self._get_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _update_maintenance_model_master(
+        self,
+        request: UpdateMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[UpdateMaintenanceModelMasterResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModelMaster',
+            function='updateMaintenanceModelMaster',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.maintenance_name is not None:
+            body["maintenanceName"] = request.maintenance_name
+        if request.description is not None:
+            body["description"] = request.description
+        if request.metadata is not None:
+            body["metadata"] = request.metadata
+        if request.schedule_event_id is not None:
+            body["scheduleEventId"] = request.schedule_event_id
+        if request.deny_security_policy_id is not None:
+            body["denySecurityPolicyId"] = request.deny_security_policy_id
+        if request.allow_user_ids is not None:
+            body["allowUserIds"] = [
+                item
+                for item in request.allow_user_ids
+            ]
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=UpdateMaintenanceModelMasterResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def update_maintenance_model_master(
+        self,
+        request: UpdateMaintenanceModelMasterRequest,
+    ) -> UpdateMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._update_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def update_maintenance_model_master_async(
+        self,
+        request: UpdateMaintenanceModelMasterRequest,
+    ) -> UpdateMaintenanceModelMasterResult:
+        async_result = []
+        self._update_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_maintenance_model_master(
+        self,
+        request: DeleteMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[DeleteMaintenanceModelMasterResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModelMaster',
+            function='deleteMaintenanceModelMaster',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.maintenance_name is not None:
+            body["maintenanceName"] = request.maintenance_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DeleteMaintenanceModelMasterResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def delete_maintenance_model_master(
+        self,
+        request: DeleteMaintenanceModelMasterRequest,
+    ) -> DeleteMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._delete_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_maintenance_model_master_async(
+        self,
+        request: DeleteMaintenanceModelMasterRequest,
+    ) -> DeleteMaintenanceModelMasterResult:
+        async_result = []
+        self._delete_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_maintenance_models(
+        self,
+        request: DescribeMaintenanceModelsRequest,
+        callback: Callable[[AsyncResult[DescribeMaintenanceModelsResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModel',
+            function='describeMaintenanceModels',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeMaintenanceModelsResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_maintenance_models(
+        self,
+        request: DescribeMaintenanceModelsRequest,
+    ) -> DescribeMaintenanceModelsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_maintenance_models(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_maintenance_models_async(
+        self,
+        request: DescribeMaintenanceModelsRequest,
+    ) -> DescribeMaintenanceModelsResult:
+        async_result = []
+        self._describe_maintenance_models(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_maintenance_model(
+        self,
+        request: GetMaintenanceModelRequest,
+        callback: Callable[[AsyncResult[GetMaintenanceModelResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="version",
+            component='maintenanceModel',
+            function='getMaintenanceModel',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.maintenance_name is not None:
+            body["maintenanceName"] = request.maintenance_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetMaintenanceModelResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_maintenance_model(
+        self,
+        request: GetMaintenanceModelRequest,
+    ) -> GetMaintenanceModelResult:
+        async_result = []
+        with timeout(30):
+            self._get_maintenance_model(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_maintenance_model_async(
+        self,
+        request: GetMaintenanceModelRequest,
+    ) -> GetMaintenanceModelResult:
+        async_result = []
+        self._get_maintenance_model(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_accept_versions(
         self,
         request: DescribeAcceptVersionsRequest,

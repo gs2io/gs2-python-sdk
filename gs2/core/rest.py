@@ -68,8 +68,8 @@ def _parse_response(response: requests.Response) -> Dict[str, Any]:
         from ..core.exception import ConflictException
         raise ConflictException(response.text)
     elif response.status_code == 426:
-        from ..core.exception import UpgradeRequiredException
-        raise UpgradeRequiredException(response.text)
+        from ..core.exception import upgrade_required_exception
+        raise upgrade_required_exception(response.text)
     elif response.status_code == 500:
         from ..core.exception import InternalServerErrorException
         raise InternalServerErrorException(response.text)

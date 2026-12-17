@@ -743,6 +743,263 @@ class GetVersionModelResult(core.Gs2Result):
         }
 
 
+class DescribeMaintenanceModelMastersResult(core.Gs2Result):
+    items: List[MaintenanceModelMaster] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[MaintenanceModelMaster]) -> DescribeMaintenanceModelMastersResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribeMaintenanceModelMastersResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeMaintenanceModelMastersResult]:
+        if data is None:
+            return None
+        return DescribeMaintenanceModelMastersResult()\
+            .with_items(None if data.get('items') is None else [
+                MaintenanceModelMaster.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class CreateMaintenanceModelMasterResult(core.Gs2Result):
+    item: MaintenanceModelMaster = None
+
+    def with_item(self, item: MaintenanceModelMaster) -> CreateMaintenanceModelMasterResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[CreateMaintenanceModelMasterResult]:
+        if data is None:
+            return None
+        return CreateMaintenanceModelMasterResult()\
+            .with_item(MaintenanceModelMaster.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class GetMaintenanceModelMasterResult(core.Gs2Result):
+    item: MaintenanceModelMaster = None
+
+    def with_item(self, item: MaintenanceModelMaster) -> GetMaintenanceModelMasterResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetMaintenanceModelMasterResult]:
+        if data is None:
+            return None
+        return GetMaintenanceModelMasterResult()\
+            .with_item(MaintenanceModelMaster.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class UpdateMaintenanceModelMasterResult(core.Gs2Result):
+    item: MaintenanceModelMaster = None
+
+    def with_item(self, item: MaintenanceModelMaster) -> UpdateMaintenanceModelMasterResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[UpdateMaintenanceModelMasterResult]:
+        if data is None:
+            return None
+        return UpdateMaintenanceModelMasterResult()\
+            .with_item(MaintenanceModelMaster.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class DeleteMaintenanceModelMasterResult(core.Gs2Result):
+    item: MaintenanceModelMaster = None
+
+    def with_item(self, item: MaintenanceModelMaster) -> DeleteMaintenanceModelMasterResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteMaintenanceModelMasterResult]:
+        if data is None:
+            return None
+        return DeleteMaintenanceModelMasterResult()\
+            .with_item(MaintenanceModelMaster.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class DescribeMaintenanceModelsResult(core.Gs2Result):
+    items: List[MaintenanceModel] = None
+
+    def with_items(self, items: List[MaintenanceModel]) -> DescribeMaintenanceModelsResult:
+        self.items = items
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeMaintenanceModelsResult]:
+        if data is None:
+            return None
+        return DescribeMaintenanceModelsResult()\
+            .with_items(None if data.get('items') is None else [
+                MaintenanceModel.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+        }
+
+
+class GetMaintenanceModelResult(core.Gs2Result):
+    item: MaintenanceModel = None
+
+    def with_item(self, item: MaintenanceModel) -> GetMaintenanceModelResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetMaintenanceModelResult]:
+        if data is None:
+            return None
+        return GetMaintenanceModelResult()\
+            .with_item(MaintenanceModel.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DescribeAcceptVersionsResult(core.Gs2Result):
     items: List[AcceptVersion] = None
     next_page_token: str = None
@@ -1113,6 +1370,7 @@ class CheckVersionResult(core.Gs2Result):
     project_token: str = None
     warnings: List[Status] = None
     errors: List[Status] = None
+    maintenances: List[Maintenance] = None
     new_context_stack: str = None
 
     def with_project_token(self, project_token: str) -> CheckVersionResult:
@@ -1125,6 +1383,10 @@ class CheckVersionResult(core.Gs2Result):
 
     def with_errors(self, errors: List[Status]) -> CheckVersionResult:
         self.errors = errors
+        return self
+
+    def with_maintenances(self, maintenances: List[Maintenance]) -> CheckVersionResult:
+        self.maintenances = maintenances
         return self
 
     def with_new_context_stack(self, new_context_stack: str) -> CheckVersionResult:
@@ -1159,6 +1421,10 @@ class CheckVersionResult(core.Gs2Result):
                 Status.from_dict(data.get('errors')[i])
                 for i in range(len(data.get('errors')))
             ])\
+            .with_maintenances(None if data.get('maintenances') is None else [
+                Maintenance.from_dict(data.get('maintenances')[i])
+                for i in range(len(data.get('maintenances')))
+            ])\
             .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1172,6 +1438,10 @@ class CheckVersionResult(core.Gs2Result):
                 self.errors[i].to_dict() if self.errors[i] else None
                 for i in range(len(self.errors))
             ],
+            "maintenances": None if self.maintenances is None else [
+                self.maintenances[i].to_dict() if self.maintenances[i] else None
+                for i in range(len(self.maintenances))
+            ],
             "newContextStack": self.new_context_stack,
         }
 
@@ -1180,6 +1450,7 @@ class CheckVersionByUserIdResult(core.Gs2Result):
     project_token: str = None
     warnings: List[Status] = None
     errors: List[Status] = None
+    maintenances: List[Maintenance] = None
     new_context_stack: str = None
 
     def with_project_token(self, project_token: str) -> CheckVersionByUserIdResult:
@@ -1192,6 +1463,10 @@ class CheckVersionByUserIdResult(core.Gs2Result):
 
     def with_errors(self, errors: List[Status]) -> CheckVersionByUserIdResult:
         self.errors = errors
+        return self
+
+    def with_maintenances(self, maintenances: List[Maintenance]) -> CheckVersionByUserIdResult:
+        self.maintenances = maintenances
         return self
 
     def with_new_context_stack(self, new_context_stack: str) -> CheckVersionByUserIdResult:
@@ -1226,6 +1501,10 @@ class CheckVersionByUserIdResult(core.Gs2Result):
                 Status.from_dict(data.get('errors')[i])
                 for i in range(len(data.get('errors')))
             ])\
+            .with_maintenances(None if data.get('maintenances') is None else [
+                Maintenance.from_dict(data.get('maintenances')[i])
+                for i in range(len(data.get('maintenances')))
+            ])\
             .with_new_context_stack(data.get('newContextStack'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1238,6 +1517,10 @@ class CheckVersionByUserIdResult(core.Gs2Result):
             "errors": None if self.errors is None else [
                 self.errors[i].to_dict() if self.errors[i] else None
                 for i in range(len(self.errors))
+            ],
+            "maintenances": None if self.maintenances is None else [
+                self.maintenances[i].to_dict() if self.maintenances[i] else None
+                for i in range(len(self.maintenances))
             ],
             "newContextStack": self.new_context_stack,
         }

@@ -1191,6 +1191,396 @@ class GetVersionModelRequest(core.Gs2Request):
         }
 
 
+class DescribeMaintenanceModelMastersRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    name_prefix: str = None
+    page_token: str = None
+    limit: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeMaintenanceModelMastersRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_name_prefix(self, name_prefix: str) -> DescribeMaintenanceModelMastersRequest:
+        self.name_prefix = name_prefix
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribeMaintenanceModelMastersRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribeMaintenanceModelMastersRequest:
+        self.limit = limit
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeMaintenanceModelMastersRequest]:
+        if data is None:
+            return None
+        return DescribeMaintenanceModelMastersRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_name_prefix(data.get('namePrefix'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "namePrefix": self.name_prefix,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+        }
+
+
+class CreateMaintenanceModelMasterRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    name: str = None
+    description: str = None
+    metadata: str = None
+    schedule_event_id: str = None
+    deny_security_policy_id: str = None
+    allow_user_ids: List[str] = None
+
+    def with_namespace_name(self, namespace_name: str) -> CreateMaintenanceModelMasterRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_name(self, name: str) -> CreateMaintenanceModelMasterRequest:
+        self.name = name
+        return self
+
+    def with_description(self, description: str) -> CreateMaintenanceModelMasterRequest:
+        self.description = description
+        return self
+
+    def with_metadata(self, metadata: str) -> CreateMaintenanceModelMasterRequest:
+        self.metadata = metadata
+        return self
+
+    def with_schedule_event_id(self, schedule_event_id: str) -> CreateMaintenanceModelMasterRequest:
+        self.schedule_event_id = schedule_event_id
+        return self
+
+    def with_deny_security_policy_id(self, deny_security_policy_id: str) -> CreateMaintenanceModelMasterRequest:
+        self.deny_security_policy_id = deny_security_policy_id
+        return self
+
+    def with_allow_user_ids(self, allow_user_ids: List[str]) -> CreateMaintenanceModelMasterRequest:
+        self.allow_user_ids = allow_user_ids
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[CreateMaintenanceModelMasterRequest]:
+        if data is None:
+            return None
+        return CreateMaintenanceModelMasterRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_name(data.get('name'))\
+            .with_description(data.get('description'))\
+            .with_metadata(data.get('metadata'))\
+            .with_schedule_event_id(data.get('scheduleEventId'))\
+            .with_deny_security_policy_id(data.get('denySecurityPolicyId'))\
+            .with_allow_user_ids(None if data.get('allowUserIds') is None else [
+                data.get('allowUserIds')[i]
+                for i in range(len(data.get('allowUserIds')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "name": self.name,
+            "description": self.description,
+            "metadata": self.metadata,
+            "scheduleEventId": self.schedule_event_id,
+            "denySecurityPolicyId": self.deny_security_policy_id,
+            "allowUserIds": None if self.allow_user_ids is None else [
+                self.allow_user_ids[i]
+                for i in range(len(self.allow_user_ids))
+            ],
+        }
+
+
+class GetMaintenanceModelMasterRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    maintenance_name: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> GetMaintenanceModelMasterRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_maintenance_name(self, maintenance_name: str) -> GetMaintenanceModelMasterRequest:
+        self.maintenance_name = maintenance_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetMaintenanceModelMasterRequest]:
+        if data is None:
+            return None
+        return GetMaintenanceModelMasterRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_maintenance_name(data.get('maintenanceName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "maintenanceName": self.maintenance_name,
+        }
+
+
+class UpdateMaintenanceModelMasterRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    maintenance_name: str = None
+    description: str = None
+    metadata: str = None
+    schedule_event_id: str = None
+    deny_security_policy_id: str = None
+    allow_user_ids: List[str] = None
+
+    def with_namespace_name(self, namespace_name: str) -> UpdateMaintenanceModelMasterRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_maintenance_name(self, maintenance_name: str) -> UpdateMaintenanceModelMasterRequest:
+        self.maintenance_name = maintenance_name
+        return self
+
+    def with_description(self, description: str) -> UpdateMaintenanceModelMasterRequest:
+        self.description = description
+        return self
+
+    def with_metadata(self, metadata: str) -> UpdateMaintenanceModelMasterRequest:
+        self.metadata = metadata
+        return self
+
+    def with_schedule_event_id(self, schedule_event_id: str) -> UpdateMaintenanceModelMasterRequest:
+        self.schedule_event_id = schedule_event_id
+        return self
+
+    def with_deny_security_policy_id(self, deny_security_policy_id: str) -> UpdateMaintenanceModelMasterRequest:
+        self.deny_security_policy_id = deny_security_policy_id
+        return self
+
+    def with_allow_user_ids(self, allow_user_ids: List[str]) -> UpdateMaintenanceModelMasterRequest:
+        self.allow_user_ids = allow_user_ids
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[UpdateMaintenanceModelMasterRequest]:
+        if data is None:
+            return None
+        return UpdateMaintenanceModelMasterRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_maintenance_name(data.get('maintenanceName'))\
+            .with_description(data.get('description'))\
+            .with_metadata(data.get('metadata'))\
+            .with_schedule_event_id(data.get('scheduleEventId'))\
+            .with_deny_security_policy_id(data.get('denySecurityPolicyId'))\
+            .with_allow_user_ids(None if data.get('allowUserIds') is None else [
+                data.get('allowUserIds')[i]
+                for i in range(len(data.get('allowUserIds')))
+            ])
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "maintenanceName": self.maintenance_name,
+            "description": self.description,
+            "metadata": self.metadata,
+            "scheduleEventId": self.schedule_event_id,
+            "denySecurityPolicyId": self.deny_security_policy_id,
+            "allowUserIds": None if self.allow_user_ids is None else [
+                self.allow_user_ids[i]
+                for i in range(len(self.allow_user_ids))
+            ],
+        }
+
+
+class DeleteMaintenanceModelMasterRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    maintenance_name: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DeleteMaintenanceModelMasterRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_maintenance_name(self, maintenance_name: str) -> DeleteMaintenanceModelMasterRequest:
+        self.maintenance_name = maintenance_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteMaintenanceModelMasterRequest]:
+        if data is None:
+            return None
+        return DeleteMaintenanceModelMasterRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_maintenance_name(data.get('maintenanceName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "maintenanceName": self.maintenance_name,
+        }
+
+
+class DescribeMaintenanceModelsRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeMaintenanceModelsRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeMaintenanceModelsRequest]:
+        if data is None:
+            return None
+        return DescribeMaintenanceModelsRequest()\
+            .with_namespace_name(data.get('namespaceName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+        }
+
+
+class GetMaintenanceModelRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    maintenance_name: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> GetMaintenanceModelRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_maintenance_name(self, maintenance_name: str) -> GetMaintenanceModelRequest:
+        self.maintenance_name = maintenance_name
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetMaintenanceModelRequest]:
+        if data is None:
+            return None
+        return GetMaintenanceModelRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_maintenance_name(data.get('maintenanceName'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "maintenanceName": self.maintenance_name,
+        }
+
+
 class DescribeAcceptVersionsRequest(core.Gs2Request):
 
     context_stack: str = None

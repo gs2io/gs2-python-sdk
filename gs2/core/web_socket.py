@@ -45,7 +45,7 @@ def _parse_response(
         elif status == 409:
             raise ConflictException(json.dumps(response))
         elif status == 426:
-            raise UpgradeRequiredException(json.dumps(response))
+            raise upgrade_required_exception(json.dumps(response))
         elif status == 500:
             raise InternalServerErrorException(json.dumps(response))
         elif status == 502:

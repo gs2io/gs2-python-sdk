@@ -1650,6 +1650,548 @@ class Gs2VersionRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _describe_maintenance_model_masters(
+        self,
+        request: DescribeMaintenanceModelMastersRequest,
+        callback: Callable[[AsyncResult[DescribeMaintenanceModelMastersResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/master/maintenance".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.name_prefix is not None:
+            query_strings["namePrefix"] = request.name_prefix
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeMaintenanceModelMastersResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_maintenance_model_masters(
+        self,
+        request: DescribeMaintenanceModelMastersRequest,
+    ) -> DescribeMaintenanceModelMastersResult:
+        async_result = []
+        with timeout(30):
+            self._describe_maintenance_model_masters(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_maintenance_model_masters_async(
+        self,
+        request: DescribeMaintenanceModelMastersRequest,
+    ) -> DescribeMaintenanceModelMastersResult:
+        async_result = []
+        self._describe_maintenance_model_masters(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _create_maintenance_model_master(
+        self,
+        request: CreateMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[CreateMaintenanceModelMasterResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/master/maintenance".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.name is not None:
+            body["name"] = request.name
+        if request.description is not None:
+            body["description"] = request.description
+        if request.metadata is not None:
+            body["metadata"] = request.metadata
+        if request.schedule_event_id is not None:
+            body["scheduleEventId"] = request.schedule_event_id
+        if request.deny_security_policy_id is not None:
+            body["denySecurityPolicyId"] = request.deny_security_policy_id
+        if request.allow_user_ids is not None:
+            body["allowUserIds"] = [
+                item
+                for item in request.allow_user_ids
+            ]
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=CreateMaintenanceModelMasterResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def create_maintenance_model_master(
+        self,
+        request: CreateMaintenanceModelMasterRequest,
+    ) -> CreateMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._create_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def create_maintenance_model_master_async(
+        self,
+        request: CreateMaintenanceModelMasterRequest,
+    ) -> CreateMaintenanceModelMasterResult:
+        async_result = []
+        self._create_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_maintenance_model_master(
+        self,
+        request: GetMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[GetMaintenanceModelMasterResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/master/maintenance/{maintenanceName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            maintenanceName=request.maintenance_name if request.maintenance_name is not None and request.maintenance_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetMaintenanceModelMasterResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_maintenance_model_master(
+        self,
+        request: GetMaintenanceModelMasterRequest,
+    ) -> GetMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._get_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_maintenance_model_master_async(
+        self,
+        request: GetMaintenanceModelMasterRequest,
+    ) -> GetMaintenanceModelMasterResult:
+        async_result = []
+        self._get_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _update_maintenance_model_master(
+        self,
+        request: UpdateMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[UpdateMaintenanceModelMasterResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/master/maintenance/{maintenanceName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            maintenanceName=request.maintenance_name if request.maintenance_name is not None and request.maintenance_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.description is not None:
+            body["description"] = request.description
+        if request.metadata is not None:
+            body["metadata"] = request.metadata
+        if request.schedule_event_id is not None:
+            body["scheduleEventId"] = request.schedule_event_id
+        if request.deny_security_policy_id is not None:
+            body["denySecurityPolicyId"] = request.deny_security_policy_id
+        if request.allow_user_ids is not None:
+            body["allowUserIds"] = [
+                item
+                for item in request.allow_user_ids
+            ]
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='PUT',
+            result_type=UpdateMaintenanceModelMasterResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def update_maintenance_model_master(
+        self,
+        request: UpdateMaintenanceModelMasterRequest,
+    ) -> UpdateMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._update_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def update_maintenance_model_master_async(
+        self,
+        request: UpdateMaintenanceModelMasterRequest,
+    ) -> UpdateMaintenanceModelMasterResult:
+        async_result = []
+        self._update_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_maintenance_model_master(
+        self,
+        request: DeleteMaintenanceModelMasterRequest,
+        callback: Callable[[AsyncResult[DeleteMaintenanceModelMasterResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/master/maintenance/{maintenanceName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            maintenanceName=request.maintenance_name if request.maintenance_name is not None and request.maintenance_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='DELETE',
+            result_type=DeleteMaintenanceModelMasterResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def delete_maintenance_model_master(
+        self,
+        request: DeleteMaintenanceModelMasterRequest,
+    ) -> DeleteMaintenanceModelMasterResult:
+        async_result = []
+        with timeout(30):
+            self._delete_maintenance_model_master(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_maintenance_model_master_async(
+        self,
+        request: DeleteMaintenanceModelMasterRequest,
+    ) -> DeleteMaintenanceModelMasterResult:
+        async_result = []
+        self._delete_maintenance_model_master(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_maintenance_models(
+        self,
+        request: DescribeMaintenanceModelsRequest,
+        callback: Callable[[AsyncResult[DescribeMaintenanceModelsResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/maintenance".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeMaintenanceModelsResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_maintenance_models(
+        self,
+        request: DescribeMaintenanceModelsRequest,
+    ) -> DescribeMaintenanceModelsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_maintenance_models(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_maintenance_models_async(
+        self,
+        request: DescribeMaintenanceModelsRequest,
+    ) -> DescribeMaintenanceModelsResult:
+        async_result = []
+        self._describe_maintenance_models(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_maintenance_model(
+        self,
+        request: GetMaintenanceModelRequest,
+        callback: Callable[[AsyncResult[GetMaintenanceModelResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='version',
+            region=self.session.region,
+        ) + "/{namespaceName}/maintenance/{maintenanceName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            maintenanceName=request.maintenance_name if request.maintenance_name is not None and request.maintenance_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetMaintenanceModelResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_maintenance_model(
+        self,
+        request: GetMaintenanceModelRequest,
+    ) -> GetMaintenanceModelResult:
+        async_result = []
+        with timeout(30):
+            self._get_maintenance_model(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_maintenance_model_async(
+        self,
+        request: GetMaintenanceModelRequest,
+    ) -> GetMaintenanceModelResult:
+        async_result = []
+        self._get_maintenance_model(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_accept_versions(
         self,
         request: DescribeAcceptVersionsRequest,

@@ -107,6 +107,29 @@ class UpgradeRequiredException(Gs2Exception):
         super(UpgradeRequiredException, self).__init__(message)
 
 
+class MaintenanceException(UpgradeRequiredException):
+    """
+    A request stopped by a GS2-Version maintenance (status 426 whose detail is
+    "version.maintenance.<name>.error.maintenance"). It is an UpgradeRequiredException, so code that handles that
+    keeps working: go back to the title and run the version check again, whose result carries the running
+    maintenances.
+    """
+
+    def __init__(self, message):
+        super(MaintenanceException, self).__init__(message)
+
+
+def upgrade_required_exception(message) -> UpgradeRequiredException:
+    """
+    The exception of a 426: MaintenanceException for a GS2-Version maintenance, UpgradeRequiredException otherwise.
+    """
+    error = UpgradeRequiredException(message)
+    for request_error in error.get_errors():
+        if str(request_error.message).startswith('version.maintenance.'):
+            return MaintenanceException(message)
+    return error
+
+
 class InternalServerErrorException(Gs2Exception):
 
     def __init__(self, message):
