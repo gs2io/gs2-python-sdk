@@ -17,6 +17,7 @@ from . import formation
 from . import freeze
 from . import friend
 from . import gateway
+from . import global_counter
 from . import grade
 from . import guard
 from . import guild

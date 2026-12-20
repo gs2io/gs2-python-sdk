@@ -115,6 +115,12 @@ src/gs2/gateway/request.py
 src/gs2/gateway/rest.py
 src/gs2/gateway/result.py
 src/gs2/gateway/web_socket.py
+src/gs2/global_counter/__init__.py
+src/gs2/global_counter/model.py
+src/gs2/global_counter/request.py
+src/gs2/global_counter/rest.py
+src/gs2/global_counter/result.py
+src/gs2/global_counter/web_socket.py
 src/gs2/grade/__init__.py
 src/gs2/grade/model.py
 src/gs2/grade/request.py
