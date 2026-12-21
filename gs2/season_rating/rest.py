@@ -2686,3 +2686,936 @@ class Gs2SeasonRatingRestClient(rest.AbstractGs2RestClient):
         if async_result[0].error:
             raise async_result[0].error
         return async_result[0].result
+
+    def _describe_participations(
+        self,
+        request: DescribeParticipationsRequest,
+        callback: Callable[[AsyncResult[DescribeParticipationsResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/participation".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeParticipationsResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_participations(
+        self,
+        request: DescribeParticipationsRequest,
+    ) -> DescribeParticipationsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_participations(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_participations_async(
+        self,
+        request: DescribeParticipationsRequest,
+    ) -> DescribeParticipationsResult:
+        async_result = []
+        self._describe_participations(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_participations_by_user_id(
+        self,
+        request: DescribeParticipationsByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribeParticipationsByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/participation".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeParticipationsByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_participations_by_user_id(
+        self,
+        request: DescribeParticipationsByUserIdRequest,
+    ) -> DescribeParticipationsByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_participations_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_participations_by_user_id_async(
+        self,
+        request: DescribeParticipationsByUserIdRequest,
+    ) -> DescribeParticipationsByUserIdResult:
+        async_result = []
+        self._describe_participations_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_participation(
+        self,
+        request: GetParticipationRequest,
+        callback: Callable[[AsyncResult[GetParticipationResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/participation/{seasonName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetParticipationResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_participation(
+        self,
+        request: GetParticipationRequest,
+    ) -> GetParticipationResult:
+        async_result = []
+        with timeout(30):
+            self._get_participation(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_participation_async(
+        self,
+        request: GetParticipationRequest,
+    ) -> GetParticipationResult:
+        async_result = []
+        self._get_participation(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_participation_by_user_id(
+        self,
+        request: GetParticipationByUserIdRequest,
+        callback: Callable[[AsyncResult[GetParticipationByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/participation/{seasonName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetParticipationByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_participation_by_user_id(
+        self,
+        request: GetParticipationByUserIdRequest,
+    ) -> GetParticipationByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._get_participation_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_participation_by_user_id_async(
+        self,
+        request: GetParticipationByUserIdRequest,
+    ) -> GetParticipationByUserIdResult:
+        async_result = []
+        self._get_participation_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_received_season_rewards(
+        self,
+        request: DescribeReceivedSeasonRewardsRequest,
+        callback: Callable[[AsyncResult[DescribeReceivedSeasonRewardsResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/reward/received".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeReceivedSeasonRewardsResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_received_season_rewards(
+        self,
+        request: DescribeReceivedSeasonRewardsRequest,
+    ) -> DescribeReceivedSeasonRewardsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_received_season_rewards(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_received_season_rewards_async(
+        self,
+        request: DescribeReceivedSeasonRewardsRequest,
+    ) -> DescribeReceivedSeasonRewardsResult:
+        async_result = []
+        self._describe_received_season_rewards(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_received_season_rewards_by_user_id(
+        self,
+        request: DescribeReceivedSeasonRewardsByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribeReceivedSeasonRewardsByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/reward/received".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeReceivedSeasonRewardsByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_received_season_rewards_by_user_id(
+        self,
+        request: DescribeReceivedSeasonRewardsByUserIdRequest,
+    ) -> DescribeReceivedSeasonRewardsByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_received_season_rewards_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_received_season_rewards_by_user_id_async(
+        self,
+        request: DescribeReceivedSeasonRewardsByUserIdRequest,
+    ) -> DescribeReceivedSeasonRewardsByUserIdResult:
+        async_result = []
+        self._describe_received_season_rewards_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_received_season_reward(
+        self,
+        request: GetReceivedSeasonRewardRequest,
+        callback: Callable[[AsyncResult[GetReceivedSeasonRewardResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/reward/received/{seasonName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetReceivedSeasonRewardResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_received_season_reward(
+        self,
+        request: GetReceivedSeasonRewardRequest,
+    ) -> GetReceivedSeasonRewardResult:
+        async_result = []
+        with timeout(30):
+            self._get_received_season_reward(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_received_season_reward_async(
+        self,
+        request: GetReceivedSeasonRewardRequest,
+    ) -> GetReceivedSeasonRewardResult:
+        async_result = []
+        self._get_received_season_reward(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_received_season_reward_by_user_id(
+        self,
+        request: GetReceivedSeasonRewardByUserIdRequest,
+        callback: Callable[[AsyncResult[GetReceivedSeasonRewardByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/reward/received/{seasonName}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetReceivedSeasonRewardByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_received_season_reward_by_user_id(
+        self,
+        request: GetReceivedSeasonRewardByUserIdRequest,
+    ) -> GetReceivedSeasonRewardByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._get_received_season_reward_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_received_season_reward_by_user_id_async(
+        self,
+        request: GetReceivedSeasonRewardByUserIdRequest,
+    ) -> GetReceivedSeasonRewardByUserIdResult:
+        async_result = []
+        self._get_received_season_reward_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _receive_season_reward(
+        self,
+        request: ReceiveSeasonRewardRequest,
+        callback: Callable[[AsyncResult[ReceiveSeasonRewardResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/me/reward/{seasonName}/receive".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.config is not None:
+            body["config"] = [
+                item.to_dict()
+                for item in request.config
+            ]
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ReceiveSeasonRewardResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def receive_season_reward(
+        self,
+        request: ReceiveSeasonRewardRequest,
+    ) -> ReceiveSeasonRewardResult:
+        async_result = []
+        with timeout(30):
+            self._receive_season_reward(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def receive_season_reward_async(
+        self,
+        request: ReceiveSeasonRewardRequest,
+    ) -> ReceiveSeasonRewardResult:
+        async_result = []
+        self._receive_season_reward(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _receive_season_reward_by_user_id(
+        self,
+        request: ReceiveSeasonRewardByUserIdRequest,
+        callback: Callable[[AsyncResult[ReceiveSeasonRewardByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/reward/{seasonName}/receive".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.config is not None:
+            body["config"] = [
+                item.to_dict()
+                for item in request.config
+            ]
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ReceiveSeasonRewardByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def receive_season_reward_by_user_id(
+        self,
+        request: ReceiveSeasonRewardByUserIdRequest,
+    ) -> ReceiveSeasonRewardByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._receive_season_reward_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def receive_season_reward_by_user_id_async(
+        self,
+        request: ReceiveSeasonRewardByUserIdRequest,
+    ) -> ReceiveSeasonRewardByUserIdResult:
+        async_result = []
+        self._receive_season_reward_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _mark_season_reward_received_by_user_id(
+        self,
+        request: MarkSeasonRewardReceivedByUserIdRequest,
+        callback: Callable[[AsyncResult[MarkSeasonRewardReceivedByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/reward/{seasonName}/received/mark".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            seasonName=request.season_name if request.season_name is not None and request.season_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=MarkSeasonRewardReceivedByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def mark_season_reward_received_by_user_id(
+        self,
+        request: MarkSeasonRewardReceivedByUserIdRequest,
+    ) -> MarkSeasonRewardReceivedByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._mark_season_reward_received_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def mark_season_reward_received_by_user_id_async(
+        self,
+        request: MarkSeasonRewardReceivedByUserIdRequest,
+    ) -> MarkSeasonRewardReceivedByUserIdResult:
+        async_result = []
+        self._mark_season_reward_received_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _mark_season_reward_received_by_stamp_task(
+        self,
+        request: MarkSeasonRewardReceivedByStampTaskRequest,
+        callback: Callable[[AsyncResult[MarkSeasonRewardReceivedByStampTaskResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='season-rating',
+            region=self.session.region,
+        ) + "/stamp/reward/received/mark"
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.stamp_task is not None:
+            body["stampTask"] = request.stamp_task
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=MarkSeasonRewardReceivedByStampTaskResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def mark_season_reward_received_by_stamp_task(
+        self,
+        request: MarkSeasonRewardReceivedByStampTaskRequest,
+    ) -> MarkSeasonRewardReceivedByStampTaskResult:
+        async_result = []
+        with timeout(30):
+            self._mark_season_reward_received_by_stamp_task(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def mark_season_reward_received_by_stamp_task_async(
+        self,
+        request: MarkSeasonRewardReceivedByStampTaskRequest,
+    ) -> MarkSeasonRewardReceivedByStampTaskResult:
+        async_result = []
+        self._mark_season_reward_received_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result

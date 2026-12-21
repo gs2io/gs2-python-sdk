@@ -2655,3 +2655,947 @@ class Gs2SeasonRatingWebSocketClient(web_socket.AbstractGs2WebSocketClient):
         if async_result[0].error:
             raise async_result[0].error
         return async_result[0].result
+
+    def _describe_participations(
+        self,
+        request: DescribeParticipationsRequest,
+        callback: Callable[[AsyncResult[DescribeParticipationsResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='participation',
+            function='describeParticipations',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeParticipationsResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_participations(
+        self,
+        request: DescribeParticipationsRequest,
+    ) -> DescribeParticipationsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_participations(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_participations_async(
+        self,
+        request: DescribeParticipationsRequest,
+    ) -> DescribeParticipationsResult:
+        async_result = []
+        self._describe_participations(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_participations_by_user_id(
+        self,
+        request: DescribeParticipationsByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribeParticipationsByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='participation',
+            function='describeParticipationsByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeParticipationsByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_participations_by_user_id(
+        self,
+        request: DescribeParticipationsByUserIdRequest,
+    ) -> DescribeParticipationsByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_participations_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_participations_by_user_id_async(
+        self,
+        request: DescribeParticipationsByUserIdRequest,
+    ) -> DescribeParticipationsByUserIdResult:
+        async_result = []
+        self._describe_participations_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_participation(
+        self,
+        request: GetParticipationRequest,
+        callback: Callable[[AsyncResult[GetParticipationResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='participation',
+            function='getParticipation',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetParticipationResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_participation(
+        self,
+        request: GetParticipationRequest,
+    ) -> GetParticipationResult:
+        async_result = []
+        with timeout(30):
+            self._get_participation(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_participation_async(
+        self,
+        request: GetParticipationRequest,
+    ) -> GetParticipationResult:
+        async_result = []
+        self._get_participation(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_participation_by_user_id(
+        self,
+        request: GetParticipationByUserIdRequest,
+        callback: Callable[[AsyncResult[GetParticipationByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='participation',
+            function='getParticipationByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetParticipationByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_participation_by_user_id(
+        self,
+        request: GetParticipationByUserIdRequest,
+    ) -> GetParticipationByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._get_participation_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_participation_by_user_id_async(
+        self,
+        request: GetParticipationByUserIdRequest,
+    ) -> GetParticipationByUserIdResult:
+        async_result = []
+        self._get_participation_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_received_season_rewards(
+        self,
+        request: DescribeReceivedSeasonRewardsRequest,
+        callback: Callable[[AsyncResult[DescribeReceivedSeasonRewardsResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='describeReceivedSeasonRewards',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeReceivedSeasonRewardsResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_received_season_rewards(
+        self,
+        request: DescribeReceivedSeasonRewardsRequest,
+    ) -> DescribeReceivedSeasonRewardsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_received_season_rewards(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_received_season_rewards_async(
+        self,
+        request: DescribeReceivedSeasonRewardsRequest,
+    ) -> DescribeReceivedSeasonRewardsResult:
+        async_result = []
+        self._describe_received_season_rewards(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_received_season_rewards_by_user_id(
+        self,
+        request: DescribeReceivedSeasonRewardsByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribeReceivedSeasonRewardsByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='describeReceivedSeasonRewardsByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeReceivedSeasonRewardsByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_received_season_rewards_by_user_id(
+        self,
+        request: DescribeReceivedSeasonRewardsByUserIdRequest,
+    ) -> DescribeReceivedSeasonRewardsByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_received_season_rewards_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_received_season_rewards_by_user_id_async(
+        self,
+        request: DescribeReceivedSeasonRewardsByUserIdRequest,
+    ) -> DescribeReceivedSeasonRewardsByUserIdResult:
+        async_result = []
+        self._describe_received_season_rewards_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_received_season_reward(
+        self,
+        request: GetReceivedSeasonRewardRequest,
+        callback: Callable[[AsyncResult[GetReceivedSeasonRewardResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='getReceivedSeasonReward',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetReceivedSeasonRewardResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_received_season_reward(
+        self,
+        request: GetReceivedSeasonRewardRequest,
+    ) -> GetReceivedSeasonRewardResult:
+        async_result = []
+        with timeout(30):
+            self._get_received_season_reward(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_received_season_reward_async(
+        self,
+        request: GetReceivedSeasonRewardRequest,
+    ) -> GetReceivedSeasonRewardResult:
+        async_result = []
+        self._get_received_season_reward(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_received_season_reward_by_user_id(
+        self,
+        request: GetReceivedSeasonRewardByUserIdRequest,
+        callback: Callable[[AsyncResult[GetReceivedSeasonRewardByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='getReceivedSeasonRewardByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetReceivedSeasonRewardByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_received_season_reward_by_user_id(
+        self,
+        request: GetReceivedSeasonRewardByUserIdRequest,
+    ) -> GetReceivedSeasonRewardByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._get_received_season_reward_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_received_season_reward_by_user_id_async(
+        self,
+        request: GetReceivedSeasonRewardByUserIdRequest,
+    ) -> GetReceivedSeasonRewardByUserIdResult:
+        async_result = []
+        self._get_received_season_reward_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _receive_season_reward(
+        self,
+        request: ReceiveSeasonRewardRequest,
+        callback: Callable[[AsyncResult[ReceiveSeasonRewardResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='receiveSeasonReward',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+        if request.config is not None:
+            body["config"] = [
+                item.to_dict()
+                for item in request.config
+            ]
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=ReceiveSeasonRewardResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def receive_season_reward(
+        self,
+        request: ReceiveSeasonRewardRequest,
+    ) -> ReceiveSeasonRewardResult:
+        async_result = []
+        with timeout(30):
+            self._receive_season_reward(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def receive_season_reward_async(
+        self,
+        request: ReceiveSeasonRewardRequest,
+    ) -> ReceiveSeasonRewardResult:
+        async_result = []
+        self._receive_season_reward(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _receive_season_reward_by_user_id(
+        self,
+        request: ReceiveSeasonRewardByUserIdRequest,
+        callback: Callable[[AsyncResult[ReceiveSeasonRewardByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='receiveSeasonRewardByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+        if request.config is not None:
+            body["config"] = [
+                item.to_dict()
+                for item in request.config
+            ]
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=ReceiveSeasonRewardByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def receive_season_reward_by_user_id(
+        self,
+        request: ReceiveSeasonRewardByUserIdRequest,
+    ) -> ReceiveSeasonRewardByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._receive_season_reward_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def receive_season_reward_by_user_id_async(
+        self,
+        request: ReceiveSeasonRewardByUserIdRequest,
+    ) -> ReceiveSeasonRewardByUserIdResult:
+        async_result = []
+        self._receive_season_reward_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _mark_season_reward_received_by_user_id(
+        self,
+        request: MarkSeasonRewardReceivedByUserIdRequest,
+        callback: Callable[[AsyncResult[MarkSeasonRewardReceivedByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='markSeasonRewardReceivedByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.season_name is not None:
+            body["seasonName"] = request.season_name
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=MarkSeasonRewardReceivedByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def mark_season_reward_received_by_user_id(
+        self,
+        request: MarkSeasonRewardReceivedByUserIdRequest,
+    ) -> MarkSeasonRewardReceivedByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._mark_season_reward_received_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def mark_season_reward_received_by_user_id_async(
+        self,
+        request: MarkSeasonRewardReceivedByUserIdRequest,
+    ) -> MarkSeasonRewardReceivedByUserIdResult:
+        async_result = []
+        self._mark_season_reward_received_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _mark_season_reward_received_by_stamp_task(
+        self,
+        request: MarkSeasonRewardReceivedByStampTaskRequest,
+        callback: Callable[[AsyncResult[MarkSeasonRewardReceivedByStampTaskResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="seasonRating",
+            component='receivedSeasonReward',
+            function='markSeasonRewardReceivedByStampTask',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_task is not None:
+            body["stampTask"] = request.stamp_task
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=MarkSeasonRewardReceivedByStampTaskResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def mark_season_reward_received_by_stamp_task(
+        self,
+        request: MarkSeasonRewardReceivedByStampTaskRequest,
+    ) -> MarkSeasonRewardReceivedByStampTaskResult:
+        async_result = []
+        with timeout(30):
+            self._mark_season_reward_received_by_stamp_task(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def mark_season_reward_received_by_stamp_task_async(
+        self,
+        request: MarkSeasonRewardReceivedByStampTaskRequest,
+    ) -> MarkSeasonRewardReceivedByStampTaskResult:
+        async_result = []
+        self._mark_season_reward_received_by_stamp_task(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result

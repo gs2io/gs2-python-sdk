@@ -19,6 +19,346 @@ from typing import *
 from gs2 import core
 
 
+class Config(core.Gs2Model):
+    key: str = None
+    value: str = None
+
+    def with_key(self, key: str) -> Config:
+        self.key = key
+        return self
+
+    def with_value(self, value: str) -> Config:
+        self.value = value
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[Config]:
+        if data is None:
+            return None
+        return Config()\
+            .with_key(data.get('key'))\
+            .with_value(data.get('value'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "key": self.key,
+            "value": self.value,
+        }
+
+
+class AcquireAction(core.Gs2Model):
+    action: str = None
+    request: str = None
+
+    def with_action(self, action: str) -> AcquireAction:
+        self.action = action
+        return self
+
+    def with_request(self, request: str) -> AcquireAction:
+        self.request = request
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AcquireAction]:
+        if data is None:
+            return None
+        return AcquireAction()\
+            .with_action(data.get('action'))\
+            .with_request(data.get('request'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "action": self.action,
+            "request": self.request,
+        }
+
+
+class ReceivedSeasonReward(core.Gs2Model):
+    received_season_reward_id: str = None
+    season_name: str = None
+    user_id: str = None
+    received_at: int = None
+    revision: int = None
+
+    def with_received_season_reward_id(self, received_season_reward_id: str) -> ReceivedSeasonReward:
+        self.received_season_reward_id = received_season_reward_id
+        return self
+
+    def with_season_name(self, season_name: str) -> ReceivedSeasonReward:
+        self.season_name = season_name
+        return self
+
+    def with_user_id(self, user_id: str) -> ReceivedSeasonReward:
+        self.user_id = user_id
+        return self
+
+    def with_received_at(self, received_at: int) -> ReceivedSeasonReward:
+        self.received_at = received_at
+        return self
+
+    def with_revision(self, revision: int) -> ReceivedSeasonReward:
+        self.revision = revision
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        user_id,
+        season_name,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:seasonRating:{namespaceName}:user:{userId}:reward:received:{seasonName}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            userId=user_id,
+            seasonName=season_name,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):reward:received:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):reward:received:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):reward:received:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_user_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):reward:received:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('user_id')
+
+    @classmethod
+    def get_season_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):reward:received:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('season_name')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ReceivedSeasonReward]:
+        if data is None:
+            return None
+        return ReceivedSeasonReward()\
+            .with_received_season_reward_id(data.get('receivedSeasonRewardId'))\
+            .with_season_name(data.get('seasonName'))\
+            .with_user_id(data.get('userId'))\
+            .with_received_at(data.get('receivedAt'))\
+            .with_revision(data.get('revision'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "receivedSeasonRewardId": self.received_season_reward_id,
+            "seasonName": self.season_name,
+            "userId": self.user_id,
+            "receivedAt": self.received_at,
+            "revision": self.revision,
+        }
+
+
+class Participation(core.Gs2Model):
+    participation_id: str = None
+    season_name: str = None
+    user_id: str = None
+    created_at: int = None
+    revision: int = None
+
+    def with_participation_id(self, participation_id: str) -> Participation:
+        self.participation_id = participation_id
+        return self
+
+    def with_season_name(self, season_name: str) -> Participation:
+        self.season_name = season_name
+        return self
+
+    def with_user_id(self, user_id: str) -> Participation:
+        self.user_id = user_id
+        return self
+
+    def with_created_at(self, created_at: int) -> Participation:
+        self.created_at = created_at
+        return self
+
+    def with_revision(self, revision: int) -> Participation:
+        self.revision = revision
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        user_id,
+        season_name,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:seasonRating:{namespaceName}:user:{userId}:participation:{seasonName}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            userId=user_id,
+            seasonName=season_name,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):participation:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):participation:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):participation:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_user_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):participation:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('user_id')
+
+    @classmethod
+    def get_season_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):seasonRating:(?P<namespaceName>.+):user:(?P<userId>.+):participation:(?P<seasonName>.+)', grn)
+        if match is None:
+            return None
+        return match.group('season_name')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[Participation]:
+        if data is None:
+            return None
+        return Participation()\
+            .with_participation_id(data.get('participationId'))\
+            .with_season_name(data.get('seasonName'))\
+            .with_user_id(data.get('userId'))\
+            .with_created_at(data.get('createdAt'))\
+            .with_revision(data.get('revision'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "participationId": self.participation_id,
+            "seasonName": self.season_name,
+            "userId": self.user_id,
+            "createdAt": self.created_at,
+            "revision": self.revision,
+        }
+
+
 class Vote(core.Gs2Model):
     vote_id: str = None
     season_name: str = None
@@ -724,6 +1064,7 @@ class TierModel(core.Gs2Model):
     entry_fee: int = None
     minimum_change_point: int = None
     maximum_change_point: int = None
+    reward_acquire_actions: List[AcquireAction] = None
 
     def with_metadata(self, metadata: str) -> TierModel:
         self.metadata = metadata
@@ -743,6 +1084,10 @@ class TierModel(core.Gs2Model):
 
     def with_maximum_change_point(self, maximum_change_point: int) -> TierModel:
         self.maximum_change_point = maximum_change_point
+        return self
+
+    def with_reward_acquire_actions(self, reward_acquire_actions: List[AcquireAction]) -> TierModel:
+        self.reward_acquire_actions = reward_acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -768,7 +1113,11 @@ class TierModel(core.Gs2Model):
             .with_raise_rank_bonus(data.get('raiseRankBonus'))\
             .with_entry_fee(data.get('entryFee'))\
             .with_minimum_change_point(data.get('minimumChangePoint'))\
-            .with_maximum_change_point(data.get('maximumChangePoint'))
+            .with_maximum_change_point(data.get('maximumChangePoint'))\
+            .with_reward_acquire_actions(None if data.get('rewardAcquireActions') is None else [
+                AcquireAction.from_dict(data.get('rewardAcquireActions')[i])
+                for i in range(len(data.get('rewardAcquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -777,6 +1126,10 @@ class TierModel(core.Gs2Model):
             "entryFee": self.entry_fee,
             "minimumChangePoint": self.minimum_change_point,
             "maximumChangePoint": self.maximum_change_point,
+            "rewardAcquireActions": None if self.reward_acquire_actions is None else [
+                self.reward_acquire_actions[i].to_dict() if self.reward_acquire_actions[i] else None
+                for i in range(len(self.reward_acquire_actions))
+            ],
         }
 
 
