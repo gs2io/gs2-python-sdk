@@ -74,6 +74,7 @@ class CreateNamespaceRequest(core.Gs2Request):
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    change_rating_notification: NotificationSetting = None
     log_setting: LogSetting = None
 
     def with_name(self, name: str) -> CreateNamespaceRequest:
@@ -90,6 +91,10 @@ class CreateNamespaceRequest(core.Gs2Request):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> CreateNamespaceRequest:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_change_rating_notification(self, change_rating_notification: NotificationSetting) -> CreateNamespaceRequest:
+        self.change_rating_notification = change_rating_notification
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> CreateNamespaceRequest:
@@ -119,6 +124,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_change_rating_notification(NotificationSetting.from_dict(data.get('changeRatingNotification')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -127,6 +133,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "changeRatingNotification": self.change_rating_notification.to_dict() if self.change_rating_notification else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -210,6 +217,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    change_rating_notification: NotificationSetting = None
     log_setting: LogSetting = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateNamespaceRequest:
@@ -226,6 +234,10 @@ class UpdateNamespaceRequest(core.Gs2Request):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> UpdateNamespaceRequest:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_change_rating_notification(self, change_rating_notification: NotificationSetting) -> UpdateNamespaceRequest:
+        self.change_rating_notification = change_rating_notification
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> UpdateNamespaceRequest:
@@ -255,6 +267,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_change_rating_notification(NotificationSetting.from_dict(data.get('changeRatingNotification')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -263,6 +276,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "changeRatingNotification": self.change_rating_notification.to_dict() if self.change_rating_notification else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 

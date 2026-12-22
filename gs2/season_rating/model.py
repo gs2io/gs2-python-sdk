@@ -802,6 +802,122 @@ class LogSetting(core.Gs2Model):
         }
 
 
+class MobileNotificationMessage(core.Gs2Model):
+    locale: str = None
+    title: str = None
+    message: str = None
+
+    def with_locale(self, locale: str) -> MobileNotificationMessage:
+        self.locale = locale
+        return self
+
+    def with_title(self, title: str) -> MobileNotificationMessage:
+        self.title = title
+        return self
+
+    def with_message(self, message: str) -> MobileNotificationMessage:
+        self.message = message
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[MobileNotificationMessage]:
+        if data is None:
+            return None
+        return MobileNotificationMessage()\
+            .with_locale(data.get('locale'))\
+            .with_title(data.get('title'))\
+            .with_message(data.get('message'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "locale": self.locale,
+            "title": self.title,
+            "message": self.message,
+        }
+
+
+class NotificationSetting(core.Gs2Model):
+    gateway_namespace_id: str = None
+    enable_transfer_mobile_notification: bool = None
+    sound: str = None
+    mobile_notification_messages: List[MobileNotificationMessage] = None
+    enable: str = None
+
+    def with_gateway_namespace_id(self, gateway_namespace_id: str) -> NotificationSetting:
+        self.gateway_namespace_id = gateway_namespace_id
+        return self
+
+    def with_enable_transfer_mobile_notification(self, enable_transfer_mobile_notification: bool) -> NotificationSetting:
+        self.enable_transfer_mobile_notification = enable_transfer_mobile_notification
+        return self
+
+    def with_sound(self, sound: str) -> NotificationSetting:
+        self.sound = sound
+        return self
+
+    def with_mobile_notification_messages(self, mobile_notification_messages: List[MobileNotificationMessage]) -> NotificationSetting:
+        self.mobile_notification_messages = mobile_notification_messages
+        return self
+
+    def with_enable(self, enable: str) -> NotificationSetting:
+        self.enable = enable
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[NotificationSetting]:
+        if data is None:
+            return None
+        return NotificationSetting()\
+            .with_gateway_namespace_id(data.get('gatewayNamespaceId'))\
+            .with_enable_transfer_mobile_notification(data.get('enableTransferMobileNotification'))\
+            .with_sound(data.get('sound'))\
+            .with_mobile_notification_messages(None if data.get('mobileNotificationMessages') is None else [
+                MobileNotificationMessage.from_dict(data.get('mobileNotificationMessages')[i])
+                for i in range(len(data.get('mobileNotificationMessages')))
+            ])\
+            .with_enable(data.get('enable'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "gatewayNamespaceId": self.gateway_namespace_id,
+            "enableTransferMobileNotification": self.enable_transfer_mobile_notification,
+            "sound": self.sound,
+            "mobileNotificationMessages": None if self.mobile_notification_messages is None else [
+                self.mobile_notification_messages[i].to_dict() if self.mobile_notification_messages[i] else None
+                for i in range(len(self.mobile_notification_messages))
+            ],
+            "enable": self.enable,
+        }
+
+
 class ScriptSetting(core.Gs2Model):
     trigger_script_id: str = None
     done_trigger_target_type: str = None
@@ -1537,6 +1653,7 @@ class Namespace(core.Gs2Model):
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    change_rating_notification: NotificationSetting = None
     log_setting: LogSetting = None
     created_at: int = None
     updated_at: int = None
@@ -1560,6 +1677,10 @@ class Namespace(core.Gs2Model):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> Namespace:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_change_rating_notification(self, change_rating_notification: NotificationSetting) -> Namespace:
+        self.change_rating_notification = change_rating_notification
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> Namespace:
@@ -1645,6 +1766,7 @@ class Namespace(core.Gs2Model):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_change_rating_notification(NotificationSetting.from_dict(data.get('changeRatingNotification')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -1657,6 +1779,7 @@ class Namespace(core.Gs2Model):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "changeRatingNotification": self.change_rating_notification.to_dict() if self.change_rating_notification else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,

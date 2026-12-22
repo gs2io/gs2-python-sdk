@@ -122,6 +122,8 @@ class Gs2SeasonRatingWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.change_rating_notification is not None:
+            body["changeRatingNotification"] = request.change_rating_notification.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -343,6 +345,8 @@ class Gs2SeasonRatingWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.change_rating_notification is not None:
+            body["changeRatingNotification"] = request.change_rating_notification.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
