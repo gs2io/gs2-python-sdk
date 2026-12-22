@@ -2065,6 +2065,85 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _acquire_campaign_reward_by_user_id(
+        self,
+        request: AcquireCampaignRewardByUserIdRequest,
+        callback: Callable[[AsyncResult[AcquireCampaignRewardByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="serialKey",
+            component='serialKey',
+            function='acquireCampaignRewardByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.code is not None:
+            body["code"] = request.code
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=AcquireCampaignRewardByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def acquire_campaign_reward_by_user_id(
+        self,
+        request: AcquireCampaignRewardByUserIdRequest,
+    ) -> AcquireCampaignRewardByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._acquire_campaign_reward_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def acquire_campaign_reward_by_user_id_async(
+        self,
+        request: AcquireCampaignRewardByUserIdRequest,
+    ) -> AcquireCampaignRewardByUserIdResult:
+        async_result = []
+        self._acquire_campaign_reward_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _invalidate_serial_key(
         self,
         request: InvalidateSerialKeyRequest,
@@ -2503,6 +2582,79 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _acquire_campaign_reward_by_stamp_sheet(
+        self,
+        request: AcquireCampaignRewardByStampSheetRequest,
+        callback: Callable[[AsyncResult[AcquireCampaignRewardByStampSheetResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="serialKey",
+            component='serialKey',
+            function='acquireCampaignRewardByStampSheet',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=AcquireCampaignRewardByStampSheetResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def acquire_campaign_reward_by_stamp_sheet(
+        self,
+        request: AcquireCampaignRewardByStampSheetRequest,
+    ) -> AcquireCampaignRewardByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._acquire_campaign_reward_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def acquire_campaign_reward_by_stamp_sheet_async(
+        self,
+        request: AcquireCampaignRewardByStampSheetRequest,
+    ) -> AcquireCampaignRewardByStampSheetResult:
+        async_result = []
+        self._acquire_campaign_reward_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_campaign_models(
         self,
         request: DescribeCampaignModelsRequest,
@@ -2751,6 +2903,11 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["metadata"] = request.metadata
         if request.enable_campaign_code is not None:
             body["enableCampaignCode"] = request.enable_campaign_code
+        if request.acquire_actions is not None:
+            body["acquireActions"] = [
+                item.to_dict()
+                for item in request.acquire_actions
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -2903,6 +3060,11 @@ class Gs2SerialKeyWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["metadata"] = request.metadata
         if request.enable_campaign_code is not None:
             body["enableCampaignCode"] = request.enable_campaign_code
+        if request.acquire_actions is not None:
+            body["acquireActions"] = [
+                item.to_dict()
+                for item in request.acquire_actions
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id

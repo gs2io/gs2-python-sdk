@@ -398,6 +398,7 @@ class CampaignModelMaster(core.Gs2Model):
     description: str = None
     metadata: str = None
     enable_campaign_code: bool = None
+    acquire_actions: List[AcquireAction] = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -420,6 +421,10 @@ class CampaignModelMaster(core.Gs2Model):
 
     def with_enable_campaign_code(self, enable_campaign_code: bool) -> CampaignModelMaster:
         self.enable_campaign_code = enable_campaign_code
+        return self
+
+    def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> CampaignModelMaster:
+        self.acquire_actions = acquire_actions
         return self
 
     def with_created_at(self, created_at: int) -> CampaignModelMaster:
@@ -513,6 +518,10 @@ class CampaignModelMaster(core.Gs2Model):
             .with_description(data.get('description'))\
             .with_metadata(data.get('metadata'))\
             .with_enable_campaign_code(data.get('enableCampaignCode'))\
+            .with_acquire_actions(None if data.get('acquireActions') is None else [
+                AcquireAction.from_dict(data.get('acquireActions')[i])
+                for i in range(len(data.get('acquireActions')))
+            ])\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -524,6 +533,10 @@ class CampaignModelMaster(core.Gs2Model):
             "description": self.description,
             "metadata": self.metadata,
             "enableCampaignCode": self.enable_campaign_code,
+            "acquireActions": None if self.acquire_actions is None else [
+                self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
+                for i in range(len(self.acquire_actions))
+            ],
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,
@@ -535,6 +548,7 @@ class CampaignModel(core.Gs2Model):
     name: str = None
     metadata: str = None
     enable_campaign_code: bool = None
+    acquire_actions: List[AcquireAction] = None
 
     def with_campaign_id(self, campaign_id: str) -> CampaignModel:
         self.campaign_id = campaign_id
@@ -550,6 +564,10 @@ class CampaignModel(core.Gs2Model):
 
     def with_enable_campaign_code(self, enable_campaign_code: bool) -> CampaignModel:
         self.enable_campaign_code = enable_campaign_code
+        return self
+
+    def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> CampaignModel:
+        self.acquire_actions = acquire_actions
         return self
 
     @classmethod
@@ -629,7 +647,11 @@ class CampaignModel(core.Gs2Model):
             .with_campaign_id(data.get('campaignId'))\
             .with_name(data.get('name'))\
             .with_metadata(data.get('metadata'))\
-            .with_enable_campaign_code(data.get('enableCampaignCode'))
+            .with_enable_campaign_code(data.get('enableCampaignCode'))\
+            .with_acquire_actions(None if data.get('acquireActions') is None else [
+                AcquireAction.from_dict(data.get('acquireActions')[i])
+                for i in range(len(data.get('acquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -637,6 +659,10 @@ class CampaignModel(core.Gs2Model):
             "name": self.name,
             "metadata": self.metadata,
             "enableCampaignCode": self.enable_campaign_code,
+            "acquireActions": None if self.acquire_actions is None else [
+                self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
+                for i in range(len(self.acquire_actions))
+            ],
         }
 
 

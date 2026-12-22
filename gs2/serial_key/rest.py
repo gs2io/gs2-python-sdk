@@ -2071,6 +2071,85 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _acquire_campaign_reward_by_user_id(
+        self,
+        request: AcquireCampaignRewardByUserIdRequest,
+        callback: Callable[[AsyncResult[AcquireCampaignRewardByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='serial-key',
+            region=self.session.region,
+        ) + "/{namespaceName}/user/{userId}/serialKey/campaign/reward/acquire".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.code is not None:
+            body["code"] = request.code
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=AcquireCampaignRewardByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def acquire_campaign_reward_by_user_id(
+        self,
+        request: AcquireCampaignRewardByUserIdRequest,
+    ) -> AcquireCampaignRewardByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._acquire_campaign_reward_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def acquire_campaign_reward_by_user_id_async(
+        self,
+        request: AcquireCampaignRewardByUserIdRequest,
+    ) -> AcquireCampaignRewardByUserIdResult:
+        async_result = []
+        self._acquire_campaign_reward_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _invalidate_serial_key(
         self,
         request: InvalidateSerialKeyRequest,
@@ -2513,6 +2592,80 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _acquire_campaign_reward_by_stamp_sheet(
+        self,
+        request: AcquireCampaignRewardByStampSheetRequest,
+        callback: Callable[[AsyncResult[AcquireCampaignRewardByStampSheetResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='serial-key',
+            region=self.session.region,
+        ) + "/stamp/serialKey/campaign/reward/acquire"
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.stamp_sheet is not None:
+            body["stampSheet"] = request.stamp_sheet
+        if request.key_id is not None:
+            body["keyId"] = request.key_id
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=AcquireCampaignRewardByStampSheetResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def acquire_campaign_reward_by_stamp_sheet(
+        self,
+        request: AcquireCampaignRewardByStampSheetRequest,
+    ) -> AcquireCampaignRewardByStampSheetResult:
+        async_result = []
+        with timeout(30):
+            self._acquire_campaign_reward_by_stamp_sheet(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def acquire_campaign_reward_by_stamp_sheet_async(
+        self,
+        request: AcquireCampaignRewardByStampSheetRequest,
+    ) -> AcquireCampaignRewardByStampSheetResult:
+        async_result = []
+        self._acquire_campaign_reward_by_stamp_sheet(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_campaign_models(
         self,
         request: DescribeCampaignModelsRequest,
@@ -2762,6 +2915,11 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
             body["metadata"] = request.metadata
         if request.enable_campaign_code is not None:
             body["enableCampaignCode"] = request.enable_campaign_code
+        if request.acquire_actions is not None:
+            body["acquireActions"] = [
+                item.to_dict()
+                for item in request.acquire_actions
+            ]
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -2914,6 +3072,11 @@ class Gs2SerialKeyRestClient(rest.AbstractGs2RestClient):
             body["metadata"] = request.metadata
         if request.enable_campaign_code is not None:
             body["enableCampaignCode"] = request.enable_campaign_code
+        if request.acquire_actions is not None:
+            body["acquireActions"] = [
+                item.to_dict()
+                for item in request.acquire_actions
+            ]
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

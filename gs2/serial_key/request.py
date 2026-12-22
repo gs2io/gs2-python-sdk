@@ -1406,6 +1406,68 @@ class RevertUseByUserIdRequest(core.Gs2Request):
         }
 
 
+class AcquireCampaignRewardByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    code: str = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> AcquireCampaignRewardByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> AcquireCampaignRewardByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_code(self, code: str) -> AcquireCampaignRewardByUserIdRequest:
+        self.code = code
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> AcquireCampaignRewardByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> AcquireCampaignRewardByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AcquireCampaignRewardByUserIdRequest]:
+        if data is None:
+            return None
+        return AcquireCampaignRewardByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_code(data.get('code'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "code": self.code,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
 class InvalidateSerialKeyRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -1664,6 +1726,49 @@ class IssueOnceByStampSheetRequest(core.Gs2Request):
         }
 
 
+class AcquireCampaignRewardByStampSheetRequest(core.Gs2Request):
+
+    context_stack: str = None
+    stamp_sheet: str = None
+    key_id: str = None
+
+    def with_stamp_sheet(self, stamp_sheet: str) -> AcquireCampaignRewardByStampSheetRequest:
+        self.stamp_sheet = stamp_sheet
+        return self
+
+    def with_key_id(self, key_id: str) -> AcquireCampaignRewardByStampSheetRequest:
+        self.key_id = key_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AcquireCampaignRewardByStampSheetRequest]:
+        if data is None:
+            return None
+        return AcquireCampaignRewardByStampSheetRequest()\
+            .with_stamp_sheet(data.get('stampSheet'))\
+            .with_key_id(data.get('keyId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "stampSheet": self.stamp_sheet,
+            "keyId": self.key_id,
+        }
+
+
 class DescribeCampaignModelsRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -1808,6 +1913,7 @@ class CreateCampaignModelMasterRequest(core.Gs2Request):
     description: str = None
     metadata: str = None
     enable_campaign_code: bool = None
+    acquire_actions: List[AcquireAction] = None
 
     def with_namespace_name(self, namespace_name: str) -> CreateCampaignModelMasterRequest:
         self.namespace_name = namespace_name
@@ -1827,6 +1933,10 @@ class CreateCampaignModelMasterRequest(core.Gs2Request):
 
     def with_enable_campaign_code(self, enable_campaign_code: bool) -> CreateCampaignModelMasterRequest:
         self.enable_campaign_code = enable_campaign_code
+        return self
+
+    def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> CreateCampaignModelMasterRequest:
+        self.acquire_actions = acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1852,7 +1962,11 @@ class CreateCampaignModelMasterRequest(core.Gs2Request):
             .with_name(data.get('name'))\
             .with_description(data.get('description'))\
             .with_metadata(data.get('metadata'))\
-            .with_enable_campaign_code(data.get('enableCampaignCode'))
+            .with_enable_campaign_code(data.get('enableCampaignCode'))\
+            .with_acquire_actions(None if data.get('acquireActions') is None else [
+                AcquireAction.from_dict(data.get('acquireActions')[i])
+                for i in range(len(data.get('acquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1861,6 +1975,10 @@ class CreateCampaignModelMasterRequest(core.Gs2Request):
             "description": self.description,
             "metadata": self.metadata,
             "enableCampaignCode": self.enable_campaign_code,
+            "acquireActions": None if self.acquire_actions is None else [
+                self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
+                for i in range(len(self.acquire_actions))
+            ],
         }
 
 
@@ -1915,6 +2033,7 @@ class UpdateCampaignModelMasterRequest(core.Gs2Request):
     description: str = None
     metadata: str = None
     enable_campaign_code: bool = None
+    acquire_actions: List[AcquireAction] = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateCampaignModelMasterRequest:
         self.namespace_name = namespace_name
@@ -1934,6 +2053,10 @@ class UpdateCampaignModelMasterRequest(core.Gs2Request):
 
     def with_enable_campaign_code(self, enable_campaign_code: bool) -> UpdateCampaignModelMasterRequest:
         self.enable_campaign_code = enable_campaign_code
+        return self
+
+    def with_acquire_actions(self, acquire_actions: List[AcquireAction]) -> UpdateCampaignModelMasterRequest:
+        self.acquire_actions = acquire_actions
         return self
 
     def get(self, key, default=None):
@@ -1959,7 +2082,11 @@ class UpdateCampaignModelMasterRequest(core.Gs2Request):
             .with_campaign_model_name(data.get('campaignModelName'))\
             .with_description(data.get('description'))\
             .with_metadata(data.get('metadata'))\
-            .with_enable_campaign_code(data.get('enableCampaignCode'))
+            .with_enable_campaign_code(data.get('enableCampaignCode'))\
+            .with_acquire_actions(None if data.get('acquireActions') is None else [
+                AcquireAction.from_dict(data.get('acquireActions')[i])
+                for i in range(len(data.get('acquireActions')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1968,6 +2095,10 @@ class UpdateCampaignModelMasterRequest(core.Gs2Request):
             "description": self.description,
             "metadata": self.metadata,
             "enableCampaignCode": self.enable_campaign_code,
+            "acquireActions": None if self.acquire_actions is None else [
+                self.acquire_actions[i].to_dict() if self.acquire_actions[i] else None
+                for i in range(len(self.acquire_actions))
+            ],
         }
 
 
