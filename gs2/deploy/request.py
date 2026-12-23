@@ -104,6 +104,7 @@ class CreateStackRequest(core.Gs2Request):
     mode: str = None
     template: str = None
     upload_token: str = None
+    parameters: List[StackParameter] = None
 
     def with_name(self, name: str) -> CreateStackRequest:
         self.name = name
@@ -123,6 +124,10 @@ class CreateStackRequest(core.Gs2Request):
 
     def with_upload_token(self, upload_token: str) -> CreateStackRequest:
         self.upload_token = upload_token
+        return self
+
+    def with_parameters(self, parameters: List[StackParameter]) -> CreateStackRequest:
+        self.parameters = parameters
         return self
 
     def get(self, key, default=None):
@@ -148,7 +153,11 @@ class CreateStackRequest(core.Gs2Request):
             .with_description(data.get('description'))\
             .with_mode(data.get('mode'))\
             .with_template(data.get('template'))\
-            .with_upload_token(data.get('uploadToken'))
+            .with_upload_token(data.get('uploadToken'))\
+            .with_parameters(None if data.get('parameters') is None else [
+                StackParameter.from_dict(data.get('parameters')[i])
+                for i in range(len(data.get('parameters')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -157,6 +166,10 @@ class CreateStackRequest(core.Gs2Request):
             "mode": self.mode,
             "template": self.template,
             "uploadToken": self.upload_token,
+            "parameters": None if self.parameters is None else [
+                self.parameters[i].to_dict() if self.parameters[i] else None
+                for i in range(len(self.parameters))
+            ],
         }
 
 
@@ -166,6 +179,7 @@ class CreateStackFromGitHubRequest(core.Gs2Request):
     name: str = None
     description: str = None
     checkout_setting: GitHubCheckoutSetting = None
+    parameters: List[StackParameter] = None
 
     def with_name(self, name: str) -> CreateStackFromGitHubRequest:
         self.name = name
@@ -177,6 +191,10 @@ class CreateStackFromGitHubRequest(core.Gs2Request):
 
     def with_checkout_setting(self, checkout_setting: GitHubCheckoutSetting) -> CreateStackFromGitHubRequest:
         self.checkout_setting = checkout_setting
+        return self
+
+    def with_parameters(self, parameters: List[StackParameter]) -> CreateStackFromGitHubRequest:
+        self.parameters = parameters
         return self
 
     def get(self, key, default=None):
@@ -200,13 +218,21 @@ class CreateStackFromGitHubRequest(core.Gs2Request):
         return CreateStackFromGitHubRequest()\
             .with_name(data.get('name'))\
             .with_description(data.get('description'))\
-            .with_checkout_setting(GitHubCheckoutSetting.from_dict(data.get('checkoutSetting')))
+            .with_checkout_setting(GitHubCheckoutSetting.from_dict(data.get('checkoutSetting')))\
+            .with_parameters(None if data.get('parameters') is None else [
+                StackParameter.from_dict(data.get('parameters')[i])
+                for i in range(len(data.get('parameters')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "name": self.name,
             "description": self.description,
             "checkoutSetting": self.checkout_setting.to_dict() if self.checkout_setting else None,
+            "parameters": None if self.parameters is None else [
+                self.parameters[i].to_dict() if self.parameters[i] else None
+                for i in range(len(self.parameters))
+            ],
         }
 
 
@@ -405,6 +431,7 @@ class UpdateStackRequest(core.Gs2Request):
     mode: str = None
     template: str = None
     upload_token: str = None
+    parameters: List[StackParameter] = None
 
     def with_stack_name(self, stack_name: str) -> UpdateStackRequest:
         self.stack_name = stack_name
@@ -424,6 +451,10 @@ class UpdateStackRequest(core.Gs2Request):
 
     def with_upload_token(self, upload_token: str) -> UpdateStackRequest:
         self.upload_token = upload_token
+        return self
+
+    def with_parameters(self, parameters: List[StackParameter]) -> UpdateStackRequest:
+        self.parameters = parameters
         return self
 
     def get(self, key, default=None):
@@ -449,7 +480,11 @@ class UpdateStackRequest(core.Gs2Request):
             .with_description(data.get('description'))\
             .with_mode(data.get('mode'))\
             .with_template(data.get('template'))\
-            .with_upload_token(data.get('uploadToken'))
+            .with_upload_token(data.get('uploadToken'))\
+            .with_parameters(None if data.get('parameters') is None else [
+                StackParameter.from_dict(data.get('parameters')[i])
+                for i in range(len(data.get('parameters')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -458,6 +493,10 @@ class UpdateStackRequest(core.Gs2Request):
             "mode": self.mode,
             "template": self.template,
             "uploadToken": self.upload_token,
+            "parameters": None if self.parameters is None else [
+                self.parameters[i].to_dict() if self.parameters[i] else None
+                for i in range(len(self.parameters))
+            ],
         }
 
 
@@ -504,6 +543,7 @@ class ChangeSetRequest(core.Gs2Request):
     mode: str = None
     template: str = None
     upload_token: str = None
+    parameters: List[StackParameter] = None
 
     def with_stack_name(self, stack_name: str) -> ChangeSetRequest:
         self.stack_name = stack_name
@@ -519,6 +559,10 @@ class ChangeSetRequest(core.Gs2Request):
 
     def with_upload_token(self, upload_token: str) -> ChangeSetRequest:
         self.upload_token = upload_token
+        return self
+
+    def with_parameters(self, parameters: List[StackParameter]) -> ChangeSetRequest:
+        self.parameters = parameters
         return self
 
     def get(self, key, default=None):
@@ -543,7 +587,11 @@ class ChangeSetRequest(core.Gs2Request):
             .with_stack_name(data.get('stackName'))\
             .with_mode(data.get('mode'))\
             .with_template(data.get('template'))\
-            .with_upload_token(data.get('uploadToken'))
+            .with_upload_token(data.get('uploadToken'))\
+            .with_parameters(None if data.get('parameters') is None else [
+                StackParameter.from_dict(data.get('parameters')[i])
+                for i in range(len(data.get('parameters')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -551,6 +599,10 @@ class ChangeSetRequest(core.Gs2Request):
             "mode": self.mode,
             "template": self.template,
             "uploadToken": self.upload_token,
+            "parameters": None if self.parameters is None else [
+                self.parameters[i].to_dict() if self.parameters[i] else None
+                for i in range(len(self.parameters))
+            ],
         }
 
 
@@ -560,6 +612,7 @@ class UpdateStackFromGitHubRequest(core.Gs2Request):
     stack_name: str = None
     description: str = None
     checkout_setting: GitHubCheckoutSetting = None
+    parameters: List[StackParameter] = None
 
     def with_stack_name(self, stack_name: str) -> UpdateStackFromGitHubRequest:
         self.stack_name = stack_name
@@ -571,6 +624,10 @@ class UpdateStackFromGitHubRequest(core.Gs2Request):
 
     def with_checkout_setting(self, checkout_setting: GitHubCheckoutSetting) -> UpdateStackFromGitHubRequest:
         self.checkout_setting = checkout_setting
+        return self
+
+    def with_parameters(self, parameters: List[StackParameter]) -> UpdateStackFromGitHubRequest:
+        self.parameters = parameters
         return self
 
     def get(self, key, default=None):
@@ -594,13 +651,21 @@ class UpdateStackFromGitHubRequest(core.Gs2Request):
         return UpdateStackFromGitHubRequest()\
             .with_stack_name(data.get('stackName'))\
             .with_description(data.get('description'))\
-            .with_checkout_setting(GitHubCheckoutSetting.from_dict(data.get('checkoutSetting')))
+            .with_checkout_setting(GitHubCheckoutSetting.from_dict(data.get('checkoutSetting')))\
+            .with_parameters(None if data.get('parameters') is None else [
+                StackParameter.from_dict(data.get('parameters')[i])
+                for i in range(len(data.get('parameters')))
+            ])
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "stackName": self.stack_name,
             "description": self.description,
             "checkoutSetting": self.checkout_setting.to_dict() if self.checkout_setting else None,
+            "parameters": None if self.parameters is None else [
+                self.parameters[i].to_dict() if self.parameters[i] else None
+                for i in range(len(self.parameters))
+            ],
         }
 
 

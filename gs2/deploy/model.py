@@ -19,6 +19,54 @@ from typing import *
 from gs2 import core
 
 
+class StackParameter(core.Gs2Model):
+    name: str = None
+    value: str = None
+    use_previous_value: bool = None
+
+    def with_name(self, name: str) -> StackParameter:
+        self.name = name
+        return self
+
+    def with_value(self, value: str) -> StackParameter:
+        self.value = value
+        return self
+
+    def with_use_previous_value(self, use_previous_value: bool) -> StackParameter:
+        self.use_previous_value = use_previous_value
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[StackParameter]:
+        if data is None:
+            return None
+        return StackParameter()\
+            .with_name(data.get('name'))\
+            .with_value(data.get('value'))\
+            .with_use_previous_value(data.get('usePreviousValue'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "value": self.value,
+            "usePreviousValue": self.use_previous_value,
+        }
+
+
 class GitHubCheckoutSetting(core.Gs2Model):
     api_key_id: str = None
     repository_name: str = None

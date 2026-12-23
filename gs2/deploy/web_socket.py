@@ -193,6 +193,11 @@ class Gs2DeployWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["template"] = request.template
         if request.upload_token is not None:
             body["uploadToken"] = request.upload_token
+        if request.parameters is not None:
+            body["parameters"] = [
+                item.to_dict()
+                for item in request.parameters
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -268,6 +273,11 @@ class Gs2DeployWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["description"] = request.description
         if request.checkout_setting is not None:
             body["checkoutSetting"] = request.checkout_setting.to_dict()
+        if request.parameters is not None:
+            body["parameters"] = [
+                item.to_dict()
+                for item in request.parameters
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -704,6 +714,11 @@ class Gs2DeployWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["template"] = request.template
         if request.upload_token is not None:
             body["uploadToken"] = request.upload_token
+        if request.parameters is not None:
+            body["parameters"] = [
+                item.to_dict()
+                for item in request.parameters
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -852,6 +867,11 @@ class Gs2DeployWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["template"] = request.template
         if request.upload_token is not None:
             body["uploadToken"] = request.upload_token
+        if request.parameters is not None:
+            body["parameters"] = [
+                item.to_dict()
+                for item in request.parameters
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -927,6 +947,11 @@ class Gs2DeployWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["description"] = request.description
         if request.checkout_setting is not None:
             body["checkoutSetting"] = request.checkout_setting.to_dict()
+        if request.parameters is not None:
+            body["parameters"] = [
+                item.to_dict()
+                for item in request.parameters
+            ]
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id

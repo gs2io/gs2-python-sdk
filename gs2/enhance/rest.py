@@ -3469,6 +3469,8 @@ class Gs2EnhanceRestClient(rest.AbstractGs2RestClient):
         query_strings = {
             'contextStack': request.context_stack,
         }
+        if request.progress_name is not None:
+            query_strings["progressName"] = request.progress_name
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

@@ -2678,6 +2678,7 @@ class DeleteProgressByUserIdRequest(core.Gs2Request):
     context_stack: str = None
     namespace_name: str = None
     user_id: str = None
+    progress_name: str = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2687,6 +2688,10 @@ class DeleteProgressByUserIdRequest(core.Gs2Request):
 
     def with_user_id(self, user_id: str) -> DeleteProgressByUserIdRequest:
         self.user_id = user_id
+        return self
+
+    def with_progress_name(self, progress_name: str) -> DeleteProgressByUserIdRequest:
+        self.progress_name = progress_name
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> DeleteProgressByUserIdRequest:
@@ -2718,12 +2723,14 @@ class DeleteProgressByUserIdRequest(core.Gs2Request):
         return DeleteProgressByUserIdRequest()\
             .with_namespace_name(data.get('namespaceName'))\
             .with_user_id(data.get('userId'))\
+            .with_progress_name(data.get('progressName'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "namespaceName": self.namespace_name,
             "userId": self.user_id,
+            "progressName": self.progress_name,
             "timeOffsetToken": self.time_offset_token,
         }
 
