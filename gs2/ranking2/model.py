@@ -211,6 +211,61 @@ class LogSetting(core.Gs2Model):
         }
 
 
+class ScriptSetting(core.Gs2Model):
+    trigger_script_id: str = None
+    done_trigger_target_type: str = None
+    done_trigger_script_id: str = None
+    done_trigger_queue_namespace_id: str = None
+
+    def with_trigger_script_id(self, trigger_script_id: str) -> ScriptSetting:
+        self.trigger_script_id = trigger_script_id
+        return self
+
+    def with_done_trigger_target_type(self, done_trigger_target_type: str) -> ScriptSetting:
+        self.done_trigger_target_type = done_trigger_target_type
+        return self
+
+    def with_done_trigger_script_id(self, done_trigger_script_id: str) -> ScriptSetting:
+        self.done_trigger_script_id = done_trigger_script_id
+        return self
+
+    def with_done_trigger_queue_namespace_id(self, done_trigger_queue_namespace_id: str) -> ScriptSetting:
+        self.done_trigger_queue_namespace_id = done_trigger_queue_namespace_id
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ScriptSetting]:
+        if data is None:
+            return None
+        return ScriptSetting()\
+            .with_trigger_script_id(data.get('triggerScriptId'))\
+            .with_done_trigger_target_type(data.get('doneTriggerTargetType'))\
+            .with_done_trigger_script_id(data.get('doneTriggerScriptId'))\
+            .with_done_trigger_queue_namespace_id(data.get('doneTriggerQueueNamespaceId'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "triggerScriptId": self.trigger_script_id,
+            "doneTriggerTargetType": self.done_trigger_target_type,
+            "doneTriggerScriptId": self.done_trigger_script_id,
+            "doneTriggerQueueNamespaceId": self.done_trigger_queue_namespace_id,
+        }
+
+
 class TransactionSettingV2(core.Gs2Model):
     distributor_namespace_id: str = None
     enable_parallel_execution: bool = None
@@ -3187,12 +3242,56 @@ class GlobalRankingModel(core.Gs2Model):
         }
 
 
+class IgnoreUser(core.Gs2Model):
+    user_id: str = None
+    created_at: int = None
+
+    def with_user_id(self, user_id: str) -> IgnoreUser:
+        self.user_id = user_id
+        return self
+
+    def with_created_at(self, created_at: int) -> IgnoreUser:
+        self.created_at = created_at
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[IgnoreUser]:
+        if data is None:
+            return None
+        return IgnoreUser()\
+            .with_user_id(data.get('userId'))\
+            .with_created_at(data.get('createdAt'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "userId": self.user_id,
+            "createdAt": self.created_at,
+        }
+
+
 class Namespace(core.Gs2Model):
     namespace_id: str = None
     name: str = None
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    put_global_ranking_score_script: ScriptSetting = None
+    put_cluster_ranking_score_script: ScriptSetting = None
+    put_subscribe_ranking_score_script: ScriptSetting = None
     log_setting: LogSetting = None
     created_at: int = None
     updated_at: int = None
@@ -3216,6 +3315,18 @@ class Namespace(core.Gs2Model):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> Namespace:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_put_global_ranking_score_script(self, put_global_ranking_score_script: ScriptSetting) -> Namespace:
+        self.put_global_ranking_score_script = put_global_ranking_score_script
+        return self
+
+    def with_put_cluster_ranking_score_script(self, put_cluster_ranking_score_script: ScriptSetting) -> Namespace:
+        self.put_cluster_ranking_score_script = put_cluster_ranking_score_script
+        return self
+
+    def with_put_subscribe_ranking_score_script(self, put_subscribe_ranking_score_script: ScriptSetting) -> Namespace:
+        self.put_subscribe_ranking_score_script = put_subscribe_ranking_score_script
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> Namespace:
@@ -3301,6 +3412,9 @@ class Namespace(core.Gs2Model):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_put_global_ranking_score_script(ScriptSetting.from_dict(data.get('putGlobalRankingScoreScript')))\
+            .with_put_cluster_ranking_score_script(ScriptSetting.from_dict(data.get('putClusterRankingScoreScript')))\
+            .with_put_subscribe_ranking_score_script(ScriptSetting.from_dict(data.get('putSubscribeRankingScoreScript')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -3313,6 +3427,9 @@ class Namespace(core.Gs2Model):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "putGlobalRankingScoreScript": self.put_global_ranking_score_script.to_dict() if self.put_global_ranking_score_script else None,
+            "putClusterRankingScoreScript": self.put_cluster_ranking_score_script.to_dict() if self.put_cluster_ranking_score_script else None,
+            "putSubscribeRankingScoreScript": self.put_subscribe_ranking_score_script.to_dict() if self.put_subscribe_ranking_score_script else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,

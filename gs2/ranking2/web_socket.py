@@ -122,6 +122,12 @@ class Gs2Ranking2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.put_global_ranking_score_script is not None:
+            body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+        if request.put_cluster_ranking_score_script is not None:
+            body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+        if request.put_subscribe_ranking_score_script is not None:
+            body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -343,6 +349,12 @@ class Gs2Ranking2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.put_global_ranking_score_script is not None:
+            body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+        if request.put_cluster_ranking_score_script is not None:
+            body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+        if request.put_subscribe_ranking_score_script is not None:
+            body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -1039,6 +1051,306 @@ class Gs2Ranking2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> CheckImportUserDataByUserIdResult:
         async_result = []
         self._check_import_user_data_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_ignore_users(
+        self,
+        request: DescribeIgnoreUsersRequest,
+        callback: Callable[[AsyncResult[DescribeIgnoreUsersResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='ignoreUser',
+            function='describeIgnoreUsers',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeIgnoreUsersResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_ignore_users(
+        self,
+        request: DescribeIgnoreUsersRequest,
+    ) -> DescribeIgnoreUsersResult:
+        async_result = []
+        with timeout(30):
+            self._describe_ignore_users(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_ignore_users_async(
+        self,
+        request: DescribeIgnoreUsersRequest,
+    ) -> DescribeIgnoreUsersResult:
+        async_result = []
+        self._describe_ignore_users(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_ignore_user(
+        self,
+        request: GetIgnoreUserRequest,
+        callback: Callable[[AsyncResult[GetIgnoreUserResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='ignoreUser',
+            function='getIgnoreUser',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetIgnoreUserResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_ignore_user(
+        self,
+        request: GetIgnoreUserRequest,
+    ) -> GetIgnoreUserResult:
+        async_result = []
+        with timeout(30):
+            self._get_ignore_user(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_ignore_user_async(
+        self,
+        request: GetIgnoreUserRequest,
+    ) -> GetIgnoreUserResult:
+        async_result = []
+        self._get_ignore_user(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _add_ignore_user(
+        self,
+        request: AddIgnoreUserRequest,
+        callback: Callable[[AsyncResult[AddIgnoreUserResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='ignoreUser',
+            function='addIgnoreUser',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=AddIgnoreUserResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def add_ignore_user(
+        self,
+        request: AddIgnoreUserRequest,
+    ) -> AddIgnoreUserResult:
+        async_result = []
+        with timeout(30):
+            self._add_ignore_user(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def add_ignore_user_async(
+        self,
+        request: AddIgnoreUserRequest,
+    ) -> AddIgnoreUserResult:
+        async_result = []
+        self._add_ignore_user(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_ignore_user(
+        self,
+        request: DeleteIgnoreUserRequest,
+        callback: Callable[[AsyncResult[DeleteIgnoreUserResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='ignoreUser',
+            function='deleteIgnoreUser',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DeleteIgnoreUserResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def delete_ignore_user(
+        self,
+        request: DeleteIgnoreUserRequest,
+    ) -> DeleteIgnoreUserResult:
+        async_result = []
+        with timeout(30):
+            self._delete_ignore_user(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_ignore_user_async(
+        self,
+        request: DeleteIgnoreUserRequest,
+    ) -> DeleteIgnoreUserResult:
+        async_result = []
+        self._delete_ignore_user(
             request,
             lambda result: async_result.append(result),
         )

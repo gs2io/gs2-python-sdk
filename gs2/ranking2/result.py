@@ -486,6 +486,155 @@ class CheckImportUserDataByUserIdResult(core.Gs2Result):
         }
 
 
+class DescribeIgnoreUsersResult(core.Gs2Result):
+    items: List[IgnoreUser] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[IgnoreUser]) -> DescribeIgnoreUsersResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribeIgnoreUsersResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeIgnoreUsersResult]:
+        if data is None:
+            return None
+        return DescribeIgnoreUsersResult()\
+            .with_items(None if data.get('items') is None else [
+                IgnoreUser.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class GetIgnoreUserResult(core.Gs2Result):
+    item: IgnoreUser = None
+
+    def with_item(self, item: IgnoreUser) -> GetIgnoreUserResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetIgnoreUserResult]:
+        if data is None:
+            return None
+        return GetIgnoreUserResult()\
+            .with_item(IgnoreUser.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class AddIgnoreUserResult(core.Gs2Result):
+    item: IgnoreUser = None
+
+    def with_item(self, item: IgnoreUser) -> AddIgnoreUserResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddIgnoreUserResult]:
+        if data is None:
+            return None
+        return AddIgnoreUserResult()\
+            .with_item(IgnoreUser.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class DeleteIgnoreUserResult(core.Gs2Result):
+    item: IgnoreUser = None
+
+    def with_item(self, item: IgnoreUser) -> DeleteIgnoreUserResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteIgnoreUserResult]:
+        if data is None:
+            return None
+        return DeleteIgnoreUserResult()\
+            .with_item(IgnoreUser.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DescribeGlobalRankingModelsResult(core.Gs2Result):
     items: List[GlobalRankingModel] = None
 

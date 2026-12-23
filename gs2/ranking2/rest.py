@@ -121,6 +121,12 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.put_global_ranking_score_script is not None:
+            body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+        if request.put_cluster_ranking_score_script is not None:
+            body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+        if request.put_subscribe_ranking_score_script is not None:
+            body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -345,6 +351,12 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
             body["transactionSetting"] = request.transaction_setting.to_dict()
         if request.transaction_setting_v2 is not None:
             body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+        if request.put_global_ranking_score_script is not None:
+            body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+        if request.put_cluster_ranking_score_script is not None:
+            body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+        if request.put_subscribe_ranking_score_script is not None:
+            body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -1050,6 +1062,307 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
     ) -> CheckImportUserDataByUserIdResult:
         async_result = []
         self._check_import_user_data_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_ignore_users(
+        self,
+        request: DescribeIgnoreUsersRequest,
+        callback: Callable[[AsyncResult[DescribeIgnoreUsersResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='ranking2',
+            region=self.session.region,
+        ) + "/{namespaceName}/ignore/user".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeIgnoreUsersResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_ignore_users(
+        self,
+        request: DescribeIgnoreUsersRequest,
+    ) -> DescribeIgnoreUsersResult:
+        async_result = []
+        with timeout(30):
+            self._describe_ignore_users(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_ignore_users_async(
+        self,
+        request: DescribeIgnoreUsersRequest,
+    ) -> DescribeIgnoreUsersResult:
+        async_result = []
+        self._describe_ignore_users(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_ignore_user(
+        self,
+        request: GetIgnoreUserRequest,
+        callback: Callable[[AsyncResult[GetIgnoreUserResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='ranking2',
+            region=self.session.region,
+        ) + "/{namespaceName}/ignore/user/{userId}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetIgnoreUserResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_ignore_user(
+        self,
+        request: GetIgnoreUserRequest,
+    ) -> GetIgnoreUserResult:
+        async_result = []
+        with timeout(30):
+            self._get_ignore_user(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_ignore_user_async(
+        self,
+        request: GetIgnoreUserRequest,
+    ) -> GetIgnoreUserResult:
+        async_result = []
+        self._get_ignore_user(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _add_ignore_user(
+        self,
+        request: AddIgnoreUserRequest,
+        callback: Callable[[AsyncResult[AddIgnoreUserResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='ranking2',
+            region=self.session.region,
+        ) + "/{namespaceName}/ignore/user/{userId}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='PUT',
+            result_type=AddIgnoreUserResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def add_ignore_user(
+        self,
+        request: AddIgnoreUserRequest,
+    ) -> AddIgnoreUserResult:
+        async_result = []
+        with timeout(30):
+            self._add_ignore_user(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def add_ignore_user_async(
+        self,
+        request: AddIgnoreUserRequest,
+    ) -> AddIgnoreUserResult:
+        async_result = []
+        self._add_ignore_user(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _delete_ignore_user(
+        self,
+        request: DeleteIgnoreUserRequest,
+        callback: Callable[[AsyncResult[DeleteIgnoreUserResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='ranking2',
+            region=self.session.region,
+        ) + "/{namespaceName}/ignore/user/{userId}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='DELETE',
+            result_type=DeleteIgnoreUserResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def delete_ignore_user(
+        self,
+        request: DeleteIgnoreUserRequest,
+    ) -> DeleteIgnoreUserResult:
+        async_result = []
+        with timeout(30):
+            self._delete_ignore_user(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def delete_ignore_user_async(
+        self,
+        request: DeleteIgnoreUserRequest,
+    ) -> DeleteIgnoreUserResult:
+        async_result = []
+        self._delete_ignore_user(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,
@@ -2195,7 +2508,7 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
         url = Gs2Constant.ENDPOINT_HOST.format(
             service='ranking2',
             region=self.session.region,
-        ) + "/{namespaceName}/user/{userId}/score/global/{rankingName}/verify/{verifyType}".format(
+        ) + "/{namespaceName}/user/me/score/global/{rankingName}/verify/{verifyType}".format(
             namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
             rankingName=request.ranking_name if request.ranking_name is not None and request.ranking_name != '' else 'null',
             verifyType=request.verify_type if request.verify_type is not None and request.verify_type != '' else 'null',
@@ -4768,7 +5081,7 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
         url = Gs2Constant.ENDPOINT_HOST.format(
             service='ranking2',
             region=self.session.region,
-        ) + "/{namespaceName}/user/{userId}/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}".format(
+        ) + "/{namespaceName}/user/me/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}".format(
             namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
             rankingName=request.ranking_name if request.ranking_name is not None and request.ranking_name != '' else 'null',
             clusterName=request.cluster_name if request.cluster_name is not None and request.cluster_name != '' else 'null',
@@ -7645,7 +7958,7 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
         url = Gs2Constant.ENDPOINT_HOST.format(
             service='ranking2',
             region=self.session.region,
-        ) + "/{namespaceName}/user/{userId}/score/subscribe/{rankingName}/verify/{verifyType}".format(
+        ) + "/{namespaceName}/user/me/score/subscribe/{rankingName}/verify/{verifyType}".format(
             namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
             rankingName=request.ranking_name if request.ranking_name is not None and request.ranking_name != '' else 'null',
             verifyType=request.verify_type if request.verify_type is not None and request.verify_type != '' else 'null',

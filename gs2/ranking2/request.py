@@ -74,6 +74,9 @@ class CreateNamespaceRequest(core.Gs2Request):
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    put_global_ranking_score_script: ScriptSetting = None
+    put_cluster_ranking_score_script: ScriptSetting = None
+    put_subscribe_ranking_score_script: ScriptSetting = None
     log_setting: LogSetting = None
 
     def with_name(self, name: str) -> CreateNamespaceRequest:
@@ -90,6 +93,18 @@ class CreateNamespaceRequest(core.Gs2Request):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> CreateNamespaceRequest:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_put_global_ranking_score_script(self, put_global_ranking_score_script: ScriptSetting) -> CreateNamespaceRequest:
+        self.put_global_ranking_score_script = put_global_ranking_score_script
+        return self
+
+    def with_put_cluster_ranking_score_script(self, put_cluster_ranking_score_script: ScriptSetting) -> CreateNamespaceRequest:
+        self.put_cluster_ranking_score_script = put_cluster_ranking_score_script
+        return self
+
+    def with_put_subscribe_ranking_score_script(self, put_subscribe_ranking_score_script: ScriptSetting) -> CreateNamespaceRequest:
+        self.put_subscribe_ranking_score_script = put_subscribe_ranking_score_script
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> CreateNamespaceRequest:
@@ -119,6 +134,9 @@ class CreateNamespaceRequest(core.Gs2Request):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_put_global_ranking_score_script(ScriptSetting.from_dict(data.get('putGlobalRankingScoreScript')))\
+            .with_put_cluster_ranking_score_script(ScriptSetting.from_dict(data.get('putClusterRankingScoreScript')))\
+            .with_put_subscribe_ranking_score_script(ScriptSetting.from_dict(data.get('putSubscribeRankingScoreScript')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -127,6 +145,9 @@ class CreateNamespaceRequest(core.Gs2Request):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "putGlobalRankingScoreScript": self.put_global_ranking_score_script.to_dict() if self.put_global_ranking_score_script else None,
+            "putClusterRankingScoreScript": self.put_cluster_ranking_score_script.to_dict() if self.put_cluster_ranking_score_script else None,
+            "putSubscribeRankingScoreScript": self.put_subscribe_ranking_score_script.to_dict() if self.put_subscribe_ranking_score_script else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -210,6 +231,9 @@ class UpdateNamespaceRequest(core.Gs2Request):
     description: str = None
     transaction_setting: TransactionSetting = None
     transaction_setting_v2: TransactionSettingV2 = None
+    put_global_ranking_score_script: ScriptSetting = None
+    put_cluster_ranking_score_script: ScriptSetting = None
+    put_subscribe_ranking_score_script: ScriptSetting = None
     log_setting: LogSetting = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateNamespaceRequest:
@@ -226,6 +250,18 @@ class UpdateNamespaceRequest(core.Gs2Request):
 
     def with_transaction_setting_v2(self, transaction_setting_v2: TransactionSettingV2) -> UpdateNamespaceRequest:
         self.transaction_setting_v2 = transaction_setting_v2
+        return self
+
+    def with_put_global_ranking_score_script(self, put_global_ranking_score_script: ScriptSetting) -> UpdateNamespaceRequest:
+        self.put_global_ranking_score_script = put_global_ranking_score_script
+        return self
+
+    def with_put_cluster_ranking_score_script(self, put_cluster_ranking_score_script: ScriptSetting) -> UpdateNamespaceRequest:
+        self.put_cluster_ranking_score_script = put_cluster_ranking_score_script
+        return self
+
+    def with_put_subscribe_ranking_score_script(self, put_subscribe_ranking_score_script: ScriptSetting) -> UpdateNamespaceRequest:
+        self.put_subscribe_ranking_score_script = put_subscribe_ranking_score_script
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> UpdateNamespaceRequest:
@@ -255,6 +291,9 @@ class UpdateNamespaceRequest(core.Gs2Request):
             .with_description(data.get('description'))\
             .with_transaction_setting(TransactionSetting.from_dict(data.get('transactionSetting')))\
             .with_transaction_setting_v2(TransactionSettingV2.from_dict(data.get('transactionSettingV2')))\
+            .with_put_global_ranking_score_script(ScriptSetting.from_dict(data.get('putGlobalRankingScoreScript')))\
+            .with_put_cluster_ranking_score_script(ScriptSetting.from_dict(data.get('putClusterRankingScoreScript')))\
+            .with_put_subscribe_ranking_score_script(ScriptSetting.from_dict(data.get('putSubscribeRankingScoreScript')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -263,6 +302,9 @@ class UpdateNamespaceRequest(core.Gs2Request):
             "description": self.description,
             "transactionSetting": self.transaction_setting.to_dict() if self.transaction_setting else None,
             "transactionSettingV2": self.transaction_setting_v2.to_dict() if self.transaction_setting_v2 else None,
+            "putGlobalRankingScoreScript": self.put_global_ranking_score_script.to_dict() if self.put_global_ranking_score_script else None,
+            "putClusterRankingScoreScript": self.put_cluster_ranking_score_script.to_dict() if self.put_cluster_ranking_score_script else None,
+            "putSubscribeRankingScoreScript": self.put_subscribe_ranking_score_script.to_dict() if self.put_subscribe_ranking_score_script else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -643,6 +685,206 @@ class CheckImportUserDataByUserIdRequest(core.Gs2Request):
         return {
             "userId": self.user_id,
             "uploadToken": self.upload_token,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DescribeIgnoreUsersRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    page_token: str = None
+    limit: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeIgnoreUsersRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribeIgnoreUsersRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribeIgnoreUsersRequest:
+        self.limit = limit
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeIgnoreUsersRequest]:
+        if data is None:
+            return None
+        return DescribeIgnoreUsersRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+        }
+
+
+class GetIgnoreUserRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    time_offset_token: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> GetIgnoreUserRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> GetIgnoreUserRequest:
+        self.user_id = user_id
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> GetIgnoreUserRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetIgnoreUserRequest]:
+        if data is None:
+            return None
+        return GetIgnoreUserRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class AddIgnoreUserRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    time_offset_token: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> AddIgnoreUserRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> AddIgnoreUserRequest:
+        self.user_id = user_id
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> AddIgnoreUserRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[AddIgnoreUserRequest]:
+        if data is None:
+            return None
+        return AddIgnoreUserRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DeleteIgnoreUserRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    time_offset_token: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DeleteIgnoreUserRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> DeleteIgnoreUserRequest:
+        self.user_id = user_id
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> DeleteIgnoreUserRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DeleteIgnoreUserRequest]:
+        if data is None:
+            return None
+        return DeleteIgnoreUserRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
             "timeOffsetToken": self.time_offset_token,
         }
 
