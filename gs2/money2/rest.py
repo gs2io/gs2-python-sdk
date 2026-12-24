@@ -141,6 +141,8 @@ class Gs2Money2RestClient(rest.AbstractGs2RestClient):
             body["unsubscribeScript"] = request.unsubscribe_script
         if request.take_over_script is not None:
             body["takeOverScript"] = request.take_over_script.to_dict()
+        if request.refund_script is not None:
+            body["refundScript"] = request.refund_script
         if request.change_subscription_status_notification is not None:
             body["changeSubscriptionStatusNotification"] = request.change_subscription_status_notification.to_dict()
         if request.log_setting is not None:
@@ -385,6 +387,8 @@ class Gs2Money2RestClient(rest.AbstractGs2RestClient):
             body["unsubscribeScript"] = request.unsubscribe_script
         if request.take_over_script is not None:
             body["takeOverScript"] = request.take_over_script.to_dict()
+        if request.refund_script is not None:
+            body["refundScript"] = request.refund_script
         if request.change_subscription_status_notification is not None:
             body["changeSubscriptionStatusNotification"] = request.change_subscription_status_notification.to_dict()
         if request.log_setting is not None:

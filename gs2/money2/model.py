@@ -3004,6 +3004,7 @@ class Namespace(core.Gs2Model):
     renew_script: str = None
     unsubscribe_script: str = None
     take_over_script: ScriptSetting = None
+    refund_script: str = None
     change_subscription_status_notification: NotificationSetting = None
     log_setting: LogSetting = None
     created_at: int = None
@@ -3068,6 +3069,10 @@ class Namespace(core.Gs2Model):
 
     def with_take_over_script(self, take_over_script: ScriptSetting) -> Namespace:
         self.take_over_script = take_over_script
+        return self
+
+    def with_refund_script(self, refund_script: str) -> Namespace:
+        self.refund_script = refund_script
         return self
 
     def with_change_subscription_status_notification(self, change_subscription_status_notification: NotificationSetting) -> Namespace:
@@ -3167,6 +3172,7 @@ class Namespace(core.Gs2Model):
             .with_renew_script(data.get('renewScript'))\
             .with_unsubscribe_script(data.get('unsubscribeScript'))\
             .with_take_over_script(ScriptSetting.from_dict(data.get('takeOverScript')))\
+            .with_refund_script(data.get('refundScript'))\
             .with_change_subscription_status_notification(NotificationSetting.from_dict(data.get('changeSubscriptionStatusNotification')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
@@ -3190,6 +3196,7 @@ class Namespace(core.Gs2Model):
             "renewScript": self.renew_script,
             "unsubscribeScript": self.unsubscribe_script,
             "takeOverScript": self.take_over_script.to_dict() if self.take_over_script else None,
+            "refundScript": self.refund_script,
             "changeSubscriptionStatusNotification": self.change_subscription_status_notification.to_dict() if self.change_subscription_status_notification else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
