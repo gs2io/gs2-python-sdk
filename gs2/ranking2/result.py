@@ -635,6 +635,87 @@ class DeleteIgnoreUserResult(core.Gs2Result):
         }
 
 
+class DescribeRankingResetsResult(core.Gs2Result):
+    items: List[RankingReset] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[RankingReset]) -> DescribeRankingResetsResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribeRankingResetsResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeRankingResetsResult]:
+        if data is None:
+            return None
+        return DescribeRankingResetsResult()\
+            .with_items(None if data.get('items') is None else [
+                RankingReset.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class ResetRankingResult(core.Gs2Result):
+    item: RankingReset = None
+
+    def with_item(self, item: RankingReset) -> ResetRankingResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ResetRankingResult]:
+        if data is None:
+            return None
+        return ResetRankingResult()\
+            .with_item(RankingReset.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class DescribeGlobalRankingModelsResult(core.Gs2Result):
     items: List[GlobalRankingModel] = None
 

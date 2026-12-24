@@ -3834,6 +3834,8 @@ class Gs2Money2RestClient(rest.AbstractGs2RestClient):
             body["triggerExtendMode"] = request.trigger_extend_mode
         if request.rollup_hour is not None:
             body["rollupHour"] = request.rollup_hour
+        if request.trigger_start_mode is not None:
+            body["triggerStartMode"] = request.trigger_start_mode
         if request.reallocate_span_days is not None:
             body["reallocateSpanDays"] = request.reallocate_span_days
         if request.apple_app_store is not None:
@@ -3998,6 +4000,8 @@ class Gs2Money2RestClient(rest.AbstractGs2RestClient):
             body["triggerExtendMode"] = request.trigger_extend_mode
         if request.rollup_hour is not None:
             body["rollupHour"] = request.rollup_hour
+        if request.trigger_start_mode is not None:
+            body["triggerStartMode"] = request.trigger_start_mode
         if request.reallocate_span_days is not None:
             body["reallocateSpanDays"] = request.reallocate_span_days
         if request.apple_app_store is not None:

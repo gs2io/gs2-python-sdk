@@ -2760,6 +2760,7 @@ class CreateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
     trigger_name: str = None
     trigger_extend_mode: str = None
     rollup_hour: int = None
+    trigger_start_mode: str = None
     reallocate_span_days: int = None
     apple_app_store: AppleAppStoreSubscriptionContent = None
     google_play: GooglePlaySubscriptionContent = None
@@ -2794,6 +2795,10 @@ class CreateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
 
     def with_rollup_hour(self, rollup_hour: int) -> CreateStoreSubscriptionContentModelMasterRequest:
         self.rollup_hour = rollup_hour
+        return self
+
+    def with_trigger_start_mode(self, trigger_start_mode: str) -> CreateStoreSubscriptionContentModelMasterRequest:
+        self.trigger_start_mode = trigger_start_mode
         return self
 
     def with_reallocate_span_days(self, reallocate_span_days: int) -> CreateStoreSubscriptionContentModelMasterRequest:
@@ -2835,6 +2840,7 @@ class CreateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
             .with_trigger_name(data.get('triggerName'))\
             .with_trigger_extend_mode(data.get('triggerExtendMode'))\
             .with_rollup_hour(data.get('rollupHour'))\
+            .with_trigger_start_mode(data.get('triggerStartMode'))\
             .with_reallocate_span_days(data.get('reallocateSpanDays'))\
             .with_apple_app_store(AppleAppStoreSubscriptionContent.from_dict(data.get('appleAppStore')))\
             .with_google_play(GooglePlaySubscriptionContent.from_dict(data.get('googlePlay')))
@@ -2849,6 +2855,7 @@ class CreateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
             "triggerName": self.trigger_name,
             "triggerExtendMode": self.trigger_extend_mode,
             "rollupHour": self.rollup_hour,
+            "triggerStartMode": self.trigger_start_mode,
             "reallocateSpanDays": self.reallocate_span_days,
             "appleAppStore": self.apple_app_store.to_dict() if self.apple_app_store else None,
             "googlePlay": self.google_play.to_dict() if self.google_play else None,
@@ -2909,6 +2916,7 @@ class UpdateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
     trigger_name: str = None
     trigger_extend_mode: str = None
     rollup_hour: int = None
+    trigger_start_mode: str = None
     reallocate_span_days: int = None
     apple_app_store: AppleAppStoreSubscriptionContent = None
     google_play: GooglePlaySubscriptionContent = None
@@ -2943,6 +2951,10 @@ class UpdateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
 
     def with_rollup_hour(self, rollup_hour: int) -> UpdateStoreSubscriptionContentModelMasterRequest:
         self.rollup_hour = rollup_hour
+        return self
+
+    def with_trigger_start_mode(self, trigger_start_mode: str) -> UpdateStoreSubscriptionContentModelMasterRequest:
+        self.trigger_start_mode = trigger_start_mode
         return self
 
     def with_reallocate_span_days(self, reallocate_span_days: int) -> UpdateStoreSubscriptionContentModelMasterRequest:
@@ -2984,6 +2996,7 @@ class UpdateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
             .with_trigger_name(data.get('triggerName'))\
             .with_trigger_extend_mode(data.get('triggerExtendMode'))\
             .with_rollup_hour(data.get('rollupHour'))\
+            .with_trigger_start_mode(data.get('triggerStartMode'))\
             .with_reallocate_span_days(data.get('reallocateSpanDays'))\
             .with_apple_app_store(AppleAppStoreSubscriptionContent.from_dict(data.get('appleAppStore')))\
             .with_google_play(GooglePlaySubscriptionContent.from_dict(data.get('googlePlay')))
@@ -2998,6 +3011,7 @@ class UpdateStoreSubscriptionContentModelMasterRequest(core.Gs2Request):
             "triggerName": self.trigger_name,
             "triggerExtendMode": self.trigger_extend_mode,
             "rollupHour": self.rollup_hour,
+            "triggerStartMode": self.trigger_start_mode,
             "reallocateSpanDays": self.reallocate_span_days,
             "appleAppStore": self.apple_app_store.to_dict() if self.apple_app_store else None,
             "googlePlay": self.google_play.to_dict() if self.google_play else None,

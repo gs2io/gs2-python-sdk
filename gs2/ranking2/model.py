@@ -3242,6 +3242,61 @@ class GlobalRankingModel(core.Gs2Model):
         }
 
 
+class RankingReset(core.Gs2Model):
+    ranking_type: str = None
+    ranking_name: str = None
+    season: int = None
+    reset_at: int = None
+
+    def with_ranking_type(self, ranking_type: str) -> RankingReset:
+        self.ranking_type = ranking_type
+        return self
+
+    def with_ranking_name(self, ranking_name: str) -> RankingReset:
+        self.ranking_name = ranking_name
+        return self
+
+    def with_season(self, season: int) -> RankingReset:
+        self.season = season
+        return self
+
+    def with_reset_at(self, reset_at: int) -> RankingReset:
+        self.reset_at = reset_at
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RankingReset]:
+        if data is None:
+            return None
+        return RankingReset()\
+            .with_ranking_type(data.get('rankingType'))\
+            .with_ranking_name(data.get('rankingName'))\
+            .with_season(data.get('season'))\
+            .with_reset_at(data.get('resetAt'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "rankingType": self.ranking_type,
+            "rankingName": self.ranking_name,
+            "season": self.season,
+            "resetAt": self.reset_at,
+        }
+
+
 class IgnoreUser(core.Gs2Model):
     user_id: str = None
     created_at: int = None

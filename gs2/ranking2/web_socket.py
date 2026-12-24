@@ -1364,6 +1364,158 @@ class Gs2Ranking2WebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _describe_ranking_resets(
+        self,
+        request: DescribeRankingResetsRequest,
+        callback: Callable[[AsyncResult[DescribeRankingResetsResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='rankingReset',
+            function='describeRankingResets',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeRankingResetsResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_ranking_resets(
+        self,
+        request: DescribeRankingResetsRequest,
+    ) -> DescribeRankingResetsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_ranking_resets(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_ranking_resets_async(
+        self,
+        request: DescribeRankingResetsRequest,
+    ) -> DescribeRankingResetsResult:
+        async_result = []
+        self._describe_ranking_resets(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _reset_ranking(
+        self,
+        request: ResetRankingRequest,
+        callback: Callable[[AsyncResult[ResetRankingResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="ranking2",
+            component='rankingReset',
+            function='resetRanking',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.ranking_type is not None:
+            body["rankingType"] = request.ranking_type
+        if request.ranking_name is not None:
+            body["rankingName"] = request.ranking_name
+        if request.season is not None:
+            body["season"] = request.season
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=ResetRankingResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def reset_ranking(
+        self,
+        request: ResetRankingRequest,
+    ) -> ResetRankingResult:
+        async_result = []
+        with timeout(30):
+            self._reset_ranking(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def reset_ranking_async(
+        self,
+        request: ResetRankingRequest,
+    ) -> ResetRankingResult:
+        async_result = []
+        self._reset_ranking(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_global_ranking_models(
         self,
         request: DescribeGlobalRankingModelsRequest,

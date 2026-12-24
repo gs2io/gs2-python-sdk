@@ -889,6 +889,113 @@ class DeleteIgnoreUserRequest(core.Gs2Request):
         }
 
 
+class DescribeRankingResetsRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    page_token: str = None
+    limit: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeRankingResetsRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribeRankingResetsRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribeRankingResetsRequest:
+        self.limit = limit
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeRankingResetsRequest]:
+        if data is None:
+            return None
+        return DescribeRankingResetsRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+        }
+
+
+class ResetRankingRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    ranking_type: str = None
+    ranking_name: str = None
+    season: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> ResetRankingRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_ranking_type(self, ranking_type: str) -> ResetRankingRequest:
+        self.ranking_type = ranking_type
+        return self
+
+    def with_ranking_name(self, ranking_name: str) -> ResetRankingRequest:
+        self.ranking_name = ranking_name
+        return self
+
+    def with_season(self, season: int) -> ResetRankingRequest:
+        self.season = season
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ResetRankingRequest]:
+        if data is None:
+            return None
+        return ResetRankingRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_ranking_type(data.get('rankingType'))\
+            .with_ranking_name(data.get('rankingName'))\
+            .with_season(data.get('season'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "rankingType": self.ranking_type,
+            "rankingName": self.ranking_name,
+            "season": self.season,
+        }
+
+
 class DescribeGlobalRankingModelsRequest(core.Gs2Request):
 
     context_stack: str = None

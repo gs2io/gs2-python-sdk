@@ -1377,6 +1377,160 @@ class Gs2Ranking2RestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _describe_ranking_resets(
+        self,
+        request: DescribeRankingResetsRequest,
+        callback: Callable[[AsyncResult[DescribeRankingResetsResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='ranking2',
+            region=self.session.region,
+        ) + "/{namespaceName}/reset".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeRankingResetsResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_ranking_resets(
+        self,
+        request: DescribeRankingResetsRequest,
+    ) -> DescribeRankingResetsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_ranking_resets(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_ranking_resets_async(
+        self,
+        request: DescribeRankingResetsRequest,
+    ) -> DescribeRankingResetsResult:
+        async_result = []
+        self._describe_ranking_resets(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _reset_ranking(
+        self,
+        request: ResetRankingRequest,
+        callback: Callable[[AsyncResult[ResetRankingResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='ranking2',
+            region=self.session.region,
+        ) + "/{namespaceName}/reset".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.ranking_type is not None:
+            body["rankingType"] = request.ranking_type
+        if request.ranking_name is not None:
+            body["rankingName"] = request.ranking_name
+        if request.season is not None:
+            body["season"] = request.season
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ResetRankingResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def reset_ranking(
+        self,
+        request: ResetRankingRequest,
+    ) -> ResetRankingResult:
+        async_result = []
+        with timeout(30):
+            self._reset_ranking(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def reset_ranking_async(
+        self,
+        request: ResetRankingRequest,
+    ) -> ResetRankingResult:
+        async_result = []
+        self._reset_ranking(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _describe_global_ranking_models(
         self,
         request: DescribeGlobalRankingModelsRequest,
