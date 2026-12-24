@@ -146,6 +146,8 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["cancelDeletionScript"] = request.cancel_deletion_script.to_dict()
         if request.execute_deletion_script is not None:
             body["executeDeletionScript"] = request.execute_deletion_script.to_dict()
+        if request.revocation_setting is not None:
+            body["revocationSetting"] = request.revocation_setting.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -389,6 +391,8 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["cancelDeletionScript"] = request.cancel_deletion_script.to_dict()
         if request.execute_deletion_script is not None:
             body["executeDeletionScript"] = request.execute_deletion_script.to_dict()
+        if request.revocation_setting is not None:
+            body["revocationSetting"] = request.revocation_setting.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -2257,6 +2261,83 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _execute_deletion(
+        self,
+        request: ExecuteDeletionRequest,
+        callback: Callable[[AsyncResult[ExecuteDeletionResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="account",
+            component='account',
+            function='executeDeletion',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=ExecuteDeletionResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def execute_deletion(
+        self,
+        request: ExecuteDeletionRequest,
+    ) -> ExecuteDeletionResult:
+        async_result = []
+        with timeout(30):
+            self._execute_deletion(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def execute_deletion_async(
+        self,
+        request: ExecuteDeletionRequest,
+    ) -> ExecuteDeletionResult:
+        async_result = []
+        self._execute_deletion(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _execute_deletion_by_user_id(
         self,
         request: ExecuteDeletionByUserIdRequest,
@@ -2837,6 +2918,8 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["type"] = request.type
         if request.id_token is not None:
             body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
 
         if request.request_id:
             body["xGs2RequestId"] = request.request_id
@@ -2918,6 +3001,8 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["type"] = request.type
         if request.id_token is not None:
             body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 
@@ -3281,6 +3366,172 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> UpdateTakeOverByUserIdResult:
         async_result = []
         self._update_take_over_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _update_take_over_open_id_connect(
+        self,
+        request: UpdateTakeOverOpenIdConnectRequest,
+        callback: Callable[[AsyncResult[UpdateTakeOverOpenIdConnectResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="account",
+            component='takeOver',
+            function='updateTakeOverOpenIdConnect',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.access_token is not None:
+            body["accessToken"] = request.access_token
+        if request.type is not None:
+            body["type"] = request.type
+        if request.id_token is not None:
+            body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.access_token:
+            body["xGs2AccessToken"] = request.access_token
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=UpdateTakeOverOpenIdConnectResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def update_take_over_open_id_connect(
+        self,
+        request: UpdateTakeOverOpenIdConnectRequest,
+    ) -> UpdateTakeOverOpenIdConnectResult:
+        async_result = []
+        with timeout(30):
+            self._update_take_over_open_id_connect(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def update_take_over_open_id_connect_async(
+        self,
+        request: UpdateTakeOverOpenIdConnectRequest,
+    ) -> UpdateTakeOverOpenIdConnectResult:
+        async_result = []
+        self._update_take_over_open_id_connect(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _update_take_over_open_id_connect_by_user_id(
+        self,
+        request: UpdateTakeOverOpenIdConnectByUserIdRequest,
+        callback: Callable[[AsyncResult[UpdateTakeOverOpenIdConnectByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="account",
+            component='takeOver',
+            function='updateTakeOverOpenIdConnectByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.type is not None:
+            body["type"] = request.type
+        if request.id_token is not None:
+            body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+        if request.duplication_avoider:
+            body["xGs2DuplicationAvoider"] = request.duplication_avoider
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=UpdateTakeOverOpenIdConnectByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def update_take_over_open_id_connect_by_user_id(
+        self,
+        request: UpdateTakeOverOpenIdConnectByUserIdRequest,
+    ) -> UpdateTakeOverOpenIdConnectByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._update_take_over_open_id_connect_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def update_take_over_open_id_connect_by_user_id_async(
+        self,
+        request: UpdateTakeOverOpenIdConnectByUserIdRequest,
+    ) -> UpdateTakeOverOpenIdConnectByUserIdResult:
+        async_result = []
+        self._update_take_over_open_id_connect_by_user_id(
             request,
             lambda result: async_result.append(result),
         )
@@ -4843,6 +5094,233 @@ class Gs2AccountWebSocketClient(web_socket.AbstractGs2WebSocketClient):
     ) -> DeleteDataOwnerByUserIdResult:
         async_result = []
         self._delete_data_owner_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_revocation_results(
+        self,
+        request: DescribeRevocationResultsRequest,
+        callback: Callable[[AsyncResult[DescribeRevocationResultsResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="account",
+            component='revocationResult',
+            function='describeRevocationResults',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeRevocationResultsResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_revocation_results(
+        self,
+        request: DescribeRevocationResultsRequest,
+    ) -> DescribeRevocationResultsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_revocation_results(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_revocation_results_async(
+        self,
+        request: DescribeRevocationResultsRequest,
+    ) -> DescribeRevocationResultsResult:
+        async_result = []
+        self._describe_revocation_results(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_revocation_results_by_user_id(
+        self,
+        request: DescribeRevocationResultsByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribeRevocationResultsByUserIdResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="account",
+            component='revocationResult',
+            function='describeRevocationResultsByUserId',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.user_id is not None:
+            body["userId"] = request.user_id
+        if request.page_token is not None:
+            body["pageToken"] = request.page_token
+        if request.limit is not None:
+            body["limit"] = request.limit
+        if request.time_offset_token is not None:
+            body["timeOffsetToken"] = request.time_offset_token
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=DescribeRevocationResultsByUserIdResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def describe_revocation_results_by_user_id(
+        self,
+        request: DescribeRevocationResultsByUserIdRequest,
+    ) -> DescribeRevocationResultsByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_revocation_results_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_revocation_results_by_user_id_async(
+        self,
+        request: DescribeRevocationResultsByUserIdRequest,
+    ) -> DescribeRevocationResultsByUserIdResult:
+        async_result = []
+        self._describe_revocation_results_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_revocation_result(
+        self,
+        request: GetRevocationResultRequest,
+        callback: Callable[[AsyncResult[GetRevocationResultResult]], None],
+    ):
+        import uuid
+
+        request_id = str(uuid.uuid4())
+        body = self._create_metadata(
+            service="account",
+            component='revocationResult',
+            function='getRevocationResult',
+            request_id=request_id,
+        )
+
+        if request.context_stack:
+            body['contextStack'] = str(request.context_stack)
+        if request.namespace_name is not None:
+            body["namespaceName"] = request.namespace_name
+        if request.schedule_key is not None:
+            body["scheduleKey"] = request.schedule_key
+
+        if request.request_id:
+            body["xGs2RequestId"] = request.request_id
+
+        self.session.send(
+            web_socket.NetworkJob(
+                request_id=request_id,
+                result_type=GetRevocationResultResult,
+                callback=callback,
+                body=body,
+            )
+        )
+
+    def get_revocation_result(
+        self,
+        request: GetRevocationResultRequest,
+    ) -> GetRevocationResultResult:
+        async_result = []
+        with timeout(30):
+            self._get_revocation_result(
+                request,
+                lambda result: async_result.append(result),
+            )
+
+        with timeout(30):
+            while not async_result:
+                time.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_revocation_result_async(
+        self,
+        request: GetRevocationResultRequest,
+    ) -> GetRevocationResultResult:
+        async_result = []
+        self._get_revocation_result(
             request,
             lambda result: async_result.append(result),
         )

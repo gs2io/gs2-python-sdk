@@ -150,10 +150,52 @@ class TransactionSetting(core.Gs2Model):
         }
 
 
+class RevocationSetting(core.Gs2Model):
+    revoke_on_delete_take_over: bool = None
+    revoke_on_delete_account: bool = None
+
+    def with_revoke_on_delete_take_over(self, revoke_on_delete_take_over: bool) -> RevocationSetting:
+        self.revoke_on_delete_take_over = revoke_on_delete_take_over
+        return self
+
+    def with_revoke_on_delete_account(self, revoke_on_delete_account: bool) -> RevocationSetting:
+        self.revoke_on_delete_account = revoke_on_delete_account
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RevocationSetting]:
+        if data is None:
+            return None
+        return RevocationSetting()\
+            .with_revoke_on_delete_take_over(data.get('revokeOnDeleteTakeOver'))\
+            .with_revoke_on_delete_account(data.get('revokeOnDeleteAccount'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "revokeOnDeleteTakeOver": self.revoke_on_delete_take_over,
+            "revokeOnDeleteAccount": self.revoke_on_delete_account,
+        }
+
+
 class AccountDeletionSetting(core.Gs2Model):
     grace_period_minutes: int = None
     login_during_grace_period: str = None
     clean_user_data_scope: str = None
+    allow_immediate_deletion: bool = None
 
     def with_grace_period_minutes(self, grace_period_minutes: int) -> AccountDeletionSetting:
         self.grace_period_minutes = grace_period_minutes
@@ -165,6 +207,10 @@ class AccountDeletionSetting(core.Gs2Model):
 
     def with_clean_user_data_scope(self, clean_user_data_scope: str) -> AccountDeletionSetting:
         self.clean_user_data_scope = clean_user_data_scope
+        return self
+
+    def with_allow_immediate_deletion(self, allow_immediate_deletion: bool) -> AccountDeletionSetting:
+        self.allow_immediate_deletion = allow_immediate_deletion
         return self
 
     def get(self, key, default=None):
@@ -188,13 +234,15 @@ class AccountDeletionSetting(core.Gs2Model):
         return AccountDeletionSetting()\
             .with_grace_period_minutes(data.get('gracePeriodMinutes'))\
             .with_login_during_grace_period(data.get('loginDuringGracePeriod'))\
-            .with_clean_user_data_scope(data.get('cleanUserDataScope'))
+            .with_clean_user_data_scope(data.get('cleanUserDataScope'))\
+            .with_allow_immediate_deletion(data.get('allowImmediateDeletion'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "gracePeriodMinutes": self.grace_period_minutes,
             "loginDuringGracePeriod": self.login_during_grace_period,
             "cleanUserDataScope": self.clean_user_data_scope,
+            "allowImmediateDeletion": self.allow_immediate_deletion,
         }
 
 
@@ -558,6 +606,7 @@ class IssuedCodeSetting(core.Gs2Model):
 class OpenIdConnectSetting(core.Gs2Model):
     configuration_path: str = None
     client_id: str = None
+    allowed_client_ids: List[str] = None
     client_secret: str = None
     apple_team_id: str = None
     apple_key_id: str = None
@@ -572,6 +621,10 @@ class OpenIdConnectSetting(core.Gs2Model):
 
     def with_client_id(self, client_id: str) -> OpenIdConnectSetting:
         self.client_id = client_id
+        return self
+
+    def with_allowed_client_ids(self, allowed_client_ids: List[str]) -> OpenIdConnectSetting:
+        self.allowed_client_ids = allowed_client_ids
         return self
 
     def with_client_secret(self, client_secret: str) -> OpenIdConnectSetting:
@@ -623,6 +676,10 @@ class OpenIdConnectSetting(core.Gs2Model):
         return OpenIdConnectSetting()\
             .with_configuration_path(data.get('configurationPath'))\
             .with_client_id(data.get('clientId'))\
+            .with_allowed_client_ids(None if data.get('allowedClientIds') is None else [
+                data.get('allowedClientIds')[i]
+                for i in range(len(data.get('allowedClientIds')))
+            ])\
             .with_client_secret(data.get('clientSecret'))\
             .with_apple_team_id(data.get('appleTeamId'))\
             .with_apple_key_id(data.get('appleKeyId'))\
@@ -641,6 +698,10 @@ class OpenIdConnectSetting(core.Gs2Model):
         return {
             "configurationPath": self.configuration_path,
             "clientId": self.client_id,
+            "allowedClientIds": None if self.allowed_client_ids is None else [
+                self.allowed_client_ids[i]
+                for i in range(len(self.allowed_client_ids))
+            ],
             "clientSecret": self.client_secret,
             "appleTeamId": self.apple_team_id,
             "appleKeyId": self.apple_key_id,
@@ -1017,6 +1078,165 @@ class TakeOverTypeModel(core.Gs2Model):
         }
 
 
+class RevocationResult(core.Gs2Model):
+    revocation_result_id: str = None
+    schedule_key: str = None
+    user_id: str = None
+    type: int = None
+    trigger: str = None
+    status: str = None
+    reason: str = None
+    attempts: int = None
+    requested_at: int = None
+    created_at: int = None
+    revision: int = None
+
+    def with_revocation_result_id(self, revocation_result_id: str) -> RevocationResult:
+        self.revocation_result_id = revocation_result_id
+        return self
+
+    def with_schedule_key(self, schedule_key: str) -> RevocationResult:
+        self.schedule_key = schedule_key
+        return self
+
+    def with_user_id(self, user_id: str) -> RevocationResult:
+        self.user_id = user_id
+        return self
+
+    def with_type(self, type: int) -> RevocationResult:
+        self.type = type
+        return self
+
+    def with_trigger(self, trigger: str) -> RevocationResult:
+        self.trigger = trigger
+        return self
+
+    def with_status(self, status: str) -> RevocationResult:
+        self.status = status
+        return self
+
+    def with_reason(self, reason: str) -> RevocationResult:
+        self.reason = reason
+        return self
+
+    def with_attempts(self, attempts: int) -> RevocationResult:
+        self.attempts = attempts
+        return self
+
+    def with_requested_at(self, requested_at: int) -> RevocationResult:
+        self.requested_at = requested_at
+        return self
+
+    def with_created_at(self, created_at: int) -> RevocationResult:
+        self.created_at = created_at
+        return self
+
+    def with_revision(self, revision: int) -> RevocationResult:
+        self.revision = revision
+        return self
+
+    @classmethod
+    def create_grn(
+        cls,
+        region,
+        owner_id,
+        namespace_name,
+        schedule_key,
+    ):
+        return 'grn:gs2:{region}:{ownerId}:account:{namespaceName}:revocationResult:{scheduleKey}'.format(
+            region=region,
+            ownerId=owner_id,
+            namespaceName=namespace_name,
+            scheduleKey=schedule_key,
+        )
+
+    @classmethod
+    def get_region_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):account:(?P<namespaceName>.+):revocationResult:(?P<scheduleKey>.+)', grn)
+        if match is None:
+            return None
+        return match.group('region')
+
+    @classmethod
+    def get_owner_id_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):account:(?P<namespaceName>.+):revocationResult:(?P<scheduleKey>.+)', grn)
+        if match is None:
+            return None
+        return match.group('owner_id')
+
+    @classmethod
+    def get_namespace_name_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):account:(?P<namespaceName>.+):revocationResult:(?P<scheduleKey>.+)', grn)
+        if match is None:
+            return None
+        return match.group('namespace_name')
+
+    @classmethod
+    def get_schedule_key_from_grn(
+        cls,
+        grn: str,
+    ) -> Optional[str]:
+        match = re.search('grn:gs2:(?P<region>.+):(?P<ownerId>.+):account:(?P<namespaceName>.+):revocationResult:(?P<scheduleKey>.+)', grn)
+        if match is None:
+            return None
+        return match.group('schedule_key')
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[RevocationResult]:
+        if data is None:
+            return None
+        return RevocationResult()\
+            .with_revocation_result_id(data.get('revocationResultId'))\
+            .with_schedule_key(data.get('scheduleKey'))\
+            .with_user_id(data.get('userId'))\
+            .with_type(data.get('type'))\
+            .with_trigger(data.get('trigger'))\
+            .with_status(data.get('status'))\
+            .with_reason(data.get('reason'))\
+            .with_attempts(data.get('attempts'))\
+            .with_requested_at(data.get('requestedAt'))\
+            .with_created_at(data.get('createdAt'))\
+            .with_revision(data.get('revision'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "revocationResultId": self.revocation_result_id,
+            "scheduleKey": self.schedule_key,
+            "userId": self.user_id,
+            "type": self.type,
+            "trigger": self.trigger,
+            "status": self.status,
+            "reason": self.reason,
+            "attempts": self.attempts,
+            "requestedAt": self.requested_at,
+            "createdAt": self.created_at,
+            "revision": self.revision,
+        }
+
+
 class DataOwner(core.Gs2Model):
     data_owner_id: str = None
     user_id: str = None
@@ -1288,6 +1508,7 @@ class TakeOver(core.Gs2Model):
     type: int = None
     user_identifier: str = None
     password: str = None
+    revocable: bool = None
     created_at: int = None
     expires_at: int = None
     failed_attempts: int = None
@@ -1311,6 +1532,10 @@ class TakeOver(core.Gs2Model):
 
     def with_password(self, password: str) -> TakeOver:
         self.password = password
+        return self
+
+    def with_revocable(self, revocable: bool) -> TakeOver:
+        self.revocable = revocable
         return self
 
     def with_created_at(self, created_at: int) -> TakeOver:
@@ -1420,6 +1645,7 @@ class TakeOver(core.Gs2Model):
             .with_type(data.get('type'))\
             .with_user_identifier(data.get('userIdentifier'))\
             .with_password(data.get('password'))\
+            .with_revocable(data.get('revocable'))\
             .with_created_at(data.get('createdAt'))\
             .with_expires_at(data.get('expiresAt'))\
             .with_failed_attempts(data.get('failedAttempts'))\
@@ -1432,6 +1658,7 @@ class TakeOver(core.Gs2Model):
             "type": self.type,
             "userIdentifier": self.user_identifier,
             "password": self.password,
+            "revocable": self.revocable,
             "createdAt": self.created_at,
             "expiresAt": self.expires_at,
             "failedAttempts": self.failed_attempts,
@@ -1622,6 +1849,7 @@ class Namespace(core.Gs2Model):
     request_deletion_script: ScriptSetting = None
     cancel_deletion_script: ScriptSetting = None
     execute_deletion_script: ScriptSetting = None
+    revocation_setting: RevocationSetting = None
     log_setting: LogSetting = None
     created_at: int = None
     updated_at: int = None
@@ -1693,6 +1921,10 @@ class Namespace(core.Gs2Model):
 
     def with_execute_deletion_script(self, execute_deletion_script: ScriptSetting) -> Namespace:
         self.execute_deletion_script = execute_deletion_script
+        return self
+
+    def with_revocation_setting(self, revocation_setting: RevocationSetting) -> Namespace:
+        self.revocation_setting = revocation_setting
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> Namespace:
@@ -1790,6 +2022,7 @@ class Namespace(core.Gs2Model):
             .with_request_deletion_script(ScriptSetting.from_dict(data.get('requestDeletionScript')))\
             .with_cancel_deletion_script(ScriptSetting.from_dict(data.get('cancelDeletionScript')))\
             .with_execute_deletion_script(ScriptSetting.from_dict(data.get('executeDeletionScript')))\
+            .with_revocation_setting(RevocationSetting.from_dict(data.get('revocationSetting')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -1814,6 +2047,7 @@ class Namespace(core.Gs2Model):
             "requestDeletionScript": self.request_deletion_script.to_dict() if self.request_deletion_script else None,
             "cancelDeletionScript": self.cancel_deletion_script.to_dict() if self.cancel_deletion_script else None,
             "executeDeletionScript": self.execute_deletion_script.to_dict() if self.execute_deletion_script else None,
+            "revocationSetting": self.revocation_setting.to_dict() if self.revocation_setting else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,

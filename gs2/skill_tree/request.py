@@ -1868,6 +1868,7 @@ class MarkResetByUserIdRequest(core.Gs2Request):
     namespace_name: str = None
     user_id: str = None
     property_id: str = None
+    expected_revision: int = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -1881,6 +1882,10 @@ class MarkResetByUserIdRequest(core.Gs2Request):
 
     def with_property_id(self, property_id: str) -> MarkResetByUserIdRequest:
         self.property_id = property_id
+        return self
+
+    def with_expected_revision(self, expected_revision: int) -> MarkResetByUserIdRequest:
+        self.expected_revision = expected_revision
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> MarkResetByUserIdRequest:
@@ -1913,6 +1918,7 @@ class MarkResetByUserIdRequest(core.Gs2Request):
             .with_namespace_name(data.get('namespaceName'))\
             .with_user_id(data.get('userId'))\
             .with_property_id(data.get('propertyId'))\
+            .with_expected_revision(data.get('expectedRevision'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1920,6 +1926,7 @@ class MarkResetByUserIdRequest(core.Gs2Request):
             "namespaceName": self.namespace_name,
             "userId": self.user_id,
             "propertyId": self.property_id,
+            "expectedRevision": self.expected_revision,
             "timeOffsetToken": self.time_offset_token,
         }
 

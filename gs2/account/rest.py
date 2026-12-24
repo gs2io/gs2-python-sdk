@@ -145,6 +145,8 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
             body["cancelDeletionScript"] = request.cancel_deletion_script.to_dict()
         if request.execute_deletion_script is not None:
             body["executeDeletionScript"] = request.execute_deletion_script.to_dict()
+        if request.revocation_setting is not None:
+            body["revocationSetting"] = request.revocation_setting.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -391,6 +393,8 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
             body["cancelDeletionScript"] = request.cancel_deletion_script.to_dict()
         if request.execute_deletion_script is not None:
             body["executeDeletionScript"] = request.execute_deletion_script.to_dict()
+        if request.revocation_setting is not None:
+            body["revocationSetting"] = request.revocation_setting.to_dict()
         if request.log_setting is not None:
             body["logSetting"] = request.log_setting.to_dict()
 
@@ -2269,6 +2273,82 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
             raise async_result[0].error
         return async_result[0].result
 
+    def _execute_deletion(
+        self,
+        request: ExecuteDeletionRequest,
+        callback: Callable[[AsyncResult[ExecuteDeletionResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='account',
+            region=self.session.region,
+        ) + "/{namespaceName}/account/me/deletion/execute".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        _job = rest.NetworkJob(
+            url=url,
+            method='POST',
+            result_type=ExecuteDeletionResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def execute_deletion(
+        self,
+        request: ExecuteDeletionRequest,
+    ) -> ExecuteDeletionResult:
+        async_result = []
+        with timeout(30):
+            self._execute_deletion(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def execute_deletion_async(
+        self,
+        request: ExecuteDeletionRequest,
+    ) -> ExecuteDeletionResult:
+        async_result = []
+        self._execute_deletion(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
     def _execute_deletion_by_user_id(
         self,
         request: ExecuteDeletionByUserIdRequest,
@@ -2841,6 +2921,8 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
             body["type"] = request.type
         if request.id_token is not None:
             body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -2922,6 +3004,8 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
             body["type"] = request.type
         if request.id_token is not None:
             body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id
@@ -3280,6 +3364,169 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
     ) -> UpdateTakeOverByUserIdResult:
         async_result = []
         self._update_take_over_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _update_take_over_open_id_connect(
+        self,
+        request: UpdateTakeOverOpenIdConnectRequest,
+        callback: Callable[[AsyncResult[UpdateTakeOverOpenIdConnectResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='account',
+            region=self.session.region,
+        ) + "/{namespaceName}/account/me/takeover/type/{type}/openIdConnect".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            type=request.type if request.type is not None and request.type != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.id_token is not None:
+            body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.access_token:
+            headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        _job = rest.NetworkJob(
+            url=url,
+            method='PUT',
+            result_type=UpdateTakeOverOpenIdConnectResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def update_take_over_open_id_connect(
+        self,
+        request: UpdateTakeOverOpenIdConnectRequest,
+    ) -> UpdateTakeOverOpenIdConnectResult:
+        async_result = []
+        with timeout(30):
+            self._update_take_over_open_id_connect(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def update_take_over_open_id_connect_async(
+        self,
+        request: UpdateTakeOverOpenIdConnectRequest,
+    ) -> UpdateTakeOverOpenIdConnectResult:
+        async_result = []
+        self._update_take_over_open_id_connect(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _update_take_over_open_id_connect_by_user_id(
+        self,
+        request: UpdateTakeOverOpenIdConnectByUserIdRequest,
+        callback: Callable[[AsyncResult[UpdateTakeOverOpenIdConnectByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='account',
+            region=self.session.region,
+        ) + "/{namespaceName}/account/{userId}/takeover/type/{type}/openIdConnect".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+            type=request.type if request.type is not None and request.type != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        body = {
+            'contextStack': request.context_stack,
+        }
+        if request.id_token is not None:
+            body["idToken"] = request.id_token
+        if request.authorization_code is not None:
+            body["authorizationCode"] = request.authorization_code
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.duplication_avoider:
+            headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='PUT',
+            result_type=UpdateTakeOverOpenIdConnectByUserIdResult,
+            callback=callback,
+            headers=headers,
+            body=body,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def update_take_over_open_id_connect_by_user_id(
+        self,
+        request: UpdateTakeOverOpenIdConnectByUserIdRequest,
+    ) -> UpdateTakeOverOpenIdConnectByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._update_take_over_open_id_connect_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def update_take_over_open_id_connect_by_user_id_async(
+        self,
+        request: UpdateTakeOverOpenIdConnectByUserIdRequest,
+    ) -> UpdateTakeOverOpenIdConnectByUserIdResult:
+        async_result = []
+        self._update_take_over_open_id_connect_by_user_id(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,
@@ -4824,6 +5071,234 @@ class Gs2AccountRestClient(rest.AbstractGs2RestClient):
     ) -> DeleteDataOwnerByUserIdResult:
         async_result = []
         self._delete_data_owner_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_revocation_results(
+        self,
+        request: DescribeRevocationResultsRequest,
+        callback: Callable[[AsyncResult[DescribeRevocationResultsResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='account',
+            region=self.session.region,
+        ) + "/{namespaceName}/revocation/result".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeRevocationResultsResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_revocation_results(
+        self,
+        request: DescribeRevocationResultsRequest,
+    ) -> DescribeRevocationResultsResult:
+        async_result = []
+        with timeout(30):
+            self._describe_revocation_results(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_revocation_results_async(
+        self,
+        request: DescribeRevocationResultsRequest,
+    ) -> DescribeRevocationResultsResult:
+        async_result = []
+        self._describe_revocation_results(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _describe_revocation_results_by_user_id(
+        self,
+        request: DescribeRevocationResultsByUserIdRequest,
+        callback: Callable[[AsyncResult[DescribeRevocationResultsByUserIdResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='account',
+            region=self.session.region,
+        ) + "/{namespaceName}/account/{userId}/revocation/result".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            userId=request.user_id if request.user_id is not None and request.user_id != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+        if request.page_token is not None:
+            query_strings["pageToken"] = request.page_token
+        if request.limit is not None:
+            query_strings["limit"] = request.limit
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        if request.time_offset_token:
+            headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=DescribeRevocationResultsByUserIdResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def describe_revocation_results_by_user_id(
+        self,
+        request: DescribeRevocationResultsByUserIdRequest,
+    ) -> DescribeRevocationResultsByUserIdResult:
+        async_result = []
+        with timeout(30):
+            self._describe_revocation_results_by_user_id(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def describe_revocation_results_by_user_id_async(
+        self,
+        request: DescribeRevocationResultsByUserIdRequest,
+    ) -> DescribeRevocationResultsByUserIdResult:
+        async_result = []
+        self._describe_revocation_results_by_user_id(
+            request,
+            lambda result: async_result.append(result),
+            is_blocking=False,
+        )
+
+        import asyncio
+        with timeout(30):
+            while not async_result:
+                await asyncio.sleep(0.01)
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+    def _get_revocation_result(
+        self,
+        request: GetRevocationResultRequest,
+        callback: Callable[[AsyncResult[GetRevocationResultResult]], None],
+        is_blocking: bool,
+    ):
+
+        url = Gs2Constant.ENDPOINT_HOST.format(
+            service='account',
+            region=self.session.region,
+        ) + "/{namespaceName}/revocation/result/{scheduleKey}".format(
+            namespaceName=request.namespace_name if request.namespace_name is not None and request.namespace_name != '' else 'null',
+            scheduleKey=request.schedule_key if request.schedule_key is not None and request.schedule_key != '' else 'null',
+        )
+
+        headers = self._create_authorized_headers()
+        query_strings = {
+            'contextStack': request.context_stack,
+        }
+
+        if request.request_id:
+            headers["X-GS2-REQUEST-ID"] = request.request_id
+        _job = rest.NetworkJob(
+            url=url,
+            method='GET',
+            result_type=GetRevocationResultResult,
+            callback=callback,
+            headers=headers,
+            query_strings=query_strings,
+        )
+
+        self.session.send(
+            job=_job,
+            is_blocking=is_blocking,
+        )
+
+    def get_revocation_result(
+        self,
+        request: GetRevocationResultRequest,
+    ) -> GetRevocationResultResult:
+        async_result = []
+        with timeout(30):
+            self._get_revocation_result(
+                request,
+                lambda result: async_result.append(result),
+                is_blocking=True,
+            )
+
+        if async_result[0].error:
+            raise async_result[0].error
+        return async_result[0].result
+
+
+    async def get_revocation_result_async(
+        self,
+        request: GetRevocationResultRequest,
+    ) -> GetRevocationResultResult:
+        async_result = []
+        self._get_revocation_result(
             request,
             lambda result: async_result.append(result),
             is_blocking=False,

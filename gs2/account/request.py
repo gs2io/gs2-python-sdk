@@ -86,6 +86,7 @@ class CreateNamespaceRequest(core.Gs2Request):
     request_deletion_script: ScriptSetting = None
     cancel_deletion_script: ScriptSetting = None
     execute_deletion_script: ScriptSetting = None
+    revocation_setting: RevocationSetting = None
     log_setting: LogSetting = None
 
     def with_name(self, name: str) -> CreateNamespaceRequest:
@@ -152,6 +153,10 @@ class CreateNamespaceRequest(core.Gs2Request):
         self.execute_deletion_script = execute_deletion_script
         return self
 
+    def with_revocation_setting(self, revocation_setting: RevocationSetting) -> CreateNamespaceRequest:
+        self.revocation_setting = revocation_setting
+        return self
+
     def with_log_setting(self, log_setting: LogSetting) -> CreateNamespaceRequest:
         self.log_setting = log_setting
         return self
@@ -191,6 +196,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             .with_request_deletion_script(ScriptSetting.from_dict(data.get('requestDeletionScript')))\
             .with_cancel_deletion_script(ScriptSetting.from_dict(data.get('cancelDeletionScript')))\
             .with_execute_deletion_script(ScriptSetting.from_dict(data.get('executeDeletionScript')))\
+            .with_revocation_setting(RevocationSetting.from_dict(data.get('revocationSetting')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -211,6 +217,7 @@ class CreateNamespaceRequest(core.Gs2Request):
             "requestDeletionScript": self.request_deletion_script.to_dict() if self.request_deletion_script else None,
             "cancelDeletionScript": self.cancel_deletion_script.to_dict() if self.cancel_deletion_script else None,
             "executeDeletionScript": self.execute_deletion_script.to_dict() if self.execute_deletion_script else None,
+            "revocationSetting": self.revocation_setting.to_dict() if self.revocation_setting else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -305,6 +312,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
     request_deletion_script: ScriptSetting = None
     cancel_deletion_script: ScriptSetting = None
     execute_deletion_script: ScriptSetting = None
+    revocation_setting: RevocationSetting = None
     log_setting: LogSetting = None
 
     def with_namespace_name(self, namespace_name: str) -> UpdateNamespaceRequest:
@@ -367,6 +375,10 @@ class UpdateNamespaceRequest(core.Gs2Request):
         self.execute_deletion_script = execute_deletion_script
         return self
 
+    def with_revocation_setting(self, revocation_setting: RevocationSetting) -> UpdateNamespaceRequest:
+        self.revocation_setting = revocation_setting
+        return self
+
     def with_log_setting(self, log_setting: LogSetting) -> UpdateNamespaceRequest:
         self.log_setting = log_setting
         return self
@@ -405,6 +417,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             .with_request_deletion_script(ScriptSetting.from_dict(data.get('requestDeletionScript')))\
             .with_cancel_deletion_script(ScriptSetting.from_dict(data.get('cancelDeletionScript')))\
             .with_execute_deletion_script(ScriptSetting.from_dict(data.get('executeDeletionScript')))\
+            .with_revocation_setting(RevocationSetting.from_dict(data.get('revocationSetting')))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -424,6 +437,7 @@ class UpdateNamespaceRequest(core.Gs2Request):
             "requestDeletionScript": self.request_deletion_script.to_dict() if self.request_deletion_script else None,
             "cancelDeletionScript": self.cancel_deletion_script.to_dict() if self.cancel_deletion_script else None,
             "executeDeletionScript": self.execute_deletion_script.to_dict() if self.execute_deletion_script else None,
+            "revocationSetting": self.revocation_setting.to_dict() if self.revocation_setting else None,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
         }
 
@@ -1650,6 +1664,54 @@ class CancelDeletionByUserIdRequest(core.Gs2Request):
         }
 
 
+class ExecuteDeletionRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> ExecuteDeletionRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> ExecuteDeletionRequest:
+        self.access_token = access_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> ExecuteDeletionRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ExecuteDeletionRequest]:
+        if data is None:
+            return None
+        return ExecuteDeletionRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+        }
+
+
 class ExecuteDeletionByUserIdRequest(core.Gs2Request):
 
     context_stack: str = None
@@ -2085,6 +2147,7 @@ class CreateTakeOverOpenIdConnectRequest(core.Gs2Request):
     access_token: str = None
     type: int = None
     id_token: str = None
+    authorization_code: str = None
     duplication_avoider: str = None
 
     def with_namespace_name(self, namespace_name: str) -> CreateTakeOverOpenIdConnectRequest:
@@ -2101,6 +2164,10 @@ class CreateTakeOverOpenIdConnectRequest(core.Gs2Request):
 
     def with_id_token(self, id_token: str) -> CreateTakeOverOpenIdConnectRequest:
         self.id_token = id_token
+        return self
+
+    def with_authorization_code(self, authorization_code: str) -> CreateTakeOverOpenIdConnectRequest:
+        self.authorization_code = authorization_code
         return self
 
     def with_duplication_avoider(self, duplication_avoider: str) -> CreateTakeOverOpenIdConnectRequest:
@@ -2129,7 +2196,8 @@ class CreateTakeOverOpenIdConnectRequest(core.Gs2Request):
             .with_namespace_name(data.get('namespaceName'))\
             .with_access_token(data.get('accessToken'))\
             .with_type(data.get('type'))\
-            .with_id_token(data.get('idToken'))
+            .with_id_token(data.get('idToken'))\
+            .with_authorization_code(data.get('authorizationCode'))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -2137,6 +2205,7 @@ class CreateTakeOverOpenIdConnectRequest(core.Gs2Request):
             "accessToken": self.access_token,
             "type": self.type,
             "idToken": self.id_token,
+            "authorizationCode": self.authorization_code,
         }
 
 
@@ -2147,6 +2216,7 @@ class CreateTakeOverOpenIdConnectAndByUserIdRequest(core.Gs2Request):
     user_id: str = None
     type: int = None
     id_token: str = None
+    authorization_code: str = None
     time_offset_token: str = None
     duplication_avoider: str = None
 
@@ -2164,6 +2234,10 @@ class CreateTakeOverOpenIdConnectAndByUserIdRequest(core.Gs2Request):
 
     def with_id_token(self, id_token: str) -> CreateTakeOverOpenIdConnectAndByUserIdRequest:
         self.id_token = id_token
+        return self
+
+    def with_authorization_code(self, authorization_code: str) -> CreateTakeOverOpenIdConnectAndByUserIdRequest:
+        self.authorization_code = authorization_code
         return self
 
     def with_time_offset_token(self, time_offset_token: str) -> CreateTakeOverOpenIdConnectAndByUserIdRequest:
@@ -2197,6 +2271,7 @@ class CreateTakeOverOpenIdConnectAndByUserIdRequest(core.Gs2Request):
             .with_user_id(data.get('userId'))\
             .with_type(data.get('type'))\
             .with_id_token(data.get('idToken'))\
+            .with_authorization_code(data.get('authorizationCode'))\
             .with_time_offset_token(data.get('timeOffsetToken'))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2205,6 +2280,7 @@ class CreateTakeOverOpenIdConnectAndByUserIdRequest(core.Gs2Request):
             "userId": self.user_id,
             "type": self.type,
             "idToken": self.id_token,
+            "authorizationCode": self.authorization_code,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -2457,6 +2533,151 @@ class UpdateTakeOverByUserIdRequest(core.Gs2Request):
             "type": self.type,
             "oldPassword": self.old_password,
             "password": self.password,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class UpdateTakeOverOpenIdConnectRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    access_token: str = None
+    type: int = None
+    id_token: str = None
+    authorization_code: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> UpdateTakeOverOpenIdConnectRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_access_token(self, access_token: str) -> UpdateTakeOverOpenIdConnectRequest:
+        self.access_token = access_token
+        return self
+
+    def with_type(self, type: int) -> UpdateTakeOverOpenIdConnectRequest:
+        self.type = type
+        return self
+
+    def with_id_token(self, id_token: str) -> UpdateTakeOverOpenIdConnectRequest:
+        self.id_token = id_token
+        return self
+
+    def with_authorization_code(self, authorization_code: str) -> UpdateTakeOverOpenIdConnectRequest:
+        self.authorization_code = authorization_code
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> UpdateTakeOverOpenIdConnectRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[UpdateTakeOverOpenIdConnectRequest]:
+        if data is None:
+            return None
+        return UpdateTakeOverOpenIdConnectRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_access_token(data.get('accessToken'))\
+            .with_type(data.get('type'))\
+            .with_id_token(data.get('idToken'))\
+            .with_authorization_code(data.get('authorizationCode'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "accessToken": self.access_token,
+            "type": self.type,
+            "idToken": self.id_token,
+            "authorizationCode": self.authorization_code,
+        }
+
+
+class UpdateTakeOverOpenIdConnectByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    type: int = None
+    id_token: str = None
+    authorization_code: str = None
+    time_offset_token: str = None
+    duplication_avoider: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_type(self, type: int) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.type = type
+        return self
+
+    def with_id_token(self, id_token: str) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.id_token = id_token
+        return self
+
+    def with_authorization_code(self, authorization_code: str) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.authorization_code = authorization_code
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def with_duplication_avoider(self, duplication_avoider: str) -> UpdateTakeOverOpenIdConnectByUserIdRequest:
+        self.duplication_avoider = duplication_avoider
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[UpdateTakeOverOpenIdConnectByUserIdRequest]:
+        if data is None:
+            return None
+        return UpdateTakeOverOpenIdConnectByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_type(data.get('type'))\
+            .with_id_token(data.get('idToken'))\
+            .with_authorization_code(data.get('authorizationCode'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "type": self.type,
+            "idToken": self.id_token,
+            "authorizationCode": self.authorization_code,
             "timeOffsetToken": self.time_offset_token,
         }
 
@@ -3613,6 +3834,163 @@ class DeleteDataOwnerByUserIdRequest(core.Gs2Request):
             "namespaceName": self.namespace_name,
             "userId": self.user_id,
             "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class DescribeRevocationResultsRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    page_token: str = None
+    limit: int = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeRevocationResultsRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribeRevocationResultsRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribeRevocationResultsRequest:
+        self.limit = limit
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeRevocationResultsRequest]:
+        if data is None:
+            return None
+        return DescribeRevocationResultsRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+        }
+
+
+class DescribeRevocationResultsByUserIdRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    user_id: str = None
+    page_token: str = None
+    limit: int = None
+    time_offset_token: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> DescribeRevocationResultsByUserIdRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_user_id(self, user_id: str) -> DescribeRevocationResultsByUserIdRequest:
+        self.user_id = user_id
+        return self
+
+    def with_page_token(self, page_token: str) -> DescribeRevocationResultsByUserIdRequest:
+        self.page_token = page_token
+        return self
+
+    def with_limit(self, limit: int) -> DescribeRevocationResultsByUserIdRequest:
+        self.limit = limit
+        return self
+
+    def with_time_offset_token(self, time_offset_token: str) -> DescribeRevocationResultsByUserIdRequest:
+        self.time_offset_token = time_offset_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeRevocationResultsByUserIdRequest]:
+        if data is None:
+            return None
+        return DescribeRevocationResultsByUserIdRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_user_id(data.get('userId'))\
+            .with_page_token(data.get('pageToken'))\
+            .with_limit(data.get('limit'))\
+            .with_time_offset_token(data.get('timeOffsetToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "userId": self.user_id,
+            "pageToken": self.page_token,
+            "limit": self.limit,
+            "timeOffsetToken": self.time_offset_token,
+        }
+
+
+class GetRevocationResultRequest(core.Gs2Request):
+
+    context_stack: str = None
+    namespace_name: str = None
+    schedule_key: str = None
+
+    def with_namespace_name(self, namespace_name: str) -> GetRevocationResultRequest:
+        self.namespace_name = namespace_name
+        return self
+
+    def with_schedule_key(self, schedule_key: str) -> GetRevocationResultRequest:
+        self.schedule_key = schedule_key
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetRevocationResultRequest]:
+        if data is None:
+            return None
+        return GetRevocationResultRequest()\
+            .with_namespace_name(data.get('namespaceName'))\
+            .with_schedule_key(data.get('scheduleKey'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "namespaceName": self.namespace_name,
+            "scheduleKey": self.schedule_key,
         }
 
 

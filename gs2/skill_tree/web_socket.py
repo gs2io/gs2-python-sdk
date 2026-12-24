@@ -2547,6 +2547,8 @@ class Gs2SkillTreeWebSocketClient(web_socket.AbstractGs2WebSocketClient):
             body["userId"] = request.user_id
         if request.property_id is not None:
             body["propertyId"] = request.property_id
+        if request.expected_revision is not None:
+            body["expectedRevision"] = request.expected_revision
         if request.time_offset_token is not None:
             body["timeOffsetToken"] = request.time_offset_token
 

@@ -2536,6 +2536,8 @@ class Gs2SkillTreeRestClient(rest.AbstractGs2RestClient):
         body = {
             'contextStack': request.context_stack,
         }
+        if request.expected_revision is not None:
+            body["expectedRevision"] = request.expected_revision
 
         if request.request_id:
             headers["X-GS2-REQUEST-ID"] = request.request_id

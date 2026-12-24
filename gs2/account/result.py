@@ -1090,6 +1090,40 @@ class CancelDeletionByUserIdResult(core.Gs2Result):
         }
 
 
+class ExecuteDeletionResult(core.Gs2Result):
+    item: Account = None
+
+    def with_item(self, item: Account) -> ExecuteDeletionResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[ExecuteDeletionResult]:
+        if data is None:
+            return None
+        return ExecuteDeletionResult()\
+            .with_item(Account.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
 class ExecuteDeletionByUserIdResult(core.Gs2Result):
     item: Account = None
 
@@ -1564,6 +1598,74 @@ class UpdateTakeOverByUserIdResult(core.Gs2Result):
         if data is None:
             return None
         return UpdateTakeOverByUserIdResult()\
+            .with_item(TakeOver.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class UpdateTakeOverOpenIdConnectResult(core.Gs2Result):
+    item: TakeOver = None
+
+    def with_item(self, item: TakeOver) -> UpdateTakeOverOpenIdConnectResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[UpdateTakeOverOpenIdConnectResult]:
+        if data is None:
+            return None
+        return UpdateTakeOverOpenIdConnectResult()\
+            .with_item(TakeOver.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class UpdateTakeOverOpenIdConnectByUserIdResult(core.Gs2Result):
+    item: TakeOver = None
+
+    def with_item(self, item: TakeOver) -> UpdateTakeOverOpenIdConnectByUserIdResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[UpdateTakeOverOpenIdConnectByUserIdResult]:
+        if data is None:
+            return None
+        return UpdateTakeOverOpenIdConnectByUserIdResult()\
             .with_item(TakeOver.from_dict(data.get('item')))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -2271,6 +2373,134 @@ class DeleteDataOwnerByUserIdResult(core.Gs2Result):
             return None
         return DeleteDataOwnerByUserIdResult()\
             .with_item(DataOwner.from_dict(data.get('item')))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "item": self.item.to_dict() if self.item else None,
+        }
+
+
+class DescribeRevocationResultsResult(core.Gs2Result):
+    items: List[RevocationResult] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[RevocationResult]) -> DescribeRevocationResultsResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribeRevocationResultsResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeRevocationResultsResult]:
+        if data is None:
+            return None
+        return DescribeRevocationResultsResult()\
+            .with_items(None if data.get('items') is None else [
+                RevocationResult.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class DescribeRevocationResultsByUserIdResult(core.Gs2Result):
+    items: List[RevocationResult] = None
+    next_page_token: str = None
+
+    def with_items(self, items: List[RevocationResult]) -> DescribeRevocationResultsByUserIdResult:
+        self.items = items
+        return self
+
+    def with_next_page_token(self, next_page_token: str) -> DescribeRevocationResultsByUserIdResult:
+        self.next_page_token = next_page_token
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[DescribeRevocationResultsByUserIdResult]:
+        if data is None:
+            return None
+        return DescribeRevocationResultsByUserIdResult()\
+            .with_items(None if data.get('items') is None else [
+                RevocationResult.from_dict(data.get('items')[i])
+                for i in range(len(data.get('items')))
+            ])\
+            .with_next_page_token(data.get('nextPageToken'))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "items": None if self.items is None else [
+                self.items[i].to_dict() if self.items[i] else None
+                for i in range(len(self.items))
+            ],
+            "nextPageToken": self.next_page_token,
+        }
+
+
+class GetRevocationResultResult(core.Gs2Result):
+    item: RevocationResult = None
+
+    def with_item(self, item: RevocationResult) -> GetRevocationResultResult:
+        self.item = item
+        return self
+
+    def get(self, key, default=None):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return default
+
+    def __getitem__(self, key):
+        items = self.to_dict()
+        if key in items.keys():
+            return items[key]
+        return None
+
+    @staticmethod
+    def from_dict(
+        data: Dict[str, Any],
+    ) -> Optional[GetRevocationResultResult]:
+        if data is None:
+            return None
+        return GetRevocationResultResult()\
+            .with_item(RevocationResult.from_dict(data.get('item')))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
