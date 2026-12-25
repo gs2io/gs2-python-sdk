@@ -729,6 +729,7 @@ class CreateBonusModelMasterRequest(core.Gs2Request):
     period_event_id: str = None
     reset_hour: int = None
     repeat: str = None
+    reset_on_missed_day: str = None
     rewards: List[Reward] = None
     missed_receive_relief: str = None
     missed_receive_relief_verify_actions: List[VerifyAction] = None
@@ -764,6 +765,10 @@ class CreateBonusModelMasterRequest(core.Gs2Request):
 
     def with_repeat(self, repeat: str) -> CreateBonusModelMasterRequest:
         self.repeat = repeat
+        return self
+
+    def with_reset_on_missed_day(self, reset_on_missed_day: str) -> CreateBonusModelMasterRequest:
+        self.reset_on_missed_day = reset_on_missed_day
         return self
 
     def with_rewards(self, rewards: List[Reward]) -> CreateBonusModelMasterRequest:
@@ -809,6 +814,7 @@ class CreateBonusModelMasterRequest(core.Gs2Request):
             .with_period_event_id(data.get('periodEventId'))\
             .with_reset_hour(data.get('resetHour'))\
             .with_repeat(data.get('repeat'))\
+            .with_reset_on_missed_day(data.get('resetOnMissedDay'))\
             .with_rewards(None if data.get('rewards') is None else [
                 Reward.from_dict(data.get('rewards')[i])
                 for i in range(len(data.get('rewards')))
@@ -833,6 +839,7 @@ class CreateBonusModelMasterRequest(core.Gs2Request):
             "periodEventId": self.period_event_id,
             "resetHour": self.reset_hour,
             "repeat": self.repeat,
+            "resetOnMissedDay": self.reset_on_missed_day,
             "rewards": None if self.rewards is None else [
                 self.rewards[i].to_dict() if self.rewards[i] else None
                 for i in range(len(self.rewards))
@@ -903,6 +910,7 @@ class UpdateBonusModelMasterRequest(core.Gs2Request):
     period_event_id: str = None
     reset_hour: int = None
     repeat: str = None
+    reset_on_missed_day: str = None
     rewards: List[Reward] = None
     missed_receive_relief: str = None
     missed_receive_relief_verify_actions: List[VerifyAction] = None
@@ -938,6 +946,10 @@ class UpdateBonusModelMasterRequest(core.Gs2Request):
 
     def with_repeat(self, repeat: str) -> UpdateBonusModelMasterRequest:
         self.repeat = repeat
+        return self
+
+    def with_reset_on_missed_day(self, reset_on_missed_day: str) -> UpdateBonusModelMasterRequest:
+        self.reset_on_missed_day = reset_on_missed_day
         return self
 
     def with_rewards(self, rewards: List[Reward]) -> UpdateBonusModelMasterRequest:
@@ -983,6 +995,7 @@ class UpdateBonusModelMasterRequest(core.Gs2Request):
             .with_period_event_id(data.get('periodEventId'))\
             .with_reset_hour(data.get('resetHour'))\
             .with_repeat(data.get('repeat'))\
+            .with_reset_on_missed_day(data.get('resetOnMissedDay'))\
             .with_rewards(None if data.get('rewards') is None else [
                 Reward.from_dict(data.get('rewards')[i])
                 for i in range(len(data.get('rewards')))
@@ -1007,6 +1020,7 @@ class UpdateBonusModelMasterRequest(core.Gs2Request):
             "periodEventId": self.period_event_id,
             "resetHour": self.reset_hour,
             "repeat": self.repeat,
+            "resetOnMissedDay": self.reset_on_missed_day,
             "rewards": None if self.rewards is None else [
                 self.rewards[i].to_dict() if self.rewards[i] else None
                 for i in range(len(self.rewards))

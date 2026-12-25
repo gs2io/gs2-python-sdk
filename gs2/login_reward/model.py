@@ -487,6 +487,7 @@ class ReceiveStatus(core.Gs2Model):
     last_received_at: int = None
     receivable: bool = None
     next_receivable_at: int = None
+    streak_broken: bool = None
     created_at: int = None
     updated_at: int = None
     revision: int = None
@@ -517,6 +518,10 @@ class ReceiveStatus(core.Gs2Model):
 
     def with_next_receivable_at(self, next_receivable_at: int) -> ReceiveStatus:
         self.next_receivable_at = next_receivable_at
+        return self
+
+    def with_streak_broken(self, streak_broken: bool) -> ReceiveStatus:
+        self.streak_broken = streak_broken
         return self
 
     def with_created_at(self, created_at: int) -> ReceiveStatus:
@@ -627,6 +632,7 @@ class ReceiveStatus(core.Gs2Model):
             .with_last_received_at(data.get('lastReceivedAt'))\
             .with_receivable(data.get('receivable'))\
             .with_next_receivable_at(data.get('nextReceivableAt'))\
+            .with_streak_broken(data.get('streakBroken'))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
             .with_revision(data.get('revision'))
@@ -643,6 +649,7 @@ class ReceiveStatus(core.Gs2Model):
             "lastReceivedAt": self.last_received_at,
             "receivable": self.receivable,
             "nextReceivableAt": self.next_receivable_at,
+            "streakBroken": self.streak_broken,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
             "revision": self.revision,
@@ -697,6 +704,7 @@ class BonusModel(core.Gs2Model):
     period_event_id: str = None
     reset_hour: int = None
     repeat: str = None
+    reset_on_missed_day: str = None
     rewards: List[Reward] = None
     missed_receive_relief: str = None
     missed_receive_relief_verify_actions: List[VerifyAction] = None
@@ -728,6 +736,10 @@ class BonusModel(core.Gs2Model):
 
     def with_repeat(self, repeat: str) -> BonusModel:
         self.repeat = repeat
+        return self
+
+    def with_reset_on_missed_day(self, reset_on_missed_day: str) -> BonusModel:
+        self.reset_on_missed_day = reset_on_missed_day
         return self
 
     def with_rewards(self, rewards: List[Reward]) -> BonusModel:
@@ -827,6 +839,7 @@ class BonusModel(core.Gs2Model):
             .with_period_event_id(data.get('periodEventId'))\
             .with_reset_hour(data.get('resetHour'))\
             .with_repeat(data.get('repeat'))\
+            .with_reset_on_missed_day(data.get('resetOnMissedDay'))\
             .with_rewards(None if data.get('rewards') is None else [
                 Reward.from_dict(data.get('rewards')[i])
                 for i in range(len(data.get('rewards')))
@@ -850,6 +863,7 @@ class BonusModel(core.Gs2Model):
             "periodEventId": self.period_event_id,
             "resetHour": self.reset_hour,
             "repeat": self.repeat,
+            "resetOnMissedDay": self.reset_on_missed_day,
             "rewards": None if self.rewards is None else [
                 self.rewards[i].to_dict() if self.rewards[i] else None
                 for i in range(len(self.rewards))
@@ -959,6 +973,7 @@ class BonusModelMaster(core.Gs2Model):
     period_event_id: str = None
     reset_hour: int = None
     repeat: str = None
+    reset_on_missed_day: str = None
     rewards: List[Reward] = None
     missed_receive_relief: str = None
     missed_receive_relief_verify_actions: List[VerifyAction] = None
@@ -997,6 +1012,10 @@ class BonusModelMaster(core.Gs2Model):
 
     def with_repeat(self, repeat: str) -> BonusModelMaster:
         self.repeat = repeat
+        return self
+
+    def with_reset_on_missed_day(self, reset_on_missed_day: str) -> BonusModelMaster:
+        self.reset_on_missed_day = reset_on_missed_day
         return self
 
     def with_rewards(self, rewards: List[Reward]) -> BonusModelMaster:
@@ -1109,6 +1128,7 @@ class BonusModelMaster(core.Gs2Model):
             .with_period_event_id(data.get('periodEventId'))\
             .with_reset_hour(data.get('resetHour'))\
             .with_repeat(data.get('repeat'))\
+            .with_reset_on_missed_day(data.get('resetOnMissedDay'))\
             .with_rewards(None if data.get('rewards') is None else [
                 Reward.from_dict(data.get('rewards')[i])
                 for i in range(len(data.get('rewards')))
@@ -1136,6 +1156,7 @@ class BonusModelMaster(core.Gs2Model):
             "periodEventId": self.period_event_id,
             "resetHour": self.reset_hour,
             "repeat": self.repeat,
+            "resetOnMissedDay": self.reset_on_missed_day,
             "rewards": None if self.rewards is None else [
                 self.rewards[i].to_dict() if self.rewards[i] else None
                 for i in range(len(self.rewards))

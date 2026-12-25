@@ -1178,6 +1178,8 @@ class Gs2LoginRewardRestClient(rest.AbstractGs2RestClient):
             body["resetHour"] = request.reset_hour
         if request.repeat is not None:
             body["repeat"] = request.repeat
+        if request.reset_on_missed_day is not None:
+            body["resetOnMissedDay"] = request.reset_on_missed_day
         if request.rewards is not None:
             body["rewards"] = [
                 item.to_dict()
@@ -1353,6 +1355,8 @@ class Gs2LoginRewardRestClient(rest.AbstractGs2RestClient):
             body["resetHour"] = request.reset_hour
         if request.repeat is not None:
             body["repeat"] = request.repeat
+        if request.reset_on_missed_day is not None:
+            body["resetOnMissedDay"] = request.reset_on_missed_day
         if request.rewards is not None:
             body["rewards"] = [
                 item.to_dict()
