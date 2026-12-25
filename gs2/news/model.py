@@ -612,6 +612,7 @@ class Namespace(core.Gs2Model):
     name: str = None
     description: str = None
     version: str = None
+    max_pattern_count: int = None
     log_setting: LogSetting = None
     created_at: int = None
     updated_at: int = None
@@ -631,6 +632,10 @@ class Namespace(core.Gs2Model):
 
     def with_version(self, version: str) -> Namespace:
         self.version = version
+        return self
+
+    def with_max_pattern_count(self, max_pattern_count: int) -> Namespace:
+        self.max_pattern_count = max_pattern_count
         return self
 
     def with_log_setting(self, log_setting: LogSetting) -> Namespace:
@@ -715,6 +720,7 @@ class Namespace(core.Gs2Model):
             .with_name(data.get('name'))\
             .with_description(data.get('description'))\
             .with_version(data.get('version'))\
+            .with_max_pattern_count(data.get('maxPatternCount'))\
             .with_log_setting(LogSetting.from_dict(data.get('logSetting')))\
             .with_created_at(data.get('createdAt'))\
             .with_updated_at(data.get('updatedAt'))\
@@ -726,6 +732,7 @@ class Namespace(core.Gs2Model):
             "name": self.name,
             "description": self.description,
             "version": self.version,
+            "maxPatternCount": self.max_pattern_count,
             "logSetting": self.log_setting.to_dict() if self.log_setting else None,
             "createdAt": self.created_at,
             "updatedAt": self.updated_at,
